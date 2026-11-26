@@ -1,5 +1,5 @@
 .ipynb_checkpoints/
-pycache/
+__pycache__/
 .env
 /data/
 /work/
