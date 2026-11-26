@@ -8,6 +8,7 @@ Les données météorologiques peuvent elles avoir un rôle prédictif ?
 # Source de données
 - Données sur la qualité de l'air :
     [Agence Européenne de l'Environnement](https://eeadmz1-downloads-webapp.azurewebsites.net/) 
+    [Dictionnaire de données ERA5](docs/dictionnaire_donnees_era5.md)
 - Données météorologiques :
     [Modèle météorologie Era5](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=overview)
     
