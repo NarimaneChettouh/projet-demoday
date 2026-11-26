@@ -1,3 +1,6 @@
+.ipynb_checkpoints/
+pycache/
 .env
 /data/
 /work/
+*.csv.zip
