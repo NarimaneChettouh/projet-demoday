@@ -18,7 +18,7 @@
 |---|---|---|---|---|
 | `Samplingpoint` | str | TEXT | — | Identifiant du point de mesure EEA. Permet de relier les observations aux métadonnées. |
 | `Pollutant` | int32 | INTEGER | — | Code du polluant EEA : `7` = O3  ; `8` = NO2 |
-| `Start` | datetime64[ns] | TIMESTAMP WITHOUT TIME ZONE | — | Début de l'intervalle de mesure. Le fichier ne porte pas d'information de fuseau horaire. |
+| `Start` | datetime64[ns] | TIMESTAMP WITHOUT TIME ZONE | — | Début de l'intervalle de mesure. (UTC+1 selon sa documentation) |
 | `End` | datetime64[ns] | TIMESTAMP WITHOUT TIME ZONE | — | Fin de l'intervalle de mesure ; toujours une heure après `Start` dans ce fichier. |
 | `Value` | object (decimal.Decimal) | NUMERIC(38,18) | µg/m³, selon `Unit` | Concentration du polluant. Exemple : `63.5`. Interpréter avec `Validity` ; `-999` signale ici une valeur invalide ou manquante. |
 | `Unit` | str | TEXT | — | Unité de concentration ; `ug.m-3` dans ce fichier, soit µg/m³. |

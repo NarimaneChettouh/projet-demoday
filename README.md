@@ -23,3 +23,8 @@ Narimane Chettouh<br>
 Nicolas Donnier<br>
 Pacôme Blanco<br>
 Sébastien Vatinel<br>
+
+# Pollution et santé publique 
+Recommandations pour les seuils de vigilance par l'OMS (WHO 2021 global air quality guidelines ): 
+- [Ozone O3](https://www.eea.europa.eu/en/analysis/publications/air-quality-status-report-2026/ozone-o3) : 100 µg/m³ (moyenne glissante sur 8h)
+- [Dioxyde d'azote NO2](https://www.eea.europa.eu/en/analysis/publications/air-quality-status-report-2026/nitrogen-dioxide-no2) : 25 µg/m³ (moyenne journalière)
