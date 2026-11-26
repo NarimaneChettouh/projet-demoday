@@ -1,5 +1,5 @@
 # projet-demoday
-Projet de fin d'étude de la formation Jedha Fullstack
+Projet de fin d'étude de la formation Jedha Fullstack : Construire un pipeline de données alimentant un dashboard
 
 # Problématique
 Observation de la qualité de l'air sur l'espace Franco-Suisse : 
@@ -16,6 +16,7 @@ Les données météorologiques peuvent elles avoir un rôle prédictif ?
 # Documentation
 - [Extraction des données](docs/extraction.md) : sources, mode d'emploi des scripts, limites connues
 - [Dictionnaire de données ERA5](docs/dictionnaire_donnees_era5.md)
+- [Dictionnaire de données EEA](docs/dictionnaire_donnees_eea.md)
     
 # Collaborateurs :
 Narimane Chettouh<br>
