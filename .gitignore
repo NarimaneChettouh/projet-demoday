@@ -4,3 +4,5 @@ __pycache__/
 /data/
 /work/
 *.csv.zip
+.vscode/
+*accessKeys.csv
