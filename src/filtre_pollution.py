@@ -394,6 +394,12 @@ CREATE TABLE IF NOT EXISTS {TABLE_NEON} (
 )
 """
 
+# Colonne ajoutée le 27/11 : l'ajoute aux tables créées avant cette date (sans effet sinon)
+AJOUT_COLONNE_8H = f"""
+ALTER TABLE {TABLE_NEON}
+ADD COLUMN IF NOT EXISTS max_moyenne_glissante_8h DOUBLE PRECISION
+"""
+
 
 def envoyer_vers_neon(moteur, a_envoyer, maintenant):
     """Écrit les lignes dans Neon en une seule transaction (tout ou rien).
@@ -424,6 +430,7 @@ def envoyer_vers_neon(moteur, a_envoyer, maintenant):
 
     with moteur.begin() as connexion:
         connexion.execute(text(CREATION_TABLE))
+        connexion.execute(text(AJOUT_COLONNE_8H))
         if MODE == "quotidien":
             resultat = connexion.execute(
                 text(f"DELETE FROM {TABLE_NEON} WHERE date >= :debut AND date < :fin"),
