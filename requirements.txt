@@ -19,7 +19,19 @@ psycopg[binary]
 # Dashboard
 streamlit
 
-# Exploration et notebooks (y compris work/)
+# Exploration et notebooks
+# Please enter the commit message for your changes. Lines starting
+# with '#' will be ignored, and an empty message aborts the commit.
+#
+# On branch dev
+# Your branch is behind 'origin/dev' by 6 commits, and can be fast-forwarded.
+#   (use "git pull" to update your local branch)
+#
+# Changes to be committed:
+#	new file:   dashboard/requirements.txt
+#	modified:   requirements.txt
+#
+
 matplotlib
 plotly
 ipython
