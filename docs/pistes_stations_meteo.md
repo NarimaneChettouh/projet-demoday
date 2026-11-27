@@ -8,7 +8,11 @@
 ## 1. Ce que dit la documentation de l'équipe
 
 - **La météo est calculée par ville, pas par station.** `src/extract_meteo.py` produit la météo journalière ERA5 de **75 villes** de France métropolitaine et de Suisse, en **jours UTC**. Depuis le 27/11 (PR #9), `src/load_meteo.py` la charge dans Neon : tables `cities` et `weather_daily` (section 4). ERA5 a une résolution d'environ 25 km : toutes les stations d'une même ville partagent la même météo.
-- **Le fichier des stations n'est pas rafraîchi.** `src/extract_metadata.py` dépose sur S3 un enregistrement Zenodo figé (17085064), qui couvre les stations actives entre 2015 et 2023. Une station ouverte depuis n'y figure pas. 18 points de mesure sur 1 175 en sont absents et ne peuvent pas être localisés (14 stations françaises d'après la jointure de l'historique : FR03044, FR18058, FR21041, FR21042, FR23252, FR31057, FR31067, FR31069, FR37041, FR37095, FR41073, FR47157, FR50227, FR50232).
+- **Le fichier des stations n'est pas rafraîchi.** `src/extract_metadata.py` dépose sur S3 un enregistrement Zenodo figé (17085064), qui couvre les stations actives entre 2015 et 2023. Une station ouverte depuis n'y figure pas. **18 stations mesurées en sont absentes**, toutes françaises (vérifié le 27/11 en croisant les noms des fichiers E1a et E2a avec le fichier des stations) :
+  - **15 dans l'historique vérifié (E1a)** : FR03044, FR18058, FR21041, FR21042, FR23252, FR25500, FR31057, FR31067, FR31069, FR37041, FR37095, FR41073, FR47157, FR50227, FR50232. Ce sont elles que `docs/extraction.md` compte comme « 18 points de mesure sur 1 175 » : une station peut avoir deux points de mesure (NO2 et O3). Même nombre, mais ce ne sont pas les mêmes unités. FR25500 n'a aucun jour valide après nettoyage : elle n'aura aucune ligne dans Neon, et c'est pourquoi une première jointure sur la table journalière n'en trouvait que 14.
+  - **3 nouvelles en 2026 (E2a seulement)** : FR35031, FR47131, FR50064, sans doute ouvertes après la période couverte par le fichier Zenodo.
+
+  En pratique, **17 stations auront des lignes dans Neon sans coordonnées**, donc sans ville ni météo : 14 de l'historique et 3 de 2026. Tant que le fichier des stations reste figé, la liste s'allongera à chaque nouvelle station.
 - **La météo récente arrive avec retard.** ERA5 est publié avec quelques jours de décalage, et le dernier jour peut être incomplet (`accum_hours` = 23) : `load_meteo.py` écarte déjà ces lignes.
 - **Les jours doivent avoir la même définition.** La météo est en jours UTC ; depuis le 27/11, `filtre_pollution.py` calcule lui aussi ses moyennes sur des jours UTC (`docs/filtre_pollution.md`, section 11.1). La jointure `w.date_utc = m.date` compare donc bien les mêmes journées.
 
@@ -113,6 +117,7 @@ Trois pièges à éviter :
 |---|---|
 | Qui écrit `maj_stations.py` | à répartir (la météo est chargée depuis la PR #9) |
 | Distance maximale entre une station et sa ville météo | à définir (section 2) |
+| Source de métadonnées plus récente que Zenodo, pour les 18 stations sans coordonnées et les suivantes | piste : les métadonnées publiées par l'EEA (code de station, coordonnées, statut actif ou fermé), https://www.eea.europa.eu/data-and-maps/data/aqereporting/emetadata. À vérifier : le fichier est-il à jour et contient-il les stations de 2026 ? |
 | `requirements.txt` | vide au 27/11, y compris dans `dev`. `docs/extraction.md` liste `boto3`, `python-dotenv`, `requests`, `pandas`, `earthengine-api`, `sqlalchemy`, `psycopg[binary]` ; `filtre_pollution.py` y ajoute `pyarrow`. Versions à bloquer (`==`) |
 | Ce qu'on prédit : le jour même ou le lendemain ; pour l'O3, la moyenne ou le maximum sur 8 heures | à fixer avant de construire les variables des jours précédents (section 6) |
 | Noms : la table pollution en anglais, comme `cities` et `weather_daily`, ou en français | question posée le 27/11 |
