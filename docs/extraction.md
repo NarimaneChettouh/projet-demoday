@@ -2,6 +2,7 @@
 
 Cette étape récupère les données brutes depuis leurs sources et les dépose dans le bucket S3 du projet.
 Elle est assurée par trois scripts Python, dans le dossier `src/`.
+L'étape suivante, le chargement dans la base, est décrite dans [Chargement de la météo](chargement_meteo.md).
 
 ## Vue d'ensemble
 
@@ -108,7 +109,7 @@ ERA5 a une résolution d'environ 25 km : toutes les stations d'une même ville p
 - **Données vérifiées** : le jeu E1a est validé par les pays avec environ un an de décalage. Les mesures les plus récentes n'y figurent pas encore : elles sont dans le jeu non vérifié.
 - **Données non vérifiées** : le jeu E2a n'a pas été validé. Il peut contenir des valeurs aberrantes, corrigées plus tard par les pays. Il sert uniquement à comparer les prédictions à des mesures récentes, pas à entraîner le modèle. La colonne `Verification` des fichiers indique le statut de chaque mesure : `1` dans les données vérifiées ; `2` (pré-vérifiée) ou `3` (non vérifiée, surtout les dernières semaines) dans les données E2a.
 - **Raccord entre les deux jeux** (constaté le 26.11.2026 sur `SPO-FR01016_8`) : les données vérifiées s'arrêtent fin 2025 et les données non vérifiées commencent le 1er janvier 2026, sans recouvrement. Ce raccord changera quand les pays publieront les données vérifiées de 2026 (en général à l'automne suivant).
-- **Anciennes versions** : comme les fichiers non vérifiés sont remplacés à chaque lancement, leurs anciennes versions s'accumulent dans le bucket (versioning). Une règle de cycle de vie sur le dossier `data/raw/eea_non_verifiees/` permet de les supprimer automatiquement après quelques jours.
+- **Anciennes versions** : comme les fichiers non vérifiés sont remplacés à chaque lancement, le versioning du bucket en conserve les anciennes versions. Une règle de cycle de vie (`suppression-anciennes-versions-non-verifiees`) les supprime automatiquement 2 jours après leur remplacement, uniquement dans le dossier `data/raw/eea_non_verifiees/`. Les autres dossiers ne sont pas concernés.
 - **Métadonnées** : le fichier Zenodo couvre les stations actives entre 2015 et 2023. 18 points de mesure sur 1 175 n'y figurent pas et ne peuvent pas être localisés.
 - **Météo récente** : ERA5 est publié avec quelques jours de décalage. Le dernier jour peut être incomplet : la colonne `accum_hours` vaut alors 23. Ces lignes sont à écarter au nettoyage.
 - **Fuseau horaire** : la météo est en jours UTC. L'agrégation journalière des mesures de pollution doit utiliser la même définition du jour. Les heures des fichiers EEA sont exprimées dans le fuseau déclaré par chaque réseau national, qui peut différer entre la France et la Suisse : à vérifier avant l'agrégation.
