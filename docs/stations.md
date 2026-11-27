@@ -10,7 +10,7 @@ Elle est assurée par le script `src/maj_stations.py`.
 ```mermaid
 flowchart LR
     Z[("S3<br/>métadonnées Zenodo")] --> R["Rattachement<br/>à la ville la plus proche"]
-    V[("Neon<br/>table cities")] --> R
+    V[("Neon<br/>table villes")] --> R
     R --> C["Contrôles<br/>et bilan"]
     C -->|mise à jour par clé| S[("Neon<br/>table stations")]
 ```
@@ -18,9 +18,9 @@ flowchart LR
 Place de la table dans la base :
 
 ```
-mesures_journalieres ──(station_code)──► stations ──(ville_id = city_id)──► cities
+mesures_journalieres ──(station_code)──► stations ──(ville_id)──► villes
                                              │
-                                             └──(ville_id + date)──► weather_daily
+                                             └──(ville_id + date)──► meteo_journaliere
 ```
 
 ## Sources
@@ -28,7 +28,7 @@ mesures_journalieres ──(station_code)──► stations ──(ville_id = ci
 | Source | Utilisation |
 |---|---|
 | `data/raw/metadata/EEA_stations_meta_table.parquet` (S3) | Métadonnées des stations : code, pays, type, zone, coordonnées. Fichier [Zenodo 17085064](https://zenodo.org/records/17085064), déposé par `extract_metadata.py` |
-| Table `cities` (Neon) | Les 75 villes de la météo et leurs coordonnées, chargées par `load_meteo.py` |
+| Table `villes` (Neon) | Les 75 villes de la météo et leurs coordonnées, chargées par `load_meteo.py` |
 | Noms des fichiers de mesures (S3) | Uniquement pour le bilan : repérer les stations mesurées qui n'ont pas de métadonnées |
 
 ## Table produite : `stations`
@@ -40,7 +40,7 @@ mesures_journalieres ──(station_code)──► stations ──(ville_id = ci
 | `type_station` | `background` (fond), `traffic` (trafic) ou `industrial` (industrielle) |
 | `zone` | `urban`, `suburban`, `rural`… |
 | `latitude`, `longitude` | Coordonnées de la station |
-| `ville_id` | Ville de la météo la plus proche (clé étrangère vers `cities.city_id`) |
+| `ville_id` | Ville de la météo la plus proche (clé étrangère vers `villes.ville_id`) |
 | `distance_ville_km` | Distance à vol d'oiseau entre la station et cette ville |
 
 ## Règle de rattachement
@@ -65,7 +65,7 @@ Le script peut donc être relancé sans risque. Il est à lancer une fois, puis 
 
 ## Mode d'emploi
 
-**Prérequis** : la table `cities` existe dans Neon (lancer `load_meteo.py` avant), et le `.env` contient les accès S3 et `DATABASE_URL`.
+**Prérequis** : la table `villes` existe dans Neon (lancer `load_meteo.py` avant), et le `.env` contient les accès S3 et `DATABASE_URL`.
 
 Depuis la racine du repo :
 
@@ -96,8 +96,8 @@ SELECT COUNT(*), COUNT(*) FILTER (WHERE distance_ville_km <= 20) FROM stations;
 -- Stations rattachées à Genève, de la plus proche à la plus éloignée
 SELECT s.station_code, s.type_station, s.zone, s.distance_ville_km
 FROM stations s
-JOIN cities c ON c.city_id = s.ville_id
-WHERE c.city_id = 6
+JOIN villes v ON v.ville_id = s.ville_id
+WHERE v.ville_id = 6
 ORDER BY s.distance_ville_km;
 ```
 

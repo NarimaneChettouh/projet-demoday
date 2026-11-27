@@ -11,21 +11,21 @@ Elle est assurée par le script `src/load_meteo.py`.
 flowchart LR
     S3[("Bucket S3<br/>data/raw/era5/<br/>167 CSV mensuels")] -->|lecture| N["Nettoyage"]
     N --> C["Contrôles<br/>de qualité"]
-    C -->|une seule transaction| DB[("PostgreSQL (Neon)<br/>cities<br/>weather_daily")]
+    C -->|une seule transaction| DB[("PostgreSQL (Neon)<br/>villes<br/>meteo_journaliere")]
 ```
 
 ## Tables produites
 
 | Table | Une ligne = | Clé primaire | Contenu |
 |---|---|---|---|
-| `cities` | une ville | `city_id` | Nom, pays (FR ou CH), latitude et longitude du point où la météo est extraite |
-| `weather_daily` | une ville, un jour (UTC) | (`city_id`, `date_utc`) | Les 10 variables météo journalières |
+| `villes` | une ville | `ville_id` | Nom, pays (FR ou CH), latitude et longitude du point où la météo est extraite |
+| `meteo_journaliere` | une ville, un jour (UTC) | (`ville_id`, `date_utc`) | Les 10 variables météo journalières |
 
-- `weather_daily.city_id` est une **clé étrangère** vers `cities` : la base refuse une ligne météo dont la ville n'existe pas.
-- Les informations sur la ville (nom, pays, coordonnées) ne sont écrites qu'**une fois**, dans `cities`, au lieu d'être répétées sur chaque ligne météo.
+- `meteo_journaliere.ville_id` est une **clé étrangère** vers `villes` : la base refuse une ligne météo dont la ville n'existe pas.
+- Les informations sur la ville (nom, pays, coordonnées) ne sont écrites qu'**une fois**, dans `villes`, au lieu d'être répétées sur chaque ligne météo.
 - La signification et l'unité de chaque variable météo sont décrites dans le [dictionnaire des données ERA5](dictionnaire_donnees_era5.md).
 - Les colonnes de contrôle `hours_in_day` et `accum_hours` servent au nettoyage, mais ne sont **pas chargées**.
-- Les deux tables suivent la proposition de schéma de la base (`sql/schema.sql`), et la base vérifie elle-même certaines règles :
+- Noms des tables et des colonnes en français (décision d'équipe du 27.11.2026). La base vérifie elle-même certaines règles :
   humidité entre 0 et 100 %, nuages entre 0 et 1, vent, couche limite, pluie et rayonnement positifs ou nuls, pays FR ou CH.
 
 ## Règles de nettoyage
@@ -54,8 +54,8 @@ Si un contrôle échoue, le script s'arrête avec un message qui indique lequel,
 Tout le chargement se fait dans **une seule transaction** : soit tout réussit, soit rien n'est modifié.
 
 1. Les tables sont créées si elles n'existent pas encore.
-2. `cities` : chaque ville est insérée, ou mise à jour si elle existe déjà (« upsert »).
-3. `weather_daily` : la table est **vidée puis entièrement rechargée**.
+2. `villes` : chaque ville est insérée, ou mise à jour si elle existe déjà (« upsert »).
+3. `meteo_journaliere` : la table est **vidée puis entièrement rechargée**.
 4. Le script recompte les lignes en base. Si le nombre ne correspond pas, la transaction est annulée.
 
 Grâce à ce fonctionnement, **le script peut être relancé sans risque** : il ne crée jamais de doublons,
@@ -84,8 +84,8 @@ Le chargement complet prend quelques minutes (envoi d'environ 380 000 lignes).
 | Lecture | 167 fichiers, 380 325 lignes |
 | Jours incomplets écartés | 75 (le 19.11.2026, pour les 75 villes) |
 | Doublons, valeurs manquantes, corrections | 0 |
-| Chargé dans `cities` | 75 villes |
-| Chargé dans `weather_daily` | 380 250 lignes, du 01.01.2013 au 18.11.2026 |
+| Chargé dans `villes` | 75 villes |
+| Chargé dans `meteo_journaliere` | 380 250 lignes, du 01.01.2013 au 18.11.2026 |
 
 ## Vérifier le contenu de la base
 
@@ -93,20 +93,20 @@ Le chargement complet prend quelques minutes (envoi d'environ 380 000 lignes).
 
 ```sql
 -- Nombre de lignes
-SELECT COUNT(*) FROM cities;          -- attendu : 75
-SELECT COUNT(*) FROM weather_daily;   -- attendu : environ 380 000
+SELECT COUNT(*) FROM villes;              -- attendu : 75
+SELECT COUNT(*) FROM meteo_journaliere;   -- attendu : environ 380 000
 
 -- Période couverte
-SELECT MIN(date_utc), MAX(date_utc) FROM weather_daily;
+SELECT MIN(date_utc), MAX(date_utc) FROM meteo_journaliere;
 
 -- Taille occupée par la table météo (données + index)
-SELECT pg_size_pretty(pg_total_relation_size('weather_daily'));
+SELECT pg_size_pretty(pg_total_relation_size('meteo_journaliere'));
 
 -- Exemple : les 5 derniers jours à Genève
-SELECT c.city_name, w.date_utc, w.temp_c, w.temp_max_c, w.pblh_m, w.precip_mm
-FROM weather_daily w
-JOIN cities c ON c.city_id = w.city_id
-WHERE c.city_id = 6
+SELECT v.nom_ville, w.date_utc, w.temp_c, w.temp_max_c, w.pblh_m, w.precip_mm
+FROM meteo_journaliere w
+JOIN villes v ON v.ville_id = w.ville_id
+WHERE v.ville_id = 6
 ORDER BY w.date_utc DESC
 LIMIT 5;
 ```
@@ -117,15 +117,15 @@ Pour intégrer les nouveaux jours publiés par ERA5 :
 
 ```bash
 python src/extract_meteo.py   # ajoute les nouveaux jours dans S3
-python src/load_meteo.py      # recharge la table weather_daily
+python src/load_meteo.py      # recharge la table meteo_journaliere
 ```
 
 ## Limites connues
 
-- **Rechargement complet** : `weather_daily` est entièrement rechargée à chaque lancement, même si seuls quelques jours ont changé.
+- **Rechargement complet** : `meteo_journaliere` est entièrement rechargée à chaque lancement, même si seuls quelques jours ont changé.
   C'est simple et sûr pour environ 380 000 lignes, mais deviendrait lent avec un volume beaucoup plus important.
-- **Définition des tables** : le script crée `cities` et `weather_daily` avec la même définition que `sql/schema.sql`.
-  Si le schéma change, il faut mettre à jour les deux.
+- **Définition des tables** : le script crée `villes` et `meteo_journaliere` si elles n'existent pas (instructions `CREATE TABLE` en tête de `src/load_meteo.py`).
+  Si le schéma de la base change, il faut mettre ces instructions à jour.
 
 ## Fichiers
 
