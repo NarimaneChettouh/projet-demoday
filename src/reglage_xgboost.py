@@ -86,7 +86,7 @@ print("Résultats dans :", DOSSIER_SORTIE)
 # ─────────────────────────────────────────────────────────────
 
 requete_pollution = f"""
-SELECT m.station_code, m.code_pays, m.polluant, m.date, m.moyenne,
+SELECT m.station_code, m.code_pays, m.polluant, m.date, m.moyenne, m.max_moyenne_glissante_8h,
        s.type_station, s.zone, s.ville_id
 FROM mesures_journalieres AS m
 JOIN stations AS s ON s.station_code = m.station_code   -- relie chaque mesure à sa station
@@ -96,6 +96,19 @@ WHERE s.distance_ville_km <= {DISTANCE_MAX_KM}          -- station proche de sa 
 pollution = pd.read_sql(requete_pollution, moteur)
 
 pollution["date"] = pd.to_datetime(pollution["date"])       # la base renvoie des dates "texte" → vraies dates
+
+# CIBLE = la valeur que le modèle doit prédire, rangée dans UNE colonne pour les 2 polluants.
+# On prend l'indicateur officiel de chaque polluant (celui des seuils santé de l'OMS) :
+#   - NO2 : "moyenne" = la moyenne du jour
+#   - O3  : "max_moyenne_glissante_8h" = le pire moment de la journée, en moyenne sur 8 heures d'affilée
+pollution["cible"] = pollution["moyenne"]                                            # NO2 : la moyenne du jour
+est_o3 = pollution["polluant"] == "O3"                                                # True sur les lignes O3
+pollution.loc[est_o3, "cible"] = pollution.loc[est_o3, "max_moyenne_glissante_8h"]   # O3 : le max sur 8 h
+
+# Jours sans cible (ex. O3 sans max sur 8 h : pas assez d'heures mesurées ce jour-là) : rien à apprendre → retirés
+sans_cible = pollution["cible"].isna().sum()
+pollution = pollution.dropna(subset=["cible"])
+print("Jours retirés car sans valeur à prédire :", sans_cible)
 
 # Stations avec moins d'un an de mesures pour un polluant : trop peu pour apprendre → retirées
 avant = len(pollution)
@@ -144,7 +157,7 @@ print("Après jointure météo :", len(table), "lignes,", table["station_code"].
 
 # Une ligne par station : si une station a 2 capteurs pour le même polluant, on fait leur moyenne
 cles = ["station_code", "polluant", "date", "code_pays", "type_station", "zone", "ville_id"] + METEO + METEO_VEILLE
-table = table.groupby(cles, as_index=False, dropna=False)["moyenne"].mean()   # dropna=False : garde les lignes même si une "veille" est vide
+table = table.groupby(cles, as_index=False, dropna=False)["cible"].mean()     # dropna=False : garde les lignes même si une "veille" est vide
 
 # Calendrier, tiré de la date
 table["mois"] = table["date"].dt.month                         # 1 à 12
@@ -152,9 +165,9 @@ table["jour_semaine"] = table["date"].dt.dayofweek             # 0 = lundi … 6
 table["week_end"] = (table["jour_semaine"] >= 5).astype(int)    # 1 = samedi ou dimanche
 
 # Pollution de la veille : on décale les dates d'un jour et on recolle sur station + polluant + date
-veille = table[["station_code", "polluant", "date", "moyenne"]].copy()
+veille = table[["station_code", "polluant", "date", "cible"]].copy()
 veille["date"] = veille["date"] + pd.Timedelta(days=1)        # la mesure du 1er devient la "veille" du 2
-veille = veille.rename(columns={"moyenne": "veille"})
+veille = veille.rename(columns={"cible": "veille"})
 table = table.merge(veille, on=["station_code", "polluant", "date"], how="left")   # left = garde tout, veille vide si absente
 
 # Variables texte → colonnes 0/1 (one-hot) : ex. type_station_traffic = 1 pour une station trafic
@@ -221,8 +234,8 @@ for polluant in ["O3", "NO2"]:
     b = validation[validation["polluant"] == polluant].dropna(subset=variables_v4)  # vérifier, sans lignes incomplètes
     for nom_reglage, valeurs in REGLAGES.items():
         modele = XGBRegressor(**valeurs, random_state=42)                 # ** = "déballe" le dictionnaire en réglages
-        modele.fit(a[variables_v4], a["moyenne"])                         # apprentissage
-        mae = mean_absolute_error(b["moyenne"], modele.predict(b[variables_v4]))   # erreur moyenne en µg/m³
+        modele.fit(a[variables_v4], a["cible"])                           # apprentissage
+        mae = mean_absolute_error(b["cible"], modele.predict(b[variables_v4]))     # erreur moyenne en µg/m³
         essais.append({"polluant": polluant, "reglage": nom_reglage, "MAE_validation": round(mae, 3)})
         print(f"{polluant:4s} {nom_reglage:28s} MAE = {mae:5.2f} µg/m³")
 

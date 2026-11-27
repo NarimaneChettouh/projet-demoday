@@ -8,11 +8,14 @@ Ce document explique le modèle de machine learning du projet : les données uti
 
 ## 1. Objectif
 
-Répondre à la question du projet, « les données météorologiques peuvent-elles avoir un rôle prédictif ? », en **prédisant la pollution moyenne d'un jour** pour chaque station de mesure, à partir de la météo.
+Répondre à la question du projet, « les données météorologiques peuvent-elles avoir un rôle prédictif ? », en **prédisant la pollution d'un jour** pour chaque station de mesure, à partir de la météo.
 
 - **Polluants** : NO₂ (dioxyde d'azote) et O₃ (ozone). Les autres polluants ont été écartés par l'équipe car leurs données étaient incomplètes.
 - **Zone** : France métropolitaine et Suisse.
-- **Ce qu'on prédit** : la colonne `moyenne` de `mesures_journalieres`, c'est-à-dire la moyenne journalière en µg/m³.
+- **Ce qu'on prédit** (colonne `cible`, en µg/m³) : l'indicateur officiel de chaque polluant, celui des seuils santé de l'OMS.
+  - **O₃** : `max_moyenne_glissante_8h` de `mesures_journalieres`, le moment le plus pollué de la journée en moyenne sur 8 heures d'affilée. L'ozone se forme au soleil et culmine l'après-midi : c'est ce pic, et non la moyenne du jour (qui inclut la nuit), qui compte pour la santé.
+  - **NO₂** : `moyenne` de `mesures_journalieres`, la moyenne du jour.
+  - Les deux sont rangées dans une seule colonne `cible` dès la lecture (étape 1), pour que tout le reste du code soit identique pour les deux polluants.
 - **Un modèle par polluant** : le NO₂ et l'O₃ ne réagissent pas du tout de la même façon à la météo (voir section 4).
 
 ---
@@ -50,7 +53,7 @@ Les données sont lues dans la base Neon de l'équipe (voir [`schema_bdd.md`](sc
 
 | Table | Ce qu'on en prend |
 |---|---|
-| `mesures_journalieres` | `station_code`, `code_pays`, `polluant`, `date`, `moyenne` |
+| `mesures_journalieres` | `station_code`, `code_pays`, `polluant`, `date`, `moyenne` (NO₂), `max_moyenne_glissante_8h` (O₃) |
 | `stations` | `type_station`, `zone`, `ville_id` (ville météo la plus proche), `distance_ville_km` |
 | `meteo_journaliere` | les 10 variables météo du jour, par `ville_id` et `date_utc` |
 
@@ -62,6 +65,7 @@ Les données sont lues dans la base Neon de l'équipe (voir [`schema_bdd.md`](sc
 | Dates **avant le 01.01.2026** (2013 à 2025) | Seules les données **vérifiées** par l'EEA (jeu E1a) servent à apprendre et à évaluer. 2026 est dans Neon mais pas encore vérifiée |
 | Stations avec **au moins 365 jours** de mesures pour un polluant | Trop peu de jours pour apprendre quelque chose de fiable |
 | Jointure pollution × météo sur la **ville et le jour** | On ne garde que les jours où l'on a les deux. Les deux sont des jours UTC dans Neon |
+| Jours O₃ sans `max_moyenne_glissante_8h` | Pas assez d'heures mesurées ce jour-là pour calculer le max sur 8 h : rien à prédire, jour retiré |
 | Stations sans métadonnées (18) | Écartées automatiquement par la jointure avec `stations` : on ne peut pas les localiser |
 
 **Valeurs négatives** : de petites valeurs juste sous zéro existent (bruit des appareils quand l'air est très propre). Le script de l'équipe retire les heures trop basses (sous −2 µg/m³ pour le NO₂, −3 pour l'O₃). Les petites négatives restantes sont **gardées telles quelles**, comme décidé par l'équipe : les retirer ou les remplacer par 0 tirerait les moyennes vers le haut. Leur effet sur le modèle est négligeable (environ 0,06 % des lignes, toutes entre 0 et −3,6 µg/m³).
@@ -183,11 +187,11 @@ Des **valeurs de départ classiques**, choisies pour un apprentissage lent et st
 | v3 + pollution de la veille, XGBoost | | |
 | v4 + météo de la veille, XGBoost | | |
 
-Premier résultat obtenu (fichiers locaux, test 2025) : **O₃, XGBoost v4 : MAE = 6,82 µg/m³, R² = 0,85**.
+Attention : le premier résultat O₃ obtenu avant (MAE 6,82 µg/m³, R² 0,85) portait sur la **moyenne du jour**, pas sur le max sur 8 h. Il n'est plus comparable.
 
 ### 8.2 Test de mise au point (apprentissage 2013, test 2014)
 
-Pour vérifier le code, sur une seule année d'apprentissage. Les résultats officiels (12 ans d'apprentissage) sont meilleurs.
+Pour vérifier le code, sur une seule année d'apprentissage. Les résultats officiels (12 ans d'apprentissage) sont meilleurs. Ces chiffres datent d'avant le passage au max sur 8 h : la colonne O₃ porte sur la moyenne du jour.
 
 | MAE en µg/m³, XGBoost | O₃ | NO₂ |
 |---|---|---|
@@ -226,7 +230,7 @@ Pour vérifier le code, sur une seule année d'apprentissage. Les résultats off
 | Limite | Explication | Piste |
 |---|---|---|
 | Météo « observée », pas « prévue » | Le modèle utilise la météo réelle du jour (réanalyse ERA5). Pour prévoir demain en conditions réelles, il faudrait la météo **prévue** | Brancher une API de prévision météo (ex. Open-Meteo Forecast) pour le dashboard |
-| Indicateur de l'ozone | On prédit la moyenne du jour. L'indicateur de référence de l'OMS pour l'O₃ est le maximum journalier de la moyenne glissante sur 8 heures (`max_moyenne_glissante_8h`, déjà dans Neon) | Entraîner un modèle O₃ sur cette colonne et comparer aux seuils OMS |
+| Seuils santé | Le modèle O₃ prédit le max sur 8 h, le même indicateur que la valeur guide de l'OMS (100 µg/m³), mais on ne mesure pas encore s'il prévoit bien les **dépassements** | Compter les jours au-dessus de 100 µg/m³ bien prévus (ou ratés) en 2025 |
 | 2026 non utilisé | Données non vérifiées par l'EEA | Tester le modèle sur 2026 comme « données de production » |
 | Rattachement station → ville | Distance à vol d'oiseau, sans tenir compte du relief | Tester un seuil plus strict (ex. 10 km) |
 | Direction du vent | Non disponible dans les données météo actuelles | Ajouter les composantes du vent (u, v) à l'extraction ERA5 |
