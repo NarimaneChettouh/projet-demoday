@@ -1,3 +1,8 @@
+.ipynb_checkpoints/
+__pycache__/
 .env
 /data/
 /work/
+*.csv.zip
+.vscode/
+*accessKeys.csv
