@@ -22,8 +22,8 @@ API EEA (+ météo) ──► S3 : data/raw/        fichiers bruts horaires, int
 ```
 
 - **Entrée** : un fichier parquet par capteur (France et Suisse, NO2 et O3), lu sur S3 : mesures horaires vérifiées de 2013 à 2025 (jeu EEA E1a) et mesures de l'année en cours (jeu E2a, aussi appelé « UTD », non vérifiées).
-- **Sortie** : **une seule table** dans Neon (PostgreSQL), une ligne par station, par polluant et par date. Les jours sont des jours UTC, comme ceux de la météo.
-- **État au 27/11** : le script est complet, de la lecture sur S3 jusqu'à l'écriture dans Neon (sections 4.1 à 4.9). Depuis le 27/11, il est rangé dans `src/`, à côté de `s3_utils.py` (branche `dev` de l'équipe fusionnée). Depuis le 27/11 au soir, il calcule les jours en UTC et la table Neon n'a plus que 5 colonnes (sections 4.5 et 4.8). Il **n'a pas encore tourné** sur S3 ni sur Neon : premier test à faire sur une table Neon de test (section 9). Les lancements de la section 5 ont été faits avec l'ancienne version, qui lisait des fichiers locaux.
+- **Sortie** : **une seule table** dans Neon (PostgreSQL), une ligne par station, par polluant et par date. Les jours sont des jours UTC, comme ceux de la météo. Pour chaque jour : la moyenne journalière et, pour l'O3, le maximum journalier de la moyenne glissante sur 8 heures (section 4.4).
+- **État au 27/11** : le script est complet, de la lecture sur S3 jusqu'à l'écriture dans Neon (sections 4.1 à 4.9). Depuis le 27/11, il est rangé dans `src/`, à côté de `s3_utils.py` (branche `dev` de l'équipe fusionnée). Depuis le 27/11 au soir, il calcule les jours en UTC, la table Neon a 6 colonnes dont le maximum sur 8 heures de l'O3, et la connexion à Neon passe par `src/db_utils.py` (sections 4.4, 4.5 et 4.8). Il **n'a pas encore tourné** sur S3 ni sur Neon : premier test à faire sur une table Neon de test (section 9). Les lancements de la section 5 ont été faits avec l'ancienne version, qui lisait des fichiers locaux.
 
 ---
 
@@ -116,6 +116,8 @@ Choix retenu le 26/11 : en mode complet, le script vide la table (`TRUNCATE`) pu
 | `POLLUANTS` | `{8: "NO2", 7: "O3"}` | | codes EEA → noms |
 | `CODES_VALIDES` | `[1, 2, 3, 4]` | | codes `Validity` gardés. **Le code 4 porte toutes les mesures valides d'O3 en 2026** |
 | `HEURES_MIN` | `18` | heures | un jour n'est gardé que s'il a au moins 18 heures valides |
+| `HEURES_MIN_8H` | `6` | heures | O3 : une moyenne glissante sur 8 heures n'est calculée que si au moins 6 des 8 heures sont valides (section 4.4) |
+| `MOYENNES_8H_MIN` | `18` | moyennes | O3 : le maximum sur 8 heures d'un jour n'est gardé que si au moins 18 des 24 moyennes sur 8 heures sont valides (section 4.4) |
 | `BORNES` | `{8: (-2, 500), 7: (-3, 500)}` | µg/m³ | bornes de plausibilité (minimum, maximum) par code de polluant, appliquées aux heures. Borne haute fondée sur les normes, **borne basse provisoire, choix d'équipe** (section 7.4) |
 | `JOURS_A_RECALCULER` | `7` | jours | fenêtre glissante recalculée chaque matin (détail en section 4.6). **À confirmer** avec l'équipe, avec le contenu de Neon |
 | `DECALAGE_EEA` | `pd.Timedelta(hours=1)` | heure | décalage des horodatages EEA (UTC+1), retiré dès la lecture pour travailler en UTC comme la météo (section 4.5) |
@@ -198,16 +200,55 @@ maintenant = pd.Timestamp.now(tz="UTC").tz_localize(None)
 
 Depuis le 27/11, tout le script travaille en UTC : les horodatages EEA (UTC+1) sont ramenés en UTC dès la lecture (section 4.5). Le résultat ne dépend donc pas de l'ordinateur (GitHub Actions tourne en UTC, un PC en Suisse ou en France à l'heure locale). `tz_localize(None)` retire seulement l'étiquette de fuseau, pour pouvoir comparer `maintenant` aux colonnes `Start` et `End`, qui n'en ont pas.
 
-### 4.4 Moyennes journalières : `agreger_date(df)`
+### 4.4 Moyennes journalières et maximum sur 8 heures : `agreger_date(df)` et `max_moyenne_8h(df)`
 
 1. `date` = date de `Start`, arrondie au jour (`dt.floor("D")`). `Start` ayant été ramené en UTC à la lecture (section 4.5), un jour va de 00:00 à 24:00 UTC, comme la météo ERA5. C'est un horodatage à minuit, converti en vraie date au moment de l'envoi vers Neon.
 2. Moyenne (`moyenne`) et nombre d'heures (`nb_heures`) par capteur, polluant et date.
 3. Seuls les jours avec au moins 18 heures valides sont gardés (`nb_heures >= HEURES_MIN`). Cela écarte les jours trop incomplets, par exemple à cause d'une maintenance ou d'une panne de plus de 6 heures. La journée en cours est généralement écartée aussi, puisqu'à 5 h UTC elle n'a que quelques heures. Mais un lancement en soirée peut lui en donner 18 : c'est pourquoi la fenêtre (section 4.6) et le mode complet (section 4.9) excluent explicitement le jour en cours.
 4. Colonnes ajoutées : `code_pays`, `station_code` (clé de jointure avec la table des stations EEA), `polluant`.
+5. Pour l'O3 seulement : `max_moyenne_glissante_8h`, le maximum journalier de la moyenne glissante sur 8 heures (détail ci-dessous). Vide (`NULL`) pour le NO2.
 
-Colonnes de sortie : `samplingpoint`, `station_code`, `code_pays`, `polluant`, `date`, `moyenne`, `nb_heures`. `samplingpoint` et `nb_heures` servent au calcul, mais ne partent pas dans Neon (section 4.8).
+Colonnes de sortie : `samplingpoint`, `station_code`, `code_pays`, `polluant`, `date`, `moyenne`, `max_moyenne_glissante_8h`, `nb_heures`. `samplingpoint` et `nb_heures` servent au calcul, mais ne partent pas dans Neon (section 4.8).
 
 Noms choisis le 26/11 : `date` (au lieu de `jour` ou `Daily`) ; le 27/11 : `code_pays` (au lieu de `pays` ou `Country`). La fonction s'appelait auparavant `agreger_jours`. L'ancien parquet historique (`Country`, `Daily`) n'a pas besoin d'être renommé : le mode complet le remplace.
+
+**Maximum journalier de la moyenne glissante sur 8 heures (O3)** (ajouté le 27/11)
+
+Pour l'ozone, l'indicateur de référence pour la santé n'est pas la moyenne du jour, mais le **maximum journalier de la moyenne glissante sur 8 heures** : c'est sur lui que portent les seuils de l'OMS pour l'O3. La moyenne du jour écrase les pics de l'après-midi, puisque l'ozone redescend la nuit. On garde les deux : la moyenne journalière, utile comme variable pour le modèle, et ce maximum, pour comparer aux seuils.
+
+Règles de calcul (directive 2008/50/CE, annexe VII) :
+- moyennes sur 8 heures calculées à partir des heures, mises à jour chaque heure ;
+- chaque moyenne est rattachée au jour où elle se termine : la première d'un jour va de 17 h la veille à 1 h, la dernière de 16 h à 24 h ;
+- une moyenne sur 8 heures n'est valide qu'avec au moins 6 heures (`HEURES_MIN_8H`) ;
+- le maximum d'un jour n'est valide qu'avec au moins 18 moyennes sur 8 heures (`MOYENNES_8H_MIN`).
+
+```python
+def max_moyenne_8h(df):
+    # Une ligne par heure, y compris les heures manquantes (vides)
+    heures = df.set_index("Start")["Value"].sort_index().asfreq("h")
+    moyennes_8h = heures.rolling(8, min_periods=HEURES_MIN_8H).mean()
+    par_jour = moyennes_8h.groupby(moyennes_8h.index.floor("D")).agg(["max", "count"])
+    return par_jour.loc[par_jour["count"] >= MOYENNES_8H_MIN, "max"]
+```
+
+- `asfreq("h")` ajoute les heures manquantes comme cases vides : 8 lignes font toujours 8 heures.
+- `rolling(8, min_periods=HEURES_MIN_8H)` calcule la moyenne des 8 dernières heures, seulement si au moins 6 sont valides. Elle est rangée sur la dernière heure de la période, donc au jour où la période se termine.
+- Le regroupement par jour (`floor("D")`) donne le maximum du jour ; `count` compte les moyennes valides.
+
+Dans `agreger_date`, le calcul n'est fait que pour les fichiers d'O3. La valeur est rattachée aux jours qui ont déjà une moyenne journalière valide (18 heures) : un jour sans moyenne valide n'a pas de ligne. Un jour d'O3 peut avoir une moyenne valide et un maximum non valide : la case est alors vide (`NULL`), comme pour toutes les lignes NO2. Dans Neon, une case vide se teste avec `IS NULL` (jamais `= NULL`), et elle est ignorée par `AVG` et `COUNT(colonne)`.
+
+Testé le 27/11 sur les 3 capteurs O3 locaux, toute l'année 2026 : résultats identiques à une vérification indépendante qui calcule chaque période de 8 heures une par une. 5 jours d'O3 sur 937 n'ont pas de maximum valide.
+
+**Seuils de santé : ceux de l'OMS** (choix du projet, 27/11). Le projet compare ses valeurs aux niveaux recommandés par l'OMS en 2021, et non aux normes européennes :
+
+| Polluant | Indicateur | Niveau OMS 2021 |
+|---|---|---|
+| O3 | maximum journalier de la moyenne sur 8 heures (`max_moyenne_glissante_8h`) | 100 µg/m³, à ne pas dépasser plus de 3 à 4 jours par an (99e percentile) |
+| O3 | saison de pointe : moyenne de ce maximum sur les 6 mois consécutifs les plus élevés | 60 µg/m³ |
+| NO2 | moyenne sur 24 heures (`moyenne`) | 25 µg/m³, à ne pas dépasser plus de 3 à 4 jours par an (99e percentile) |
+| NO2 | moyenne annuelle | 10 µg/m³ |
+
+Le calcul du maximum sur 8 heures suit la définition de la directive européenne ; l'OMS exprime aussi son niveau pour l'O3 sur ce maximum journalier. Seuls les seuils retenus sont ceux de l'OMS. Le script ne fait que calculer les valeurs : la comparaison aux seuils se fera dans le dashboard et dans l'évaluation du modèle.
 
 ### 4.5 Tous les fichiers : `traiter_fichiers(s3, bucket, fichiers, maintenant)`
 
@@ -220,11 +261,13 @@ brut["Start"] = brut["Start"] - DECALAGE_EEA
 brut["End"] = brut["End"] - DECALAGE_EEA
 ```
 
-**En mode quotidien, filtre dès la lecture** (ajouté le 26/11) : juste après le contrôle du fichier, on ne garde que les heures à partir du début de la fenêtre de 7 jours. Les contrôles (doublons, durée…) restent faits sur le fichier entier, avant le filtre.
+**En mode quotidien, filtre dès la lecture** (ajouté le 26/11) : juste après le contrôle du fichier, on ne garde que les heures à partir du début de la fenêtre de 7 jours, **plus 7 heures avant** (ajout du 27/11 : la première moyenne sur 8 heures d'un jour commence à 17 h la veille, section 4.4). Les contrôles (doublons, durée…) restent faits sur le fichier entier, avant le filtre.
 
 ```python
 if MODE == "quotidien":
-    debut = maintenant.normalize() - pd.Timedelta(days=JOURS_A_RECALCULER)
+    debut = maintenant.normalize() - pd.Timedelta(
+        days=JOURS_A_RECALCULER, hours=7
+    )
     brut = brut[brut["Start"] >= debut]
     if brut.empty:  # aucune heure récente : capteur inactif
         inactifs.append((nom, None))  # aucune heure dans la fenêtre
@@ -233,7 +276,8 @@ if MODE == "quotidien":
 
 - **Pourquoi** : chaque fichier EEA contient toute l'année. Sans ce filtre, les compteurs du bilan portaient sur toute l'année, et une valeur anormale de mars était recomptée chaque matin. Avec le filtre, le bilan décrit exactement ce qui est envoyé.
 - **Le `if brut.empty`** est indispensable : un capteur arrêté depuis plus de 7 jours n'a plus aucune heure après le filtre. Sans cette clause de garde, `nettoyer_heures` planterait sur ce fichier vide et arrêterait tout le traitement. Le capteur est noté inactif, et on passe au suivant.
-- En mode complet, rien n'est filtré : toutes les heures sont traitées.
+- **Les 7 heures en plus** : sans elles, le premier jour de la fenêtre n'aurait pas les heures de la veille au soir. Testé le 27/11 : son maximum sur 8 heures sortait vide pour CH0002R et CH0003R, et faux pour FR01011 (78,9 au lieu de 79,6 µg/m³). Ces 7 heures ne créent pas de ligne en trop : elles forment un jour de 7 heures, écarté par la règle des 18 heures puis par la fenêtre. Elles entrent seulement dans les compteurs du bilan.
+- En mode complet, rien n'est filtré : chaque fichier est lu en entier, et les heures de la veille sont déjà là (limites au passage de 2025 à 2026 : section 11.1).
 
 **Capteurs inactifs** (E2a seulement) : chaque capteur inactif est noté sous forme de paire (nom du fichier, nombre d'heures sans donnée valide). La valeur `None` veut dire « aucune heure valide dans la fenêtre », c'est-à-dire un capteur arrêté depuis plus de 7 jours. Le bilan s'en sert pour distinguer les nouvelles pannes des anciennes (section 4.7).
 
@@ -335,9 +379,9 @@ if anciens:
 
 Le contrôle `MAX_CAPTEURS_INACTIFS` compte toujours l'ensemble des capteurs inactifs, nouveaux et anciens. Limite : si le robot ne tourne pas un jour, un capteur tombé en panne pendant ce trou peut dépasser directement les 72 heures ; il apparaît alors en `INFO`, sans `WARNING`.
 
-### 4.8 Envoi vers Neon : `connecter_neon()` et `envoyer_vers_neon(moteur, a_envoyer, maintenant)`
+### 4.8 Envoi vers Neon : `connecter_db()` et `envoyer_vers_neon(moteur, a_envoyer, maintenant)`
 
-**Connexion** : l'adresse est lue dans `DATABASE_URL` (fichier `.env` en local, secret GitHub en production). Le préfixe `postgresql://` est remplacé par `postgresql+psycopg://` pour utiliser le pilote psycopg 3, comme dans le notebook de test des connexions. Si la variable manque, le script s'arrête avec un message explicite.
+**Connexion** : par `connecter_db()`, la fonction commune de `src/db_utils.py`, écrite par Nicolas (même rôle que `s3_utils.py` pour S3). L'adresse est lue dans `DATABASE_URL` (fichier `.env` en local, secret GitHub en production), et le préfixe `postgresql://` est remplacé par `postgresql+psycopg://` pour utiliser le pilote psycopg 3. Si la variable manque, le script s'arrête avec un message explicite. Jusqu'au 27/11, le script avait sa propre copie de cette fonction, `connecter_neon()`, identique : elle a été supprimée, pour que tous les scripts se connectent de la même façon.
 
 **Table** : créée par le script si elle n'existe pas (`CREATE TABLE IF NOT EXISTS`).
 
@@ -348,6 +392,7 @@ Le contrôle `MAX_CAPTEURS_INACTIFS` compte toujours l'ensemble des capteurs ina
 | `polluant` | `TEXT` | `NO2` ou `O3` |
 | `date` | `DATE` | jour de la moyenne, en UTC (de 00:00 à 24:00 UTC, comme la météo) |
 | `moyenne` | `DOUBLE PRECISION` | moyenne journalière en µg/m³ |
+| `max_moyenne_glissante_8h` | `DOUBLE PRECISION`, vide possible | O3 : maximum journalier de la moyenne glissante sur 8 heures, en µg/m³ (section 4.4). `NULL` pour le NO2 et pour les jours d'O3 sans maximum valide |
 
 Clé primaire : `(station_code, polluant, date)`.
 
@@ -356,7 +401,7 @@ Clé primaire : `(station_code, polluant, date)`.
 - `nb_heures` : on sait seulement que chaque jour compte au moins 18 heures valides ;
 - `samplingpoint` : une ligne désigne une station et un polluant, plus un capteur. Dans tout l'historique (1 169 couples station-polluant) comme dans la fenêtre 2026, chaque couple n'a qu'un seul capteur : rien ne se mélange.
 
-**Sécurité anti-doublons** : si une station avait un jour deux capteurs pour le même polluant (capteur remplacé ou doublé), la clé primaire refuserait la deuxième ligne, toute la transaction serait annulée et Neon ne recevrait rien ce jour-là. Avant l'envoi, le script fait donc la moyenne des capteurs concernés et le signale en `WARNING` :
+**Sécurité anti-doublons** : si une station avait un jour deux capteurs pour le même polluant (capteur remplacé ou doublé), la clé primaire refuserait la deuxième ligne, toute la transaction serait annulée et Neon ne recevrait rien ce jour-là. Avant l'envoi, le script fait donc la moyenne des capteurs concernés, pour les deux colonnes de valeurs, et le signale en `WARNING` :
 
 ```python
 cle = ["station_code", "code_pays", "polluant", "date"]
@@ -365,7 +410,9 @@ if doublons.any():
     logger.warning(
         f"{doublons.sum()} doublons station-polluant-jour : moyenne des capteurs"
     )
-    lignes = lignes.groupby(cle, as_index=False)["moyenne"].mean()
+    lignes = lignes.groupby(cle, as_index=False)[
+        ["moyenne", "max_moyenne_glissante_8h"]
+    ].mean()
 ```
 
 Testé le 27/11 sur la fenêtre 2026 locale : sans doublon, aucune ligne ne change ; avec un doublon ajouté exprès, les deux lignes sont fusionnées et la clé reste unique.
@@ -401,7 +448,7 @@ Une table créée avant le 27/11, avec les anciennes colonnes, doit d'abord êtr
 3. Traitement de tous les fichiers : une seule table pour tous les jeux.
 4. Sélection de ce qu'on envoie : la fenêtre de 7 jours en quotidien, toutes les dates sauf le jour en cours en complet (sans ce filtre, un lancement en soirée pourrait garder un jour incomplet qui a déjà atteint 18 heures).
 5. Bilan.
-6. Connexion à Neon et envoi.
+6. Connexion à Neon (`connecter_db`) et envoi.
 
 Protégé par `if __name__ == "__main__":` : importer une fonction depuis un notebook ne lance pas le traitement.
 
@@ -555,7 +602,7 @@ Points d'attention quand la borne basse devient plus stricte :
 - Développé et testé avec Python 3.14 et pandas 3.0.6. Avec pandas 2, les colonnes de texte sortent en `object` au lieu de `str` et des avertissements NumPy apparaissent : utiliser les versions de `requirements.txt`.
 - Écriture choisie pour éviter un avertissement de dépréciation : `duree.dt.total_seconds() == 3600`.
 - Formatage et vérification : `ruff format src/filtre_pollution.py` puis `ruff check src/filtre_pollution.py` (`All checks passed!` attendu).
-- Dépendances du script, à faire figurer dans `requirements.txt` : `pandas`, `pyarrow` (lecture des parquet), `boto3` (S3), `python-dotenv` (fichier `.env`), `sqlalchemy` et `psycopg[binary]` (Neon).
+- Dépendances du script, à faire figurer dans `requirements.txt` : `pandas`, `pyarrow` (lecture des parquet), `boto3` (S3), `python-dotenv` (fichier `.env`), `sqlalchemy` et `psycopg[binary]` (Neon). Le script importe aussi deux fichiers de l'équipe, dans `src/` : `s3_utils.py` et `db_utils.py`.
 - En production, seul `requirements.txt` compte : versions à bloquer (`==`), puis test dans un environnement vide avant de brancher GitHub Actions.
 
 ---
@@ -564,7 +611,9 @@ Points d'attention quand la borne basse devient plus stricte :
 
 | Sujet | Dépend de |
 |---|---|
-| Commit et push des changements du 27/11 sur `feature/filtre-pollution` (fusion de `dev`, dossier `src/`, UTC, colonnes, documentation) | — |
+| Commit et push de l'indicateur 8 heures, de `connecter_db` et de la doc (deuxième commit du 27/11 ; le premier est dans la PR #10) | — |
+| Noms de la table et des colonnes : en anglais comme `cities` et `weather_daily`, ou en français (question posée à l'équipe le 27/11) | équipe |
+| Type `REAL` au lieu de `DOUBLE PRECISION` pour les valeurs, comme dans `weather_daily` (environ 20 Mo de gagnés) | équipe |
 | Premier test en quotidien sur S3 : environ 711 fichiers E2a, des chiffres proches de la section 5 | commit |
 | Test de l'écriture dans Neon sur une table de test, deux lancements de suite (section 4.8) | test S3 |
 | Dépendances dans `requirements.txt` (section 8), versions bloquées, version de Python dans `quotidien.yml` | accord de Seb |
@@ -579,7 +628,7 @@ Points d'attention quand la borne basse devient plus stricte :
 | Contrôle de couverture dans le bilan : stations inconnues ou sans coordonnées, hors des 14 déjà connues (section 11.3) | table `stations` (`docs/pistes_stations_meteo.md`) |
 | Détection des sauts entre heures voisines (piste JRC) | temps disponible |
 
-Faits le 26/11 au soir : réglages `MODE` / `JEUX`, lecture sur S3, colonne `dataset`, renommage `jour` → `date`, raison dans l'`ERROR` « aucune ligne à envoyer », bloc d'écriture dans Neon, filtre de la fenêtre dès la lecture en quotidien, alerte limitée à la borne haute, vidage de la table seulement en mode `complet` explicite, contrôle de `MODE` au lancement, alerte limitée aux capteurs devenus inactifs depuis la veille. Fait le 27/11 : branche `dev` de l'équipe fusionnée (`src/s3_utils.py`, scripts d'extraction, documentation), script déplacé dans `src/` avec `git mv`. Faits le 27/11 au soir : jours en UTC (`DECALAGE_EEA`, `maintenant` en UTC), table Neon réduite à 5 colonnes (`samplingpoint`, `nb_heures` et `dataset` retirés, `pays` renommé `code_pays`, clé `(station_code, polluant, date)`), sécurité anti-doublons avant l'envoi. Les noms de colonnes sont alignés, et l'historique repassera par les mêmes bornes que 2026, puisque le même script traite les deux jeux.
+Faits le 26/11 au soir : réglages `MODE` / `JEUX`, lecture sur S3, colonne `dataset`, renommage `jour` → `date`, raison dans l'`ERROR` « aucune ligne à envoyer », bloc d'écriture dans Neon, filtre de la fenêtre dès la lecture en quotidien, alerte limitée à la borne haute, vidage de la table seulement en mode `complet` explicite, contrôle de `MODE` au lancement, alerte limitée aux capteurs devenus inactifs depuis la veille. Fait le 27/11 : branche `dev` de l'équipe fusionnée (`src/s3_utils.py`, scripts d'extraction, documentation), script déplacé dans `src/` avec `git mv`. Faits le 27/11 au soir : jours en UTC (`DECALAGE_EEA`, `maintenant` en UTC), table Neon réduite à 5 colonnes (`samplingpoint`, `nb_heures` et `dataset` retirés, `pays` renommé `code_pays`, clé `(station_code, polluant, date)`), sécurité anti-doublons avant l'envoi. Faits le 27/11, ensuite : PR #8 fusionnée par Seb, PR #10 ouverte (UTC, 5 colonnes, doc) ; connexion par `connecter_db` de `src/db_utils.py` ; colonne `max_moyenne_glissante_8h` pour l'O3 (section 4.4) ; seuils de santé de l'OMS retenus. Les noms de colonnes sont alignés, et l'historique repassera par les mêmes bornes que 2026, puisque le même script traite les deux jeux.
 
 ---
 
@@ -643,11 +692,11 @@ JEUX_PAR_MODE = {
   | Historique 2013-2025 | 3 590 141 | |
   | 2026 en entier | environ 244 000 (219 029 au 24/11, extrapolé) | |
   | **Total fin 2026** | **environ 3,83 millions** | |
-  | Table (5 colonnes, environ 60 octets par ligne) | | environ 230 Mo |
+  | Table (6 colonnes, environ 64 octets par ligne en moyenne : 68 pour l'O3, 60 pour le NO2) | | environ 245 Mo |
   | Index de la clé station + polluant + date (environ 31 octets par ligne) | | environ 120 Mo |
-  | **Total** | | **environ 350 Mo**, puis environ 22 Mo de plus par an |
+  | **Total** | | **environ 365 Mo**, puis environ 23 Mo de plus par an |
 
-  Avant le 27/11, avec 8 colonnes et la clé capteur + date, l'estimation était d'environ 470 Mo : retirer `samplingpoint`, `nb_heures` et `dataset` fait gagner environ 120 Mo, table et index compris. Chaque index supplémentaire (par exemple sur `date` pour le dashboard) ajouterait environ 80 à 100 Mo.
+  Avant le 27/11, avec 8 colonnes et la clé capteur + date, l'estimation était d'environ 470 Mo : retirer `samplingpoint`, `nb_heures` et `dataset` fait gagner environ 120 Mo, table et index compris. La colonne du maximum sur 8 heures en ajoute environ 15 (8 octets par ligne d'O3, presque rien pour le NO2). Chaque index supplémentaire (par exemple sur `date` pour le dashboard) ajouterait environ 80 à 100 Mo.
 - Transfert réseau : 5 Go par mois sur l'offre gratuite, et la base est suspendue jusqu'au mois suivant si la limite est atteinte. Le dashboard doit donc demander des données filtrées ou déjà agrégées, jamais les 3,8 millions de lignes à chaque affichage.
 - Plus tard : remplacer le changement de `MODE` à la main par une option au lancement (`python src/filtre_pollution.py --complet`), pour ne pas oublier de remettre `quotidien`.
 
@@ -662,6 +711,11 @@ Les jointures avec les stations et la météo, le chargement de la météo dans 
 Les horodatages EEA sont en UTC+1 (`docs/dictionnaire_donnees_eea.md`). La météo, elle, est en jours UTC (de 00:00 à 24:00 UTC), et `docs/extraction.md` demande la même définition du jour pour la pollution. Avant le 27/11, le script calculait ses moyennes sur des jours UTC+1 (de 23:00 UTC la veille à 23:00 UTC) : les deux journées étaient décalées d'une heure.
 
 Depuis le 27/11, les horodatages sont ramenés en UTC dès la lecture (`DECALAGE_EEA`, section 4.5) et `maintenant` est en UTC (section 4.3). `agreger_date` n'a pas changé : ses jours sont simplement devenus des jours UTC. Reste à vérifier, comme le signale la documentation de l'équipe, que les réseaux français et suisses déclarent bien le même fuseau.
+
+Conséquences à connaître :
+- **Écart possible avec les statistiques officielles.** La directive européenne raisonne en heure d'Europe centrale (UTC+1), l'échelle des horodatages EEA. Nos jours UTC sont décalés d'une heure : nos moyennes et nos maximums sur 8 heures peuvent différer légèrement des chiffres publiés par l'EEA. Pour l'O3, l'effet est minime, puisque le pic tombe l'après-midi. Choix assumé : l'accord avec la météo, en jours UTC, compte davantage.
+- **Passage de 2025 à 2026 en mode complet (limite connue).** Les deux années sont dans deux fichiers différents (E1a et E2a), traités séparément. Avec le passage en UTC, la dernière heure du 31/12/2025 (23 h UTC) se trouve dans le fichier E2a : la moyenne de ce jour est calculée sur 23 heures au lieu de 24 (Payerne, O3 : 51,2 au lieu de 50,2 µg/m³). Le maximum sur 8 heures du 01/01/2026 est calculé sans les heures du 31/12 au soir (Payerne : même résultat qu'avec les deux fichiers réunis, 65,2 µg/m³). Un jour par capteur, toujours au-dessus des 18 heures : on laisse ainsi. Corriger demanderait de réunir les fichiers E1a et E2a de chaque capteur avant le calcul.
+- **Premier jour de l'historique (01/01/2013).** Il n'a pas de veille : ses 4 premières moyennes sur 8 heures ont moins de 6 heures et sont ignorées, mais il en reste 20, et le jour reste valide.
 
 ### 11.2 Ordre du robot quotidien
 
@@ -683,5 +737,8 @@ Les stations déjà connues sans coordonnées seront notées une fois comme « c
 - Décision 2011/850/UE, article 10 (mise à jour des données « à jour » après contrôle qualité) : https://data.public.lu/en/datasets/6704cff6e96a9ab28bfaebd2/
 - EEA, codes de validité des mesures : https://dd.eionet.europa.eu/vocabulary/aq/observationvalidity
 - Directive (UE) 2024/2881 : http://data.europa.eu/eli/dir/2024/2881/oj
+- Directive 2008/50/CE, annexe VII (maximum journalier de la moyenne sur 8 heures, règles de validité) : https://legislation.gov.uk/eudr/2008/50/annex/VII/data.htm
+- OMS, lignes directrices 2021 sur la qualité de l'air (niveaux recommandés) : https://www.ncbi.nlm.nih.gov/books/NBK574591/table/ch3.tab26/
+- EEA, état de la qualité de l'air 2026, NO2 (normes UE et niveaux OMS) : https://www.eea.europa.eu/en/analysis/publications/air-quality-status-report-2026/nitrogen-dioxide-no2
 - JRC, outil de détection d'anomalies : https://publications.jrc.ec.europa.eu/repository/handle/JRC79215
 - Neon, limites de l'offre gratuite : https://neon.com/faqs/free-plan-limits-and-quotas
