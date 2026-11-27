@@ -1,10 +1,10 @@
 table 'public villes'
-	lineageTag: 1e11a143-b2c7-4512-9a35-54533593aeb1
+	lineageTag: 73306abe-6171-497d-9f1c-f3de2635ffeb
 
 	column ville_id
 		dataType: int64
 		formatString: 0
-		lineageTag: 2e82e3ef-0ea5-4a58-8235-6473b709ff1c
+		lineageTag: 99f6ec1e-7bbe-4a84-ac78-27188df3e8f5
 		summarizeBy: none
 		sourceColumn: ville_id
 
@@ -12,7 +12,7 @@ table 'public villes'
 
 	column nom_ville
 		dataType: string
-		lineageTag: e3028cb7-0545-4a26-94c6-9383331a5f41
+		lineageTag: c4e8d052-687f-4b0c-b613-a032dd8ca5d1
 		summarizeBy: none
 		sourceColumn: nom_ville
 
@@ -20,7 +20,7 @@ table 'public villes'
 
 	column code_pays
 		dataType: string
-		lineageTag: 7c00cbfd-7176-4c9e-8669-9bc7d6d55b05
+		lineageTag: 9d1dba1c-1d2c-4081-9377-da519969b3c8
 		summarizeBy: none
 		sourceColumn: code_pays
 
@@ -28,21 +28,21 @@ table 'public villes'
 
 	column latitude
 		dataType: double
-		lineageTag: 345401ce-4660-46b6-aeb5-51d2938bd50b
-		summarizeBy: none
+		lineageTag: 60f419a8-45ee-4f75-99a6-d5437c3e29c3
+		summarizeBy: sum
 		sourceColumn: latitude
 
-		annotation SummarizationSetBy = User
+		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column longitude
 		dataType: double
-		lineageTag: 0c059bbd-28c4-4ad8-a43c-c73ec85827d8
-		summarizeBy: none
+		lineageTag: 56286aee-4d74-4bba-9a6d-1e867b761da9
+		summarizeBy: sum
 		sourceColumn: longitude
 
-		annotation SummarizationSetBy = User
+		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
@@ -50,10 +50,10 @@ table 'public villes'
 		mode: import
 		source =
 				let
-				    Source = PostgreSQL.Database("ep-holy-meadow-bhl3vrmg.c-10.eu-central-1.aws.neon.tech:5432", "neondb"),
-				    public_villes = Source{[Schema="public",Item="villes"]}[Data]
+				  Source = PostgreSQL.Database("ep-holy-meadow-bhl3vrmg.c-10.eu-central-1.aws.neon.tech", "neondb"),
+				  #"Navigation 1" = Source{[Schema = "public", Item = "villes"]}[Data]
 				in
-				    public_villes
+				  #"Navigation 1"
 
 	annotation PBI_ResultType = Table
 
