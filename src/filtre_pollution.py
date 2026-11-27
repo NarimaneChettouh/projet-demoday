@@ -20,6 +20,7 @@ Lancement, depuis la racine du dépôt :
 import io
 import logging
 import os
+import sys
 
 import pandas as pd
 from botocore.exceptions import ClientError
@@ -460,7 +461,7 @@ def main():
     fichiers = lister_fichiers(s3, bucket)
     if not fichiers:
         logger.error(f"Aucun fichier trouvé sur S3 pour {JEUX_PAR_MODE[MODE]}")
-        return
+        return 1
     for jeu in JEUX_PAR_MODE[MODE]:
         nombre = len([cle for j, cle in fichiers if j == jeu])
         logger.info(f"{jeu} : {nombre} fichiers trouvés")
@@ -481,6 +482,11 @@ def main():
     moteur = connecter_db()
     envoyer_vers_neon(moteur, a_envoyer, maintenant)
 
+    # Code de sortie pour GitHub Actions : 1 = lancement affiché en rouge, à regarder
+    if a_envoyer.empty or len(inactifs) > MAX_CAPTEURS_INACTIFS:
+        return 1
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
