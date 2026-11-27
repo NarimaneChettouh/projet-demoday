@@ -1,9 +1,9 @@
 table 'public mesures_journalieres'
-	lineageTag: f00dc2e8-fb30-4631-970b-5a68eae8ac18
+	lineageTag: e1dd503a-1980-40d2-aa37-c71a9d3138ab
 
 	column station_code
 		dataType: string
-		lineageTag: ff847f24-aea4-498b-9d42-f23b68b4f08c
+		lineageTag: f2ac66e7-8edd-4479-a607-5a27803669e4
 		summarizeBy: none
 		sourceColumn: station_code
 
@@ -11,7 +11,7 @@ table 'public mesures_journalieres'
 
 	column code_pays
 		dataType: string
-		lineageTag: baa40bed-1ea5-4845-a2ec-b987d859be6f
+		lineageTag: 22167b9d-f945-4bcd-9339-98fe1f5e736c
 		summarizeBy: none
 		sourceColumn: code_pays
 
@@ -19,7 +19,7 @@ table 'public mesures_journalieres'
 
 	column polluant
 		dataType: string
-		lineageTag: ff00b0e4-c2dc-4915-a352-e9eb1925730f
+		lineageTag: eb5ffaa9-d4a5-4877-b48c-cc04a653f7c2
 		summarizeBy: none
 		sourceColumn: polluant
 
@@ -28,14 +28,14 @@ table 'public mesures_journalieres'
 	column date
 		dataType: dateTime
 		formatString: Long Date
-		lineageTag: 767ea073-1182-4df7-b646-e1df876971f0
+		lineageTag: df4a27d8-4519-430b-bd88-024ae7d36ff9
 		summarizeBy: none
 		sourceColumn: date
 
 		variation Variation
 			isDefault
-			relationship: f8b3799c-0937-475e-9114-1fb91cbe083e
-			defaultHierarchy: LocalDateTable_53c94902-5106-46e8-8ab4-690507dfdf42.'Hiérarchie de dates'
+			relationship: 4ce5748a-8fcc-4e48-976c-6cec30d68e3e
+			defaultHierarchy: LocalDateTable_2d788442-8ddd-40aa-b9cd-f59be4f1849b.'Hiérarchie de dates'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -43,21 +43,21 @@ table 'public mesures_journalieres'
 
 	column moyenne
 		dataType: double
-		lineageTag: 2b730fff-e3bd-4c4a-b079-66a1452a0be7
-		summarizeBy: none
+		lineageTag: ebe623e9-83db-452c-bb0d-7b0f40168f31
+		summarizeBy: sum
 		sourceColumn: moyenne
 
-		annotation SummarizationSetBy = User
+		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column max_moyenne_glissante_8h
 		dataType: double
-		lineageTag: a27f0511-a4f3-4c13-be11-a4186a926bc9
-		summarizeBy: none
+		lineageTag: 57a31ba5-055c-48d5-b2c6-0b7be43f520f
+		summarizeBy: sum
 		sourceColumn: max_moyenne_glissante_8h
 
-		annotation SummarizationSetBy = User
+		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
@@ -65,10 +65,10 @@ table 'public mesures_journalieres'
 		mode: import
 		source =
 				let
-				    Source = PostgreSQL.Database("ep-holy-meadow-bhl3vrmg.c-10.eu-central-1.aws.neon.tech:5432", "neondb"),
-				    public_mesures_journalieres = Source{[Schema="public",Item="mesures_journalieres"]}[Data]
+				  Source = PostgreSQL.Database("ep-holy-meadow-bhl3vrmg.c-10.eu-central-1.aws.neon.tech", "neondb"),
+				  #"Navigation 1" = Source{[Schema = "public", Item = "mesures_journalieres"]}[Data]
 				in
-				    public_mesures_journalieres
+				  #"Navigation 1"
 
 	annotation PBI_ResultType = Table
 

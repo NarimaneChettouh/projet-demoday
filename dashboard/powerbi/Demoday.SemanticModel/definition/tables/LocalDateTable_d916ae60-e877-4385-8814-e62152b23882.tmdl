@@ -1,13 +1,13 @@
-table DateTableTemplate_43dbc7cd-e61e-40ed-a59c-8ca1193acab3
+table LocalDateTable_d916ae60-e877-4385-8814-e62152b23882
 	isHidden
-	isPrivate
-	lineageTag: 5d9b4187-3d19-49f6-9189-e1c9a4236426
+	showAsVariationsOnly
+	lineageTag: 589700bb-6524-44c2-a7d5-13f652cdaf41
 
 	column Date
 		dataType: dateTime
 		isHidden
 		formatString: General Date
-		lineageTag: 4a5cc2e9-26c9-41fb-bd21-2afef379f129
+		lineageTag: 893f137e-61cd-4762-b7a3-edcca66193bb
 		dataCategory: PaddedDateTableDates
 		summarizeBy: none
 		isNameInferred
@@ -19,7 +19,7 @@ table DateTableTemplate_43dbc7cd-e61e-40ed-a59c-8ca1193acab3
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: d289bf56-42bc-476e-8722-1e64e4206808
+		lineageTag: a96683e8-03f8-4f09-8cf1-24e3ecfbeb47
 		dataCategory: Years
 		summarizeBy: none
 
@@ -31,7 +31,7 @@ table DateTableTemplate_43dbc7cd-e61e-40ed-a59c-8ca1193acab3
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: 33159c4b-118b-4937-a25e-4a63d11135d9
+		lineageTag: df18071a-43d8-4202-9e85-7cbbd25f3df6
 		dataCategory: MonthOfYear
 		summarizeBy: none
 
@@ -42,7 +42,7 @@ table DateTableTemplate_43dbc7cd-e61e-40ed-a59c-8ca1193acab3
 	column Mois = FORMAT([Date], "MMMM")
 		dataType: string
 		isHidden
-		lineageTag: 65de23c7-0f85-41bc-a4d8-ab7899266d8b
+		lineageTag: bf0de84e-4bcb-48fa-a51d-879fcb042aa9
 		dataCategory: Months
 		summarizeBy: none
 		sortByColumn: NoMois
@@ -55,7 +55,7 @@ table DateTableTemplate_43dbc7cd-e61e-40ed-a59c-8ca1193acab3
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: e38e89b8-a716-453d-a239-2871520e83a9
+		lineageTag: 189e0ad4-1e2a-49ec-af3d-82ababbf5543
 		dataCategory: QuarterOfYear
 		summarizeBy: none
 
@@ -66,7 +66,7 @@ table DateTableTemplate_43dbc7cd-e61e-40ed-a59c-8ca1193acab3
 	column Trimestre = "Trim " & [NoTrimestre]
 		dataType: string
 		isHidden
-		lineageTag: 0379d661-2986-427a-84fe-97ddabcd68e5
+		lineageTag: 6f55c1c5-64f4-48e9-ab17-b874745540a9
 		dataCategory: Quarters
 		summarizeBy: none
 		sortByColumn: NoTrimestre
@@ -79,7 +79,7 @@ table DateTableTemplate_43dbc7cd-e61e-40ed-a59c-8ca1193acab3
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: e8c1d7bd-1f6c-40e9-bdee-a21659e368a2
+		lineageTag: 3d87a329-fc80-4772-a005-78bd0744c046
 		dataCategory: DayOfMonth
 		summarizeBy: none
 
@@ -88,31 +88,29 @@ table DateTableTemplate_43dbc7cd-e61e-40ed-a59c-8ca1193acab3
 		annotation TemplateId = Day
 
 	hierarchy 'Hiérarchie de dates'
-		lineageTag: 1a167cb9-dc6d-4ae7-b837-b0d4953ee9c5
+		lineageTag: 2adc8fbb-289b-4078-941b-8629ce88faab
 
 		level Année
-			lineageTag: b10c5245-6335-4a47-ac25-66804bdc4c6d
+			lineageTag: 262e9c80-7dce-4eb9-bf8d-a70b785be725
 			column: Année
 
 		level Trimestre
-			lineageTag: 0ed1dff1-e448-47c9-a52a-225bdb9b7f70
+			lineageTag: 5862d57e-394f-4890-a2b4-b99c50713e7b
 			column: Trimestre
 
 		level Mois
-			lineageTag: c9f6a1c4-7142-4708-8b2e-bf358bd8f97f
+			lineageTag: a41e7a1e-5c2c-4be1-bed4-84cef7e645c5
 			column: Mois
 
 		level Jour
-			lineageTag: 4765a9c8-5737-496c-ac90-81fa41e91e57
+			lineageTag: 3089bd02-e9a4-4a87-a318-1939784a0abb
 			column: Jour
 
 		annotation TemplateId = DateHierarchy
 
-	partition DateTableTemplate_43dbc7cd-e61e-40ed-a59c-8ca1193acab3 = calculated
+	partition LocalDateTable_d916ae60-e877-4385-8814-e62152b23882 = calculated
 		mode: import
-		source = Calendar(Date(2015,1,1), Date(2015,1,1))
+		source = Calendar(Date(Year(MIN('public meteo_journaliere'[date_utc])), 1, 1), Date(Year(MAX('public meteo_journaliere'[date_utc])), 12, 31))
 
-	annotation __PBI_TemplateDateTable = true
-
-	annotation DefaultItem = DateHierarchy
+	annotation __PBI_LocalDateTable = true
 
