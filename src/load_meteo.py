@@ -3,16 +3,16 @@ load_meteo.py — Nettoyage de la météo ERA5 (S3) et chargement dans la base N
 
 Entrée  : les CSV mensuels de S3, data/raw/era5/era5_AAAA_MM.csv (produits par extract_meteo.py)
 Sortie  : deux tables PostgreSQL
-            - cities         : une ligne par ville (75 villes)
-            - weather_daily  : une ligne par ville et par jour
+            - villes             : une ligne par ville (75 villes)
+            - meteo_journaliere  : une ligne par ville et par jour
 
 Étapes :
   1. lecture de tous les CSV météo depuis S3 ;
   2. nettoyage (règles ci-dessous), avec un rapport de ce qui a été écarté ou corrigé ;
   3. contrôles de qualité avant chargement ;
   4. chargement dans la base, dans une seule transaction :
-       - cities        : insérées ou mises à jour (UPSERT) ;
-       - weather_daily : la table est vidée puis entièrement rechargée.
+       - villes            : insérées ou mises à jour (UPSERT) ;
+       - meteo_journaliere : la table est vidée puis entièrement rechargée.
      Si une erreur survient, rien n'est modifié dans la base.
 
 Règles de nettoyage :
@@ -51,16 +51,16 @@ COLONNES_POSITIVES = ["wind_ms", "gust_ms", "pblh_m", "precip_mm", "solar_mj_m2"
 
 # Même définition que dans sql/schema.sql
 SQL_CREATION = """
-CREATE TABLE IF NOT EXISTS cities (
-    city_id        SMALLINT PRIMARY KEY,
-    city_name      TEXT NOT NULL,
-    country_code   CHAR(2) NOT NULL CHECK (country_code IN ('FR', 'CH')),
+CREATE TABLE IF NOT EXISTS villes (
+    ville_id       SMALLINT PRIMARY KEY,
+    nom_ville      TEXT NOT NULL,
+    code_pays      CHAR(2) NOT NULL CHECK (code_pays IN ('FR', 'CH')),
     latitude       DOUBLE PRECISION NOT NULL,
     longitude      DOUBLE PRECISION NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS weather_daily (
-    city_id         SMALLINT NOT NULL REFERENCES cities (city_id),
+CREATE TABLE IF NOT EXISTS meteo_journaliere (
+    ville_id        SMALLINT NOT NULL REFERENCES villes (ville_id),
     date_utc        DATE     NOT NULL,
     temp_c          REAL,
     temp_max_c      REAL,
@@ -72,16 +72,16 @@ CREATE TABLE IF NOT EXISTS weather_daily (
     cloud_fraction  REAL CHECK (cloud_fraction BETWEEN 0 AND 1),
     precip_mm       REAL CHECK (precip_mm >= 0),
     solar_mj_m2     REAL CHECK (solar_mj_m2 >= 0),
-    PRIMARY KEY (city_id, date_utc)
+    PRIMARY KEY (ville_id, date_utc)
 );
 """
 
 SQL_UPSERT_VILLE = """
-INSERT INTO cities (city_id, city_name, country_code, latitude, longitude)
-VALUES (:city_id, :city_name, :country_code, :latitude, :longitude)
-ON CONFLICT (city_id) DO UPDATE SET
-    city_name    = EXCLUDED.city_name,
-    country_code = EXCLUDED.country_code,
+INSERT INTO villes (ville_id, nom_ville, code_pays, latitude, longitude)
+VALUES (:ville_id, :nom_ville, :code_pays, :latitude, :longitude)
+ON CONFLICT (ville_id) DO UPDATE SET
+    nom_ville    = EXCLUDED.nom_ville,
+    code_pays    = EXCLUDED.code_pays,
     latitude     = EXCLUDED.latitude,
     longitude    = EXCLUDED.longitude;
 """
@@ -154,14 +154,14 @@ def separer_tables(df):
     villes = (
         df[["id", "cityName", "countryCode", "latitude", "longitude"]]
         .drop_duplicates(subset="id")
-        .rename(columns={"id": "city_id", "cityName": "city_name", "countryCode": "country_code"})
-        .sort_values("city_id")
+        .rename(columns={"id": "ville_id", "cityName": "nom_ville", "countryCode": "code_pays"})
+        .sort_values("ville_id")
         .reset_index(drop=True)
     )
     meteo = (
         df[["id", "date_utc"] + COLONNES_METEO]
-        .rename(columns={"id": "city_id"})
-        .sort_values(["city_id", "date_utc"])
+        .rename(columns={"id": "ville_id"})
+        .sort_values(["ville_id", "date_utc"])
         .reset_index(drop=True)
     )
     return villes, meteo
@@ -173,10 +173,10 @@ def separer_tables(df):
 
 def controler(villes, meteo):
     """Vérifie les données avant chargement. Lève une erreur si un contrôle échoue."""
-    assert villes["city_id"].is_unique, "identifiant de ville en double"
-    assert set(villes["country_code"]) <= {"FR", "CH"}, "code pays inattendu"
-    assert not meteo.duplicated(subset=["city_id", "date_utc"]).any(), "doublon ville/jour"
-    assert set(meteo["city_id"]) <= set(villes["city_id"]), "ville inconnue dans la météo"
+    assert villes["ville_id"].is_unique, "identifiant de ville en double"
+    assert set(villes["code_pays"]) <= {"FR", "CH"}, "code pays inattendu"
+    assert not meteo.duplicated(subset=["ville_id", "date_utc"]).any(), "doublon ville/jour"
+    assert set(meteo["ville_id"]) <= set(villes["ville_id"]), "ville inconnue dans la météo"
     assert meteo[COLONNES_METEO].notna().all().all(), "valeur manquante"
     assert meteo["rh_pct"].between(0, 100).all(), "humidité hors [0, 100]"
     assert meteo["cloud_fraction"].between(0, 1).all(), "couverture nuageuse hors [0, 1]"
@@ -203,17 +203,17 @@ def charger(villes, meteo):
                 conn.execute(text(instruction))
 
         conn.execute(text(SQL_UPSERT_VILLE), villes.to_dict(orient="records"))
-        print(f"cities : {len(villes)} villes insérées ou mises à jour")
+        print(f"villes : {len(villes)} villes insérées ou mises à jour")
 
-        conn.execute(text("DELETE FROM weather_daily"))
+        conn.execute(text("DELETE FROM meteo_journaliere"))
         meteo.to_sql(
-            "weather_daily", conn, if_exists="append", index=False,
+            "meteo_journaliere", conn, if_exists="append", index=False,
             method="multi", chunksize=4000,   # 4000 lignes par requête
         )
-        print(f"weather_daily : table vidée puis {len(meteo)} lignes chargées")
+        print(f"meteo_journaliere : table vidée puis {len(meteo)} lignes chargées")
 
         # Vérification après chargement
-        nb = conn.execute(text("SELECT COUNT(*) FROM weather_daily")).scalar()
+        nb = conn.execute(text("SELECT COUNT(*) FROM meteo_journaliere")).scalar()
         if nb != len(meteo):
             raise RuntimeError(f"{nb} lignes en base au lieu de {len(meteo)} : chargement annulé")
 

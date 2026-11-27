@@ -1,0 +1,28 @@
+# Donnees et fichiers Parquet
+pandas
+numpy
+pyarrow
+
+# Configuration et requetes HTTP
+python-dotenv
+requests
+
+# AWS S3 et Google Earth Engine (import ee)
+boto3
+botocore
+earthengine-api
+
+# PostgreSQL / Neon (pilote psycopg 3)
+SQLAlchemy
+psycopg[binary]
+
+# Dashboard
+streamlit
+
+# Exploration et notebooks
+
+matplotlib
+plotly
+ipython
+ipykernel
+s3fs
