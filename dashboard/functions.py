@@ -42,35 +42,35 @@ def lire(sql, params=None):
 
 def charger_dimensions():
     return lire(
-        "SELECT DISTINCT pays, polluant, station_code "
-        "FROM public.mesures_journalieres ORDER BY pays, polluant, station_code"
+        "SELECT DISTINCT code_pays, polluant, station_code "
+        "FROM public.mesures_journalieres ORDER BY code_pays, polluant, station_code"
     )
 
 
-def charger_bornes(pays, polluant):
+def charger_bornes(code_pays, polluant):
     bornes = lire(
         "SELECT MIN(date) AS debut, MAX(date) AS fin "
-        "FROM public.mesures_journalieres WHERE pays=:pays AND polluant=:polluant",
-        {"pays": pays, "polluant": polluant},
+        "FROM public.mesures_journalieres WHERE code_pays=:code_pays AND polluant=:polluant",
+        {"code_pays": code_pays, "polluant": polluant},
     ).iloc[0]
     return pd.Timestamp(bornes.debut).date(), pd.Timestamp(bornes.fin).date()
 
 
-def charger_mesures(pays, polluant, station, debut, fin):
-    params = {"pays": pays, "polluant": polluant, "debut": debut, "fin": fin}
+def charger_mesures(code_pays, polluant, station, debut, fin):
+    params = {"code_pays": code_pays, "polluant": polluant, "debut": debut, "fin": fin}
     sql = (
-        "SELECT date, station_code, samplingpoint, moyenne, nb_heures, dataset "
-        "FROM public.mesures_journalieres WHERE pays=:pays AND polluant=:polluant "
+        "SELECT date, code_pays, polluant, station_code, moyenne, max_moyenne_glissante_8h "
+        "FROM public.mesures_journalieres WHERE code_pays=:code_pays AND polluant=:polluant "
         "AND date BETWEEN :debut AND :fin"
     )
     if station != "Toutes":
         sql += " AND station_code=:station"
         params["station"] = station
-    return lire(sql + " ORDER BY date, station_code, samplingpoint LIMIT 50001", params)
+    return lire(sql + " ORDER BY date, station_code LIMIT 50001", params)
 
 
-def stations_disponibles(dimensions, pays, polluant):
-    selection = dimensions[(dimensions.pays == pays) & (dimensions.polluant == polluant)]
+def stations_disponibles(dimensions, code_pays, polluant):
+    selection = dimensions[(dimensions.code_pays == code_pays) & (dimensions.polluant == polluant)]
     return sorted(selection.station_code.unique())
 
 
@@ -85,7 +85,8 @@ def preparer_mesures(df):
 
 
 def serie_journaliere(df):
-    return df.pivot_table(index="date", columns="station_code", values="moyenne", aggfunc="mean")
+    # La clé primaire garantit une mesure par station, polluant et jour.
+    return df.pivot(index="date", columns="station_code", values="moyenne").sort_index()
 
 
 def export_csv(df):

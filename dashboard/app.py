@@ -27,13 +27,13 @@ try:
         st.info("Aucune donnée disponible.")
         st.stop()
 
-    pays = st.sidebar.selectbox("Pays", sorted(dimensions.pays.unique()))
-    choix = dimensions[dimensions.pays == pays]
+    code_pays = st.sidebar.selectbox("Pays", sorted(dimensions.code_pays.unique()))
+    choix = dimensions[dimensions.code_pays == code_pays]
     polluant = st.sidebar.selectbox("Polluant", sorted(choix.polluant.unique()))
-    stations = stations_disponibles(dimensions, pays, polluant)
+    stations = stations_disponibles(dimensions, code_pays, polluant)
     station = st.sidebar.selectbox("Station", ["Toutes", *stations])
 
-    premiere, derniere = charger_bornes(pays, polluant)
+    premiere, derniere = charger_bornes(code_pays, polluant)
     periode = st.sidebar.date_input(
         "Période",
         value=(debut_par_defaut(premiere, derniere), derniere),
@@ -48,7 +48,7 @@ try:
         st.warning("Limiter la période à 366 jours.")
         st.stop()
 
-    df = charger_mesures(pays, polluant, station, debut, fin)
+    df = charger_mesures(code_pays, polluant, station, debut, fin)
 except Exception:
     st.error("Lecture Neon impossible. Vérifier DATABASE_URL, les droits et la table attendue.")
     st.stop()
@@ -66,7 +66,8 @@ a.metric("Lignes", len(df))
 b.metric("Stations", df.station_code.nunique())
 st.line_chart(serie_journaliere(df), y_label="µg/m³")
 st.caption(
-    "Moyenne par station et jour si plusieurs points sont présents. "
+    "Moyenne journalière par station. Le maximum des moyennes glissantes sur 8 h "
+    "est disponible dans le tableau et le CSV lorsqu’il est renseigné. "
     "Valeurs issues du pipeline, sans interprétation réglementaire."
 )
 st.dataframe(df, hide_index=True)
