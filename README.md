@@ -17,9 +17,11 @@ Les données météorologiques peuvent elles avoir un rôle prédictif ?
 - [Extraction des données](docs/extraction.md) : sources, mode d'emploi des scripts, limites connues
 - [Dictionnaire de données ERA5](docs/dictionnaire_donnees_era5.md)
 - [Dictionnaire de données EEA](docs/dictionnaire_donnees_eea.md)
+- [Traitement de la pollution](docs/filtre_pollution.md) : nettoyage des mesures EEA, moyennes journalières, maximum sur 8 h de l'O3 et chargement dans la base
 - [Chargement de la météo](docs/chargement_meteo.md) : nettoyage, contrôles et chargement dans la base
 - [Table des stations](docs/stations.md) : rattachement des stations aux villes de la météo
 - [Schéma de la base de données](docs/schema_bdd.md) : tables, liens et vue pour le modèle
+
     
 # Collaborateurs :
 Narimane Chettouh<br>
