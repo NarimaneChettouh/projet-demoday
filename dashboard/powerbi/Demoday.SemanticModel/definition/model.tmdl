@@ -1,0 +1,25 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["public mesures_journalieres","public meteo_journaliere","public stations","public villes"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'public mesures_journalieres'
+ref table DateTableTemplate_43dbc7cd-e61e-40ed-a59c-8ca1193acab3
+ref table LocalDateTable_53c94902-5106-46e8-8ab4-690507dfdf42
+ref table 'public meteo_journaliere'
+ref table LocalDateTable_45207190-7f5c-4cc9-a373-222c5bd6907f
+ref table 'public stations'
+ref table 'public villes'
+
+ref cultureInfo fr-FR
+

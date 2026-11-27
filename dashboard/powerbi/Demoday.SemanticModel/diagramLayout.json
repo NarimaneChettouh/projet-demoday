@@ -1,0 +1,74 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 75
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 327.38305001469405,
+            "y": 260.99255538979895
+          },
+          "nodeIndex": "public mesures_journalieres",
+          "nodeLineageTag": "f00dc2e8-fb30-4631-970b-5a68eae8ac18",
+          "size": {
+            "height": 615,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 785.383050014694,
+            "y": 0
+          },
+          "nodeIndex": "public meteo_journaliere",
+          "nodeLineageTag": "d08fc22b-98e2-4bcb-a3c4-ddf2d48c57c9",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -6.0148892204020967
+          },
+          "nodeIndex": "public stations",
+          "nodeLineageTag": "cb5deac7-a66f-4913-8db2-07da042bef27",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 334.20156119318534,
+            "y": 32.844697959845476
+          },
+          "nodeIndex": "public villes",
+          "nodeLineageTag": "1e11a143-b2c7-4512-9a35-54533593aeb1",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 3
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

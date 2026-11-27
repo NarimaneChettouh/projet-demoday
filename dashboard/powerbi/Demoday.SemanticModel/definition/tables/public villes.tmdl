@@ -1,0 +1,59 @@
+table 'public villes'
+	lineageTag: 1e11a143-b2c7-4512-9a35-54533593aeb1
+
+	column ville_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e82e3ef-0ea5-4a58-8235-6473b709ff1c
+		summarizeBy: none
+		sourceColumn: ville_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom_ville
+		dataType: string
+		lineageTag: e3028cb7-0545-4a26-94c6-9383331a5f41
+		summarizeBy: none
+		sourceColumn: nom_ville
+
+		annotation SummarizationSetBy = Automatic
+
+	column code_pays
+		dataType: string
+		lineageTag: 7c00cbfd-7176-4c9e-8669-9bc7d6d55b05
+		summarizeBy: none
+		sourceColumn: code_pays
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: double
+		lineageTag: 345401ce-4660-46b6-aeb5-51d2938bd50b
+		summarizeBy: none
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column longitude
+		dataType: double
+		lineageTag: 0c059bbd-28c4-4ad8-a43c-c73ec85827d8
+		summarizeBy: none
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'public villes' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("ep-holy-meadow-bhl3vrmg.c-10.eu-central-1.aws.neon.tech:5432", "neondb"),
+				    public_villes = Source{[Schema="public",Item="villes"]}[Data]
+				in
+				    public_villes
+
+	annotation PBI_ResultType = Table
+
