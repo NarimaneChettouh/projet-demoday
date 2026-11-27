@@ -6,7 +6,8 @@ Chaque matin, le script :
 1. lit les fichiers sur S3 en bruts horaires (un fichier par capteur) ;
 2. contrôle chaque fichier et écarte ceux qui ne sont pas conformes ;
 3. garde les mesures valides et plausibles ;
-4. calcule la moyenne journalière (au moins 18 heures valides) ;
+4. calcule la moyenne journalière (au moins 18 heures valides) et, pour l'O3,
+   le maximum journalier de la moyenne glissante sur 8 heures ;
 5. garde les 7 derniers jours, car les données sont révisées pendant environ 24 heures ;
 6. écrit le résultat dans Neon, en remplaçant les jours déjà présents ;
 7. affiche un bilan.
@@ -22,9 +23,10 @@ import os
 
 import pandas as pd
 from botocore.exceptions import ClientError
-from dotenv import find_dotenv, load_dotenv
+from sqlalchemy import text
+
+from db_utils import connecter_db
 from s3_utils import connecter_s3, lister_cles
-from sqlalchemy import create_engine, text
 
 # %% Réglages
 MODE = "quotidien"  # "complet" : une seule fois (E1a + E2a) ; "quotidien" : chaque matin (E2a)
@@ -46,6 +48,9 @@ JEUX_PAR_MODE = {
 POLLUANTS = {8: "NO2", 7: "O3"}  # codes EEA -> noms
 CODES_VALIDES = [1, 2, 3, 4]  # le code 4 porte toutes les mesures valides d'O3
 HEURES_MIN = 18  # un jour compte s'il a au moins 18 heures valides
+# maximum journalier de la moyenne glissante sur 8 h (directive 2008/50/CE, annexe VII)
+HEURES_MIN_8H = 6  # une moyenne sur 8 h compte si elle a au moins 6 heures valides
+MOYENNES_8H_MIN = 18  # un jour compte s'il a au moins 18 moyennes sur 8 h valides
 BORNES = {  # µg/m³ (minimum, maximum) par code de polluant
     # NO2 : max = limite certifiée EN 14211
     # min = -2 : seules 0,01 % des heures 2026 sont sous -1,8, arrondi à l'entier inférieur
@@ -176,6 +181,17 @@ def nettoyer_heures(df, maintenant):
 # %% Agrégation journalière d'un fichier
 
 
+def max_moyenne_8h(df):
+    """O3 : maximum journalier de la moyenne glissante sur 8 heures, par date.
+    Chaque moyenne sur 8 h est rattachée au jour de sa dernière heure : la première
+    d'un jour va de 17 h la veille à 1 h, la dernière de 16 h à 24 h."""
+    # Une ligne par heure, y compris les heures manquantes (vides)
+    heures = df.set_index("Start")["Value"].sort_index().asfreq("h")
+    moyennes_8h = heures.rolling(8, min_periods=HEURES_MIN_8H).mean()
+    par_jour = moyennes_8h.groupby(moyennes_8h.index.floor("D")).agg(["max", "count"])
+    return par_jour.loc[par_jour["count"] >= MOYENNES_8H_MIN, "max"]
+
+
 def agreger_date(df):
     """Transforme les heures propres d'un capteur en moyennes journalières
     (seulement les jours avec au moins HEURES_MIN heures valides)."""
@@ -201,6 +217,11 @@ def agreger_date(df):
     )
     jours["polluant"] = jours["Pollutant"].map(POLLUANTS)
 
+    # O3 seulement : maximum journalier de la moyenne glissante sur 8 h (vide pour le NO2)
+    jours["max_moyenne_glissante_8h"] = float("nan")
+    if (jours["polluant"] == "O3").any():
+        jours["max_moyenne_glissante_8h"] = jours["date"].map(max_moyenne_8h(df))
+
     jours = jours.rename(columns={"Samplingpoint": "samplingpoint"})
     return jours[
         [
@@ -210,6 +231,7 @@ def agreger_date(df):
             "polluant",
             "date",
             "moyenne",
+            "max_moyenne_glissante_8h",
             "nb_heures",
         ]
     ]
@@ -241,10 +263,12 @@ def traiter_fichiers(s3, bucket, fichiers, maintenant):
         brut["Start"] = brut["Start"] - DECALAGE_EEA
         brut["End"] = brut["End"] - DECALAGE_EEA
 
-        # En quotidien, on ne garde que les heures de la fenêtre :
-        # le bilan décrit alors exactement ce qui est envoyé
+        # En quotidien, on ne garde que les heures de la fenêtre, plus 7 heures avant
+        # (la première moyenne sur 8 h d'un jour commence à 17 h la veille)
         if MODE == "quotidien":
-            debut = maintenant.normalize() - pd.Timedelta(days=JOURS_A_RECALCULER)
+            debut = maintenant.normalize() - pd.Timedelta(
+                days=JOURS_A_RECALCULER, hours=7
+            )
             brut = brut[brut["Start"] >= debut]
             if brut.empty:  # aucune heure récente : capteur inactif
                 inactifs.append((nom, None))  # aucune heure dans la fenêtre
@@ -355,6 +379,7 @@ COLONNES_NEON = [
     "polluant",
     "date",
     "moyenne",
+    "max_moyenne_glissante_8h",
 ]
 
 CREATION_TABLE = f"""
@@ -364,19 +389,10 @@ CREATE TABLE IF NOT EXISTS {TABLE_NEON} (
     polluant TEXT NOT NULL,
     date DATE NOT NULL,
     moyenne DOUBLE PRECISION NOT NULL,
+    max_moyenne_glissante_8h DOUBLE PRECISION,
     PRIMARY KEY (station_code, polluant, date)
 )
 """
-
-
-def connecter_neon():
-    """Crée la connexion à Neon avec DATABASE_URL (fichier .env ou secret GitHub)."""
-    load_dotenv(find_dotenv(usecwd=True))
-    url = os.getenv("DATABASE_URL")
-    if not url:
-        raise RuntimeError("DATABASE_URL introuvable : vérifier le .env ou les secrets")
-    url = url.replace("postgresql://", "postgresql+psycopg://", 1)
-    return create_engine(url)
 
 
 def envoyer_vers_neon(moteur, a_envoyer, maintenant):
@@ -399,7 +415,9 @@ def envoyer_vers_neon(moteur, a_envoyer, maintenant):
         logger.warning(
             f"{doublons.sum()} doublons station-polluant-jour : moyenne des capteurs"
         )
-        lignes = lignes.groupby(cle, as_index=False)["moyenne"].mean()
+        lignes = lignes.groupby(cle, as_index=False)[
+            ["moyenne", "max_moyenne_glissante_8h"]
+        ].mean()
 
     aujourdhui = maintenant.normalize()
     debut = aujourdhui - pd.Timedelta(days=JOURS_A_RECALCULER)
@@ -460,7 +478,7 @@ def main():
     ecrire_bilan(totaux, inactifs, a_envoyer)
 
     # 4. Envoi vers Neon (la table n'est pas touchée si rien n'est à envoyer)
-    moteur = connecter_neon()
+    moteur = connecter_db()
     envoyer_vers_neon(moteur, a_envoyer, maintenant)
 
 
