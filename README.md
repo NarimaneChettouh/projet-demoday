@@ -19,6 +19,7 @@ Les données météorologiques peuvent elles avoir un rôle prédictif ?
 - [Dictionnaire de données EEA](docs/dictionnaire_donnees_eea.md)
 - [Chargement de la météo](docs/chargement_meteo.md) : nettoyage, contrôles et chargement dans la base
 - [Table des stations](docs/stations.md) : rattachement des stations aux villes de la météo
+- [Schéma de la base de données](docs/schema_bdd.md) : tables, liens et vue pour le modèle
     
 # Collaborateurs :
 Narimane Chettouh<br>
