@@ -7,68 +7,36 @@ Les données brutes (horaires pour la pollution) restent dans le bucket S3 (`dat
 
 ## Diagramme
 
-```mermaid
-erDiagram
-    villes ||--o{ meteo_journaliere : "météo du jour"
-    villes ||--o{ stations : "ville la plus proche"
-    stations ||..o{ mesures_journalieres : "station_code (lien non contraint)"
+![Schéma de la base de données](images/schema_bdd.svg)
 
-    villes {
-        smallint ville_id PK
-        text nom_ville
-        char code_pays "FR ou CH"
-        double latitude
-        double longitude
-    }
-    meteo_journaliere {
-        smallint ville_id PK, FK
-        date date_utc PK
-        real temp_c
-        real temp_max_c
-        real rh_pct
-        real wind_ms
-        real gust_ms
-        real mslp_hpa
-        real pblh_m
-        real cloud_fraction
-        real precip_mm
-        real solar_mj_m2
-    }
-    stations {
-        text station_code PK "ex. FR01016"
-        char code_pays
-        text type_station "background, traffic, industrial"
-        text zone "urban, suburban, rural..."
-        double latitude
-        double longitude
-        smallint ville_id FK
-        real distance_ville_km
-    }
-    mesures_journalieres {
-        text station_code PK
-        text polluant PK "NO2 ou O3"
-        date date PK
-        text code_pays
-        double moyenne "µg/m³"
-    }
-```
+Le diagramme est généré avec [dbdiagram.io](https://dbdiagram.io) à partir du fichier [`schema_bdd.dbml`](schema_bdd.dbml),
+lui-même extrait de la base. Pour le mettre à jour après une modification de la base : modifier le fichier DBML
+(ou le régénérer depuis la base), le coller dans dbdiagram, puis réexporter l'image dans `docs/images/`.
 
-Trait plein : clé étrangère vérifiée par la base. Trait pointillé : lien logique, non vérifié par la base (voir plus bas).
+Les liens `villes` → `meteo_journaliere` et `villes` → `stations` sont des **clés étrangères** vérifiées par la base.
+Le lien `mesures_journalieres` → `stations` est un **lien logique**, non vérifié par la base (voir plus bas).
 
 ## Tables
 
-| Table | Une ligne = | Clé primaire | Produite par | Volume |
-|---|---|---|---|---|
-| `villes` | une ville de la météo | `ville_id` | `src/load_meteo.py` | 75 |
-| `meteo_journaliere` | une ville, un jour (UTC) | (`ville_id`, `date_utc`) | `src/load_meteo.py` | 380 250 (01.01.2013 → 18.11.2026) |
-| `stations` | une station de mesure | `station_code` | `src/maj_stations.py` | 841 |
-| `mesures_journalieres` | une station, un polluant, un jour (UTC) | (`station_code`, `polluant`, `date`) | `src/filtre_pollution.py` | à compléter |
+| Table | Une ligne = | Clé primaire | Produite par | Lignes | Taille |
+|---|---|---|---|---|---|
+| `villes` | une ville de la météo | `ville_id` | `src/load_meteo.py` | 75 | 32 ko |
+| `meteo_journaliere` | une ville, un jour (UTC) | (`ville_id`, `date_utc`) | `src/load_meteo.py` | 380 250 (01.01.2013 → 18.11.2026) | 36 Mo |
+| `stations` | une station de mesure | `station_code` | `src/maj_stations.py` | 841 | 144 ko |
+| `mesures_journalieres` | une station, un polluant, un jour (UTC) | (`station_code`, `polluant`, `date`) | `src/filtre_pollution.py` | 3 809 256 | 352 Mo |
+
+Volumes mesurés le 27.11.2026 (tailles index compris). Total : environ 390 Mo.
+L'offre gratuite de Neon limite le stockage par projet (voir la console Neon) : à surveiller avant d'ajouter de grosses tables.
+Le chargement quotidien des mesures ajoute de l'ordre de 25 Mo par an.
 
 Détails :
 - **`villes`** : les 75 villes de France métropolitaine et de Suisse pour lesquelles la météo est extraite. Voir [Chargement de la météo](chargement_meteo.md).
 - **`meteo_journaliere`** : les 10 variables météo journalières. Signification et unités dans le [dictionnaire des données ERA5](dictionnaire_donnees_era5.md).
 - **`stations`** : caractéristiques des stations et rattachement à la ville la plus proche, avec la distance. Voir [Table des stations](stations.md).
-- **`mesures_journalieres`** : moyenne journalière de chaque polluant par station, calculée à partir des mesures horaires valides (au moins 18 heures). Si une station a plusieurs capteurs pour un même polluant, leurs valeurs sont moyennées. Voir [Filtre de la pollution](filtre_pollution.md).
+- **`mesures_journalieres`** : indicateurs journaliers de chaque polluant par station, calculés à partir des mesures horaires valides. Voir [Filtre de la pollution](filtre_pollution.md).
+  - `moyenne` : moyenne journalière (au moins 18 heures valides), pour le NO₂ et l'O₃ ;
+  - `max_moyenne_glissante_8h` : pour l'O₃ seulement, maximum journalier de la moyenne glissante sur 8 heures, l'indicateur de référence pour l'ozone (au moins 6 heures valides par fenêtre et 18 fenêtres valides par jour). Vide pour le NO₂ ;
+  - si une station a plusieurs capteurs pour un même polluant, leurs valeurs sont moyennées.
 
 Tous les jours sont des **jours UTC**, pour la pollution comme pour la météo : les deux se comparent donc sur les mêmes journées.
 
@@ -101,7 +69,7 @@ pour le modèle et le dashboard. Elle n'est pas encore créée dans la base.
 ```sql
 CREATE OR REPLACE VIEW donnees_modele AS
 SELECT
-    m.station_code, m.code_pays, m.polluant, m.date, m.moyenne,
+    m.station_code, m.code_pays, m.polluant, m.date, m.moyenne, m.max_moyenne_glissante_8h,
     s.type_station, s.zone, s.ville_id, s.distance_ville_km,
     v.nom_ville,
     w.temp_c, w.temp_max_c, w.rh_pct, w.wind_ms, w.gust_ms, w.mslp_hpa,
@@ -157,9 +125,9 @@ python src/filtre_pollution.py  # mesures_journalieres (en mode "complet" pour t
 
 | Sujet | Remarque |
 |---|---|
-| Indicateur de l'ozone | `moyenne` est aujourd'hui une moyenne journalière pour les deux polluants. Pour l'O₃, l'indicateur de référence est le maximum journalier de la moyenne glissante sur 8 heures : modification en cours dans `filtre_pollution.py` |
 | Distance maximale station → ville | 20 km proposés, à appliquer dans les requêtes |
 | Types de station retenus pour le modèle | toutes, ou seulement les stations de fond |
 | Décalage horaire des mesures suisses | `filtre_pollution.py` retire 1 h à toutes les mesures ; à vérifier sur une station suisse |
 | Création de la vue `donnees_modele` | à faire une fois `mesures_journalieres` stabilisée |
+| Variable cible du modèle | `moyenne` pour le NO₂ ; pour l'O₃, `max_moyenne_glissante_8h` (indicateur de référence) ou `moyenne` |
 | Table des prédictions | à définir avec le modèle (ce qu'on prédit : le jour même ou le lendemain) |
