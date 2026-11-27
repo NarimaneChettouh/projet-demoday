@@ -12,7 +12,7 @@ Chaque matin, le script :
 7. affiche un bilan.
 
 Lancement, depuis la racine du dépôt :
-    python filtre_pollution.py
+    python src/filtre_pollution.py
 """
 
 # %% Imports
@@ -55,6 +55,8 @@ BORNES = {  # µg/m³ (minimum, maximum) par code de polluant
     7: (-3, 500),
 }
 JOURS_A_RECALCULER = 7  # fenêtre recalculée chaque matin sur 7 jours glissants, à confirmer avec l'équipe
+# horodatages EEA en UTC+1 ; tout est converti en UTC, comme la météo
+DECALAGE_EEA = pd.Timedelta(hours=1)
 SEUIL_INACTIF_H = 48  # au-delà, un capteur est signalé comme inactif
 MAX_CAPTEURS_INACTIFS = 100  # au-delà, problème probable côté pipeline ou EEA
 TABLE_NEON = "mesures_journalieres"  # nom provisoire, à valider en équipe
@@ -187,7 +189,7 @@ def agreger_date(df):
     )
     jours = jours[jours["nb_heures"] >= HEURES_MIN]
 
-    jours["pays"] = jours["Samplingpoint"].str.split("/").str[0].astype("str")
+    jours["code_pays"] = jours["Samplingpoint"].str.split("/").str[0].astype("str")
     jours["station_code"] = (
         jours["Samplingpoint"]
         .str.split("/")
@@ -204,7 +206,7 @@ def agreger_date(df):
         [
             "samplingpoint",
             "station_code",
-            "pays",
+            "code_pays",
             "polluant",
             "date",
             "moyenne",
@@ -235,6 +237,10 @@ def traiter_fichiers(s3, bucket, fichiers, maintenant):
             logger.warning(f"Fichier écarté {jeu} {nom} : {erreur}")
             continue
 
+        # Passage en UTC, comme la météo (les horodatages EEA sont en UTC+1)
+        brut["Start"] = brut["Start"] - DECALAGE_EEA
+        brut["End"] = brut["End"] - DECALAGE_EEA
+
         # En quotidien, on ne garde que les heures de la fenêtre :
         # le bilan décrit alors exactement ce qui est envoyé
         if MODE == "quotidien":
@@ -259,9 +265,8 @@ def traiter_fichiers(s3, bucket, fichiers, maintenant):
                 if ecart_h > SEUIL_INACTIF_H:
                     inactifs.append((nom, ecart_h))
 
-        # 4. Moyennes journalières de ce capteur, avec son jeu d'origine
+        # 4. Moyennes journalières de ce capteur
         jours = agreger_date(propre)
-        jours["dataset"] = jeu
         tables.append(jours)
 
     journalier = pd.concat(tables, ignore_index=True) if tables else pd.DataFrame()
@@ -345,27 +350,21 @@ def ecrire_bilan(totaux, inactifs, fenetre):
 
 # %% Envoi vers Neon
 COLONNES_NEON = [
-    "samplingpoint",
     "station_code",
-    "pays",
+    "code_pays",
     "polluant",
     "date",
     "moyenne",
-    "nb_heures",
-    "dataset",
 ]
 
 CREATION_TABLE = f"""
 CREATE TABLE IF NOT EXISTS {TABLE_NEON} (
-    samplingpoint TEXT NOT NULL,
     station_code TEXT NOT NULL,
-    pays TEXT NOT NULL,
+    code_pays TEXT NOT NULL,
     polluant TEXT NOT NULL,
     date DATE NOT NULL,
     moyenne DOUBLE PRECISION NOT NULL,
-    nb_heures SMALLINT NOT NULL,
-    dataset TEXT NOT NULL,
-    PRIMARY KEY (samplingpoint, date)
+    PRIMARY KEY (station_code, polluant, date)
 )
 """
 
@@ -391,6 +390,16 @@ def envoyer_vers_neon(moteur, a_envoyer, maintenant):
 
     lignes = a_envoyer[COLONNES_NEON].copy()
     lignes["date"] = lignes["date"].dt.date  # horodatage à minuit -> vraie date
+
+    # Clé de la table : une station, un polluant, un jour. Si une station a un jour deux capteurs
+    # pour le même polluant (capteur remplacé ou doublé), on fait la moyenne des deux
+    cle = ["station_code", "code_pays", "polluant", "date"]
+    doublons = lignes.duplicated(cle)
+    if doublons.any():
+        logger.warning(
+            f"{doublons.sum()} doublons station-polluant-jour : moyenne des capteurs"
+        )
+        lignes = lignes.groupby(cle, as_index=False)["moyenne"].mean()
 
     aujourdhui = maintenant.normalize()
     debut = aujourdhui - pd.Timedelta(days=JOURS_A_RECALCULER)
@@ -421,11 +430,11 @@ def envoyer_vers_neon(moteur, a_envoyer, maintenant):
 
 # %% Lancement
 def main():
-    maintenant = pd.Timestamp.now(tz="Etc/GMT-1").tz_localize(None)
+    maintenant = pd.Timestamp.now(tz="UTC").tz_localize(None)
     if MODE not in JEUX_PAR_MODE:
         raise ValueError(f"MODE inconnu : {MODE} (attendu : complet ou quotidien)")
     logger.info(
-        f"Début du traitement en mode {MODE}, heure des fichiers EEA : {maintenant}"
+        f"Début du traitement en mode {MODE}, heure de lancement UTC : {maintenant}"
     )
 
     # 1. Connexion à S3 et liste des fichiers à lire, selon le MODE
