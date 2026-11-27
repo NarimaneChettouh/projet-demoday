@@ -1,0 +1,77 @@
+
+Table "mesures_journalieres" {
+  "station_code" text [not null]
+  "code_pays" text [not null]
+  "polluant" text [not null]
+  "date" date [not null]
+  "moyenne" "double precision" [not null]
+  "max_moyenne_glissante_8h" "double precision"
+
+  Indexes {
+    (station_code, polluant, date) [pk, name: "mesures_journalieres_pkey"]
+  }
+}
+
+Table "meteo_journaliere" {
+  "ville_id" smallint [not null]
+  "date_utc" date [not null]
+  "temp_c" real
+  "temp_max_c" real
+  "rh_pct" real
+  "wind_ms" real
+  "gust_ms" real
+  "mslp_hpa" real
+  "pblh_m" real
+  "cloud_fraction" real
+  "precip_mm" real
+  "solar_mj_m2" real
+
+  Checks {
+    `((cloud_fraction >= (0)::double precision) AND (cloud_fraction <= (1)::double precision))` [name: 'meteo_journaliere_cloud_fraction_check']
+    `(gust_ms >= (0)::double precision)` [name: 'meteo_journaliere_gust_ms_check']
+    `(pblh_m >= (0)::double precision)` [name: 'meteo_journaliere_pblh_m_check']
+    `(precip_mm >= (0)::double precision)` [name: 'meteo_journaliere_precip_mm_check']
+    `((rh_pct >= (0)::double precision) AND (rh_pct <= (100)::double precision))` [name: 'meteo_journaliere_rh_pct_check']
+    `(solar_mj_m2 >= (0)::double precision)` [name: 'meteo_journaliere_solar_mj_m2_check']
+    `(wind_ms >= (0)::double precision)` [name: 'meteo_journaliere_wind_ms_check']
+  }
+
+  Indexes {
+    (ville_id, date_utc) [pk, name: "meteo_journaliere_pkey"]
+  }
+}
+
+Table "stations" {
+  "station_code" text [pk, not null]
+  "code_pays" character(2) [not null]
+  "type_station" text
+  "zone" text
+  "latitude" "double precision" [not null]
+  "longitude" "double precision" [not null]
+  "ville_id" smallint [not null]
+  "distance_ville_km" real [not null]
+
+  Checks {
+    `(code_pays = ANY (ARRAY['FR'::bpchar, 'CH'::bpchar]))` [name: 'stations_code_pays_check']
+    `(distance_ville_km >= (0)::double precision)` [name: 'stations_distance_ville_km_check']
+  }
+}
+
+Table "villes" {
+  "ville_id" smallint [pk, not null]
+  "nom_ville" text [not null]
+  "code_pays" character(2) [not null]
+  "latitude" "double precision" [not null]
+  "longitude" "double precision" [not null]
+
+  Checks {
+    `(code_pays = ANY (ARRAY['FR'::bpchar, 'CH'::bpchar]))` [name: 'villes_code_pays_check']
+  }
+}
+
+Ref "meteo_journaliere_ville_id_fkey":"villes"."ville_id" <? "meteo_journaliere"."ville_id"
+
+Ref "stations_ville_id_fkey":"villes"."ville_id" <? "stations"."ville_id"
+
+
+Ref: "mesures_journalieres"."station_code" ?> "stations"."station_code"
