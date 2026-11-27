@@ -22,8 +22,8 @@ API EEA (+ météo) ──► S3 : data/raw/        fichiers bruts horaires, int
 ```
 
 - **Entrée** : un fichier parquet par capteur (France et Suisse, NO2 et O3), lu sur S3 : mesures horaires vérifiées de 2013 à 2025 (jeu EEA E1a) et mesures de l'année en cours (jeu E2a, aussi appelé « UTD », non vérifiées).
-- **Sortie** : **une seule table** dans Neon (PostgreSQL), une ligne par capteur et par date, avec la colonne `dataset` (E1a ou E2a) qui indique si la ligne vient de données vérifiées.
-- **État au 26/11 au soir** : le script est complet, de la lecture sur S3 jusqu'à l'écriture dans Neon (sections 4.1 à 4.9). Cette version **n'a pas encore tourné** : elle attend `s3_utils.py` (branche `dev`) et un premier test sur une table Neon de test (section 9). Les lancements de la section 5 ont été faits avec l'ancienne version, qui lisait des fichiers locaux.
+- **Sortie** : **une seule table** dans Neon (PostgreSQL), une ligne par station, par polluant et par date. Les jours sont des jours UTC, comme ceux de la météo.
+- **État au 27/11** : le script est complet, de la lecture sur S3 jusqu'à l'écriture dans Neon (sections 4.1 à 4.9). Depuis le 27/11, il est rangé dans `src/`, à côté de `s3_utils.py` (branche `dev` de l'équipe fusionnée). Depuis le 27/11 au soir, il calcule les jours en UTC et la table Neon n'a plus que 5 colonnes (sections 4.5 et 4.8). Il **n'a pas encore tourné** sur S3 ni sur Neon : premier test à faire sur une table Neon de test (section 9). Les lancements de la section 5 ont été faits avec l'ancienne version, qui lisait des fichiers locaux.
 
 ---
 
@@ -34,14 +34,16 @@ API EEA (+ météo) ──► S3 : data/raw/        fichiers bruts horaires, int
 Depuis la racine du dépôt `projet-demoday`, dans un environnement Python où sont installées les dépendances du projet (`requirements.txt`) :
 
 ```
-python filtre_pollution.py
+python src/filtre_pollution.py
 ```
 
-Si le script est déplacé dans `src/` (à côté de `s3_utils.py`), la commande devient `python src/filtre_pollution.py`.
+Le script est rangé dans `src/`, à côté de `s3_utils.py` dont il importe les fonctions S3. Il se lance toujours depuis la racine du dépôt, comme les scripts d'extraction de l'équipe (`docs/extraction.md`).
 
 Accès nécessaires, lus dans un fichier `.env` à la racine (jamais poussé sur GitHub) ou, sur GitHub Actions, dans les secrets du dépôt :
 - `DATABASE_URL` : adresse de connexion à Neon ;
-- les accès S3 lus par `connecter_s3()` (`s3_utils.py`, voir `docs/extraction.md`).
+- `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION` et `S3_BUCKET` : accès au bucket, lus par `connecter_s3()` (`src/s3_utils.py`).
+
+Le modèle du fichier est `.env.example` ; la liste complète des variables du projet est dans `docs/extraction.md`.
 
 Durée du calcul constatée en local : environ 20 secondes pour les 711 fichiers de l'année en cours. Avec la lecture sur S3, il faut ajouter le temps de lecture des fichiers (à mesurer).
 
@@ -56,7 +58,7 @@ Le mode se choisit avec le réglage `MODE`, en haut du fichier (section 10.2).
 | | `complet` | `quotidien` |
 |---|---|---|
 | **À quoi il sert** | remplir Neon une première fois avec tout l'historique et l'année en cours | tenir Neon à jour chaque matin |
-| **Quand** | une seule fois, à la mise en service (puis seulement en cas de besoin, voir 2.4) | chaque matin à 6 h UTC+1 (`5 h UTC` dans `quotidien.yml`, section 6.4) |
+| **Quand** | une seule fois, à la mise en service (puis seulement en cas de besoin, voir 2.4) | chaque matin à 5 h UTC (`quotidien.yml`, section 6.4) |
 | **Qui le lance** | un membre de l'équipe, à la main, en local | le robot GitHub Actions |
 | **Données lues sur S3** | E1a (vérifiées, 2013-2025) + E2a (année en cours) | E2a seulement |
 | **Ce qui part dans Neon** | toutes les journées, du 01/01/2013 à la veille, après avoir vidé la table | les 7 derniers jours complets (environ 4 700 lignes) : les dates de la fenêtre sont supprimées puis réinsérées (sections 4.6 et 4.8) |
@@ -77,7 +79,7 @@ Les deux modes appliquent exactement les mêmes règles de nettoyage (contrôles
 **Ensuite, dans l'ordre :**
 
 1. **Passer en mode complet** : `MODE = "complet"` dans les réglages.
-2. **Lancer en local** : `python filtre_pollution.py`.
+2. **Lancer en local** : `python src/filtre_pollution.py`.
 3. **Lire le bilan** : aucun `ERROR`, nombre de fichiers lus et écartés pour E1a et E2a, période envoyée du 01/01/2013 à la veille, environ 3,8 millions de lignes.
 4. **Contrôler dans Neon** :
    ```sql
@@ -116,6 +118,7 @@ Choix retenu le 26/11 : en mode complet, le script vide la table (`TRUNCATE`) pu
 | `HEURES_MIN` | `18` | heures | un jour n'est gardé que s'il a au moins 18 heures valides |
 | `BORNES` | `{8: (-2, 500), 7: (-3, 500)}` | µg/m³ | bornes de plausibilité (minimum, maximum) par code de polluant, appliquées aux heures. Borne haute fondée sur les normes, **borne basse provisoire, choix d'équipe** (section 7.4) |
 | `JOURS_A_RECALCULER` | `7` | jours | fenêtre glissante recalculée chaque matin (détail en section 4.6). **À confirmer** avec l'équipe, avec le contenu de Neon |
+| `DECALAGE_EEA` | `pd.Timedelta(hours=1)` | heure | décalage des horodatages EEA (UTC+1), retiré dès la lecture pour travailler en UTC comme la météo (section 4.5) |
 | `SEUIL_INACTIF_H` | `48` | heures | au-delà, un capteur sans heure valide est signalé inactif |
 | `MAX_CAPTEURS_INACTIFS` | `100` | capteurs | au-delà, le bilan lève une erreur (problème probable de pipeline ou d'EEA) |
 | `COLONNES_UTILES` | 8 colonnes | | colonnes indispensables, vérifiées dans chaque fichier |
@@ -146,8 +149,8 @@ Supprimés le 26/11 : `DOSSIER_BRUT` (lecture locale, remplacée par S3) et `FIC
 
 ### 4.1 Lecture sur S3 : `lister_fichiers(s3, bucket)` et `lire_parquet_s3(s3, bucket, cle)`
 
-- **Connexion** : `connecter_s3()` de `s3_utils.py` (branche `dev`) renvoie le client `s3` et le nom du `bucket`.
-- **`lister_fichiers`** choisit les jeux selon le mode (`JEUX_PAR_MODE[MODE]`), parcourt leurs dossiers (`JEUX[jeu]`) avec `lister_cles`, ne garde que les fichiers `.parquet` et renvoie des paires (jeu, clé S3). Chaque fichier garde ainsi son jeu d'origine, qui devient la colonne `dataset`.
+- **Connexion** : `connecter_s3()` de `src/s3_utils.py` (fichier commun de l'équipe) renvoie le client `s3` et le nom du `bucket`.
+- **`lister_fichiers`** choisit les jeux selon le mode (`JEUX_PAR_MODE[MODE]`), parcourt leurs dossiers (`JEUX[jeu]`) avec `lister_cles`, ne garde que les fichiers `.parquet` et renvoie des paires (jeu, clé S3). Chaque fichier garde ainsi son jeu d'origine, qui sert à limiter le contrôle des capteurs inactifs à E2a et à nommer le fichier dans les avertissements.
 - **`lire_parquet_s3`** lit un fichier **directement en mémoire** (`io.BytesIO`), sans rien écrire sur le disque. C'est adapté à GitHub Actions, qui démarre chaque matin sur une machine vide.
 - Le script ne fait que **lire** sur S3 : aucune écriture ni suppression dans `data/raw/`.
 - Chaque lancement relit tous les fichiers du mode choisi. Pour les tests, préférer le mode quotidien, et ne lancer le mode complet qu'une fois.
@@ -187,28 +190,35 @@ Renvoie le tableau nettoyé **et** un dictionnaire de compteurs (nombre d'heures
 4. **Heures non terminées** : une heure dont la fin (`End`) est postérieure à `maintenant` est retirée.
 5. **Compteur** des valeurs négatives gardées : négatives, mais au-dessus du minimum (par exemple -1,5 pour le NO2). Elles restent dans les moyennes (section 7.4).
 
-`maintenant` est calculé une seule fois, au démarrage :
+`maintenant` est calculé une seule fois, au démarrage, en UTC :
 
 ```python
-maintenant = pd.Timestamp.now(tz="Etc/GMT-1").tz_localize(None)
+maintenant = pd.Timestamp.now(tz="UTC").tz_localize(None)
 ```
 
-`Etc/GMT-1` désigne bien **UTC+1** (signe inversé par convention), fuseau **fixe**, sans heure d'été : c'est l'échelle des horodatages EEA, quel que soit l'ordinateur (GitHub Actions tourne en UTC).
+Depuis le 27/11, tout le script travaille en UTC : les horodatages EEA (UTC+1) sont ramenés en UTC dès la lecture (section 4.5). Le résultat ne dépend donc pas de l'ordinateur (GitHub Actions tourne en UTC, un PC en Suisse ou en France à l'heure locale). `tz_localize(None)` retire seulement l'étiquette de fuseau, pour pouvoir comparer `maintenant` aux colonnes `Start` et `End`, qui n'en ont pas.
 
 ### 4.4 Moyennes journalières : `agreger_date(df)`
 
-1. `date` = date de `Start`, arrondie au jour (`dt.floor("D")`), en UTC+1. C'est un horodatage à minuit, converti en vraie date au moment de l'envoi vers Neon.
+1. `date` = date de `Start`, arrondie au jour (`dt.floor("D")`). `Start` ayant été ramené en UTC à la lecture (section 4.5), un jour va de 00:00 à 24:00 UTC, comme la météo ERA5. C'est un horodatage à minuit, converti en vraie date au moment de l'envoi vers Neon.
 2. Moyenne (`moyenne`) et nombre d'heures (`nb_heures`) par capteur, polluant et date.
-3. Seuls les jours avec au moins 18 heures valides sont gardés (`nb_heures >= HEURES_MIN`). Cela écarte les jours trop incomplets, par exemple à cause d'une maintenance ou d'une panne de plus de 6 heures. La journée en cours est généralement écartée aussi, puisqu'à 6 h du matin elle n'a que quelques heures. Mais un lancement en soirée peut lui en donner 18 : c'est pourquoi la fenêtre (section 4.6) et le mode complet (section 4.9) excluent explicitement le jour en cours.
-4. Colonnes ajoutées : `pays`, `station_code` (clé de jointure avec la table des stations EEA), `polluant`.
+3. Seuls les jours avec au moins 18 heures valides sont gardés (`nb_heures >= HEURES_MIN`). Cela écarte les jours trop incomplets, par exemple à cause d'une maintenance ou d'une panne de plus de 6 heures. La journée en cours est généralement écartée aussi, puisqu'à 5 h UTC elle n'a que quelques heures. Mais un lancement en soirée peut lui en donner 18 : c'est pourquoi la fenêtre (section 4.6) et le mode complet (section 4.9) excluent explicitement le jour en cours.
+4. Colonnes ajoutées : `code_pays`, `station_code` (clé de jointure avec la table des stations EEA), `polluant`.
 
-Colonnes de sortie : `samplingpoint`, `station_code`, `pays`, `polluant`, `date`, `moyenne`, `nb_heures`. La colonne `dataset` est ajoutée ensuite par `traiter_fichiers`.
+Colonnes de sortie : `samplingpoint`, `station_code`, `code_pays`, `polluant`, `date`, `moyenne`, `nb_heures`. `samplingpoint` et `nb_heures` servent au calcul, mais ne partent pas dans Neon (section 4.8).
 
-Noms choisis le 26/11 : `pays` et `date` (au lieu de `jour`, `Country` ou `Daily`). La fonction s'appelait auparavant `agreger_jours`. L'ancien parquet historique (`Country`, `Daily`) n'a pas besoin d'être renommé : le mode complet le remplace.
+Noms choisis le 26/11 : `date` (au lieu de `jour` ou `Daily`) ; le 27/11 : `code_pays` (au lieu de `pays` ou `Country`). La fonction s'appelait auparavant `agreger_jours`. L'ancien parquet historique (`Country`, `Daily`) n'a pas besoin d'être renommé : le mode complet le remplace.
 
 ### 4.5 Tous les fichiers : `traiter_fichiers(s3, bucket, fichiers, maintenant)`
 
-Pour chaque paire (jeu, clé S3) : lecture sur S3 et contrôle (erreurs attendues : `ValueError`, `OSError`, et `ClientError` de boto3 pour un fichier introuvable ou inaccessible ; toute autre erreur arrête le script volontairement, pour ne pas masquer un bug), nettoyage, addition des compteurs, détection d'inactivité **seulement pour E2a** (sinon tous les capteurs fermés depuis 2013 seraient signalés), agrégation, ajout de la colonne `dataset`. Renvoie **une seule table** journalière (E1a et E2a réunis), les totaux et la liste des capteurs inactifs.
+Pour chaque paire (jeu, clé S3) : lecture sur S3 et contrôle (erreurs attendues : `ValueError`, `OSError`, et `ClientError` de boto3 pour un fichier introuvable ou inaccessible ; toute autre erreur arrête le script volontairement, pour ne pas masquer un bug), nettoyage, addition des compteurs, détection d'inactivité **seulement pour E2a** (sinon tous les capteurs fermés depuis 2013 seraient signalés), agrégation. Renvoie **une seule table** journalière (E1a et E2a réunis), les totaux et la liste des capteurs inactifs.
+
+**Passage en UTC** (ajouté le 27/11) : juste après le contrôle, `DECALAGE_EEA` (1 heure) est retiré de `Start` et de `End`. Les heures EEA, en UTC+1, deviennent des heures UTC, et toute la suite (fenêtre, capteurs inactifs, jours) travaille en UTC, comme la météo (section 11.1). Le passage se fait **avant** le filtre de la fenêtre, pour que la fenêtre soit coupée sur une heure UTC.
+
+```python
+brut["Start"] = brut["Start"] - DECALAGE_EEA
+brut["End"] = brut["End"] - DECALAGE_EEA
+```
 
 **En mode quotidien, filtre dès la lecture** (ajouté le 26/11) : juste après le contrôle du fichier, on ne garde que les heures à partir du début de la fenêtre de 7 jours. Les contrôles (doublons, durée…) restent faits sur le fichier entier, avant le filtre.
 
@@ -240,17 +250,17 @@ if jeu == "E2a":
 
 ### 4.6 Fenêtre glissante de 7 jours : `garder_derniers_jours(journalier, maintenant)`
 
-Chaque matin, le script ne se contente pas d'envoyer la veille. Il recalcule les `JOURS_A_RECALCULER` derniers jours complets (7 aujourd'hui), **sans le jour en cours**, et ces lignes **remplaceront** dans Neon celles qui existent déjà pour le même capteur et le même jour. Si aucun fichier n'a pu être traité, la fonction renvoie un tableau vide. En mode complet, cette fenêtre ne s'applique pas : `main()` garde toutes les dates, sauf le jour en cours.
+Chaque matin, le script ne se contente pas d'envoyer la veille. Il recalcule les `JOURS_A_RECALCULER` derniers jours complets (7 aujourd'hui), **sans le jour en cours**, et ces lignes **remplaceront** dans Neon celles qui existent déjà pour la même station, le même polluant et le même jour. Si aucun fichier n'a pu être traité, la fonction renvoie un tableau vide. En mode complet, cette fenêtre ne s'applique pas : `main()` garde toutes les dates, sauf le jour en cours.
 
-**Exemple : lancement du 27/11 à 6 h (UTC+1)**
+**Exemple : lancement du 27/11 à 5 h UTC**
 
 | Étape | Valeur |
 |---|---|
-| `maintenant` | 27/11, 06:00 |
+| `maintenant` | 27/11, 05:00 |
 | `aujourdhui = maintenant.normalize()` | 27/11, 00:00 |
 | `debut = aujourdhui - 7 jours` | 20/11, 00:00 |
 | Jours envoyés (`debut <= date < aujourdhui`) | du 20/11 au 26/11, soit 7 jours |
-| Jour exclu | le 27/11, commencé depuis 6 heures seulement |
+| Jour exclu | le 27/11, commencé depuis 5 heures seulement |
 
 Le lendemain, la fenêtre avance d'un jour (du 21/11 au 27/11). Chaque jour est donc recalculé 7 matins de suite avant de ne plus bouger.
 
@@ -333,16 +343,32 @@ Le contrôle `MAX_CAPTEURS_INACTIFS` compte toujours l'ensemble des capteurs ina
 
 | Colonne | Type SQL | Contenu |
 |---|---|---|
-| `samplingpoint` | `TEXT` | identifiant EEA du capteur (station + polluant) |
 | `station_code` | `TEXT` | code de la station, clé de jointure avec la table des stations |
-| `pays` | `TEXT` | `FR` ou `CH` |
+| `code_pays` | `TEXT` | `FR` ou `CH` |
 | `polluant` | `TEXT` | `NO2` ou `O3` |
-| `date` | `DATE` | jour de la moyenne (UTC+1) |
+| `date` | `DATE` | jour de la moyenne, en UTC (de 00:00 à 24:00 UTC, comme la météo) |
 | `moyenne` | `DOUBLE PRECISION` | moyenne journalière en µg/m³ |
-| `nb_heures` | `SMALLINT` | nombre d'heures valides du jour (18 à 24) |
-| `dataset` | `TEXT` | `E1a` (vérifié) ou `E2a` (non vérifié) |
 
-Clé primaire : `(samplingpoint, date)`.
+Clé primaire : `(station_code, polluant, date)`.
+
+**Colonnes retirées le 27/11**, à la demande de l'équipe, pour gagner de la place (section 10.4) : `samplingpoint` (identifiant EEA du capteur), `nb_heures` (nombre d'heures valides du jour, de 18 à 24) et `dataset` (`E1a` vérifié ou `E2a` non vérifié). Le script calcule toujours `samplingpoint` et `nb_heures` quand il en a besoin, mais ne les envoie plus. Ce qu'on perd :
+- `dataset` : aujourd'hui, la date suffit (jusqu'en 2025 : vérifié ; 2026 : non vérifié) ;
+- `nb_heures` : on sait seulement que chaque jour compte au moins 18 heures valides ;
+- `samplingpoint` : une ligne désigne une station et un polluant, plus un capteur. Dans tout l'historique (1 169 couples station-polluant) comme dans la fenêtre 2026, chaque couple n'a qu'un seul capteur : rien ne se mélange.
+
+**Sécurité anti-doublons** : si une station avait un jour deux capteurs pour le même polluant (capteur remplacé ou doublé), la clé primaire refuserait la deuxième ligne, toute la transaction serait annulée et Neon ne recevrait rien ce jour-là. Avant l'envoi, le script fait donc la moyenne des capteurs concernés et le signale en `WARNING` :
+
+```python
+cle = ["station_code", "code_pays", "polluant", "date"]
+doublons = lignes.duplicated(cle)
+if doublons.any():
+    logger.warning(
+        f"{doublons.sum()} doublons station-polluant-jour : moyenne des capteurs"
+    )
+    lignes = lignes.groupby(cle, as_index=False)["moyenne"].mean()
+```
+
+Testé le 27/11 sur la fenêtre 2026 locale : sans doublon, aucune ligne ne change ; avec un doublon ajouté exprès, les deux lignes sont fusionnées et la clé reste unique.
 
 **Envoi**, en une seule transaction :
 
@@ -356,7 +382,7 @@ Clé primaire : `(samplingpoint, date)`.
 - **Tout ou rien** : la suppression et l'insertion ne sont validées ensemble qu'à la fin. Si l'insertion échoue, Neon annule aussi la suppression et la table revient à son état d'avant. Les lignes « lignes de la fenêtre supprimées » du log sont écrites avant cette validation : c'est la dernière ligne, « lignes écrites », qui confirme que tout est passé.
 - **Suppression limitée à la fenêtre**, avec les mêmes bornes que `garder_derniers_jours` : l'historique n'est jamais touché en quotidien. Toute la fenêtre est supprimée, pas seulement les jours renvoyés : un jour qui tombe sous 18 heures après une correction de l'EEA disparaît donc aussi de Neon, ce qui est voulu.
 - **Rien à envoyer, rien de supprimé** : si la sélection est vide, la fonction s'arrête avant de toucher la table. Sans ce garde-fou, une fenêtre vide effacerait 7 jours sans rien remettre.
-- **Pas de doublons** : la clé primaire les interdit. Si deux lignes identiques arrivaient, tout serait annulé avec une erreur explicite.
+- **Pas de doublons** : la clé primaire les interdit, et la sécurité anti-doublons fusionne avant l'envoi les rares cas de deux capteurs sur une même station.
 - **Dates passées en paramètres** (`:debut`, `:fin`), jamais collées dans le texte SQL. Le nom de la table, lui, vient des réglages.
 - **Vider la table n'est jamais le cas par défaut** : le `TRUNCATE` ne s'exécute que si `MODE` vaut exactement `"complet"` (`elif MODE == "complet":`). Toute autre valeur lève une erreur, et la transaction est annulée. Sans ce `elif`, une faute de frappe ou un futur troisième mode viderait toute la table.
 
@@ -366,9 +392,11 @@ Clé primaire : `(samplingpoint, date)`.
 3. Relancer une deuxième fois : le script doit supprimer autant de lignes qu'il en réécrit, et `COUNT(*)` ne doit pas bouger. C'est la preuve qu'il n'y a pas de doublons.
 4. Supprimer la table de test (`DROP TABLE mesures_journalieres_test;`) et remettre le vrai nom dans `TABLE_NEON`.
 
+Une table créée avant le 27/11, avec les anciennes colonnes, doit d'abord être supprimée : `CREATE TABLE IF NOT EXISTS` ne modifie pas une table qui existe déjà.
+
 ### 4.9 Lancement : `main()`
 
-1. Heure de référence (`maintenant`, UTC+1), puis contrôle de `MODE` : une valeur autre que `complet` ou `quotidien` arrête le script tout de suite, avec un message clair, avant de lire le moindre fichier.
+1. Heure de référence (`maintenant`, UTC), puis contrôle de `MODE` : une valeur autre que `complet` ou `quotidien` arrête le script tout de suite, avec un message clair, avant de lire le moindre fichier.
 2. Connexion à S3 et liste des fichiers selon le mode. Le log affiche le nombre de fichiers par jeu ; s'il n'y en a aucun, `ERROR` et arrêt.
 3. Traitement de tous les fichiers : une seule table pour tous les jeux.
 4. Sélection de ce qu'on envoie : la fenêtre de 7 jours en quotidien, toutes les dates sauf le jour en cours en complet (sans ce filtre, un lancement en soirée pourrait garder un jour incomplet qui a déjà atteint 18 heures).
@@ -430,7 +458,7 @@ Retard mesuré entre le début de la dernière heure valide et le téléchargeme
 | **sous 6 h** | **96,8 %** | **94,8 %** |
 | sous 24 h | 96,8 % | 95,2 % |
 
-Plateau atteint à 6 h : un lancement à 6 h UTC+1 dispose de toute la veille. Les capteurs manquants au-delà sont les capteurs inactifs.
+Plateau atteint à 6 h. Avec des jours UTC, la dernière heure de la veille commence à 23:00 UTC : un lancement à 5 h UTC arrive 6 heures plus tard et dispose donc de toute la veille. Les capteurs manquants au-delà sont les capteurs inactifs.
 
 ### 6.5 Capteurs inactifs
 27 capteurs sans heure valide depuis plus de 48 h au moment du téléchargement (2 en Suisse, 25 en France), dont des **stations entières** (NO2 et O3 arrêtés le même jour : FR37038, FR35005, FR31008…). Le plus ancien s'est arrêté le 5 janvier.
@@ -525,9 +553,9 @@ Points d'attention quand la borne basse devient plus stricte :
 ## 8. Environnement et outils
 
 - Développé et testé avec Python 3.14 et pandas 3.0.6. Avec pandas 2, les colonnes de texte sortent en `object` au lieu de `str` et des avertissements NumPy apparaissent : utiliser les versions de `requirements.txt`.
-- Écritures choisies pour éviter les avertissements de dépréciation : `duree.dt.total_seconds() == 3600` et `Etc/GMT-1` (pas d'addition de `Timedelta`).
-- Formatage et vérification : `ruff format filtre_pollution.py` puis `ruff check filtre_pollution.py` (`All checks passed!` attendu).
-- Dépendances du script : `pandas`, `pyarrow` (lecture des parquet), `boto3` (S3), `python-dotenv` (fichier `.env`), `sqlalchemy` et `psycopg[binary]` (Neon). À ajouter dans `requirements.txt` si elles n'y sont pas.
+- Écriture choisie pour éviter un avertissement de dépréciation : `duree.dt.total_seconds() == 3600`.
+- Formatage et vérification : `ruff format src/filtre_pollution.py` puis `ruff check src/filtre_pollution.py` (`All checks passed!` attendu).
+- Dépendances du script, à faire figurer dans `requirements.txt` : `pandas`, `pyarrow` (lecture des parquet), `boto3` (S3), `python-dotenv` (fichier `.env`), `sqlalchemy` et `psycopg[binary]` (Neon).
 - En production, seul `requirements.txt` compte : versions à bloquer (`==`), puis test dans un environnement vide avant de brancher GitHub Actions.
 
 ---
@@ -536,9 +564,8 @@ Points d'attention quand la borne basse devient plus stricte :
 
 | Sujet | Dépend de |
 |---|---|
-| Commit de la version S3 + Neon sur `feature/filtre-pollution` | — |
-| Récupérer `dev` (`git fetch upstream` puis `git merge upstream/dev`) pour avoir `src/s3_utils.py`, et placer le script à côté (probablement dans `src/`) | — |
-| Premier test en quotidien sur S3 : environ 711 fichiers E2a, des chiffres proches de la section 5 | `s3_utils.py` |
+| Commit et push des changements du 27/11 sur `feature/filtre-pollution` (fusion de `dev`, dossier `src/`, UTC, colonnes, documentation) | — |
+| Premier test en quotidien sur S3 : environ 711 fichiers E2a, des chiffres proches de la section 5 | commit |
 | Test de l'écriture dans Neon sur une table de test, deux lancements de suite (section 4.8) | test S3 |
 | Dépendances dans `requirements.txt` (section 8), versions bloquées, version de Python dans `quotidien.yml` | accord de Seb |
 | Validation en équipe : nom de la table (`TABLE_NEON`) et borne basse (-2 / -3) | équipe |
@@ -548,14 +575,11 @@ Points d'attention quand la borne basse devient plus stricte :
 | Test dans un environnement vide | étapes précédentes |
 | Code de sortie en erreur pour GitHub Actions (`sys.exit(1)` si `ERROR`) | branchement du robot |
 | Option de lancement `--complet`, à la place du changement de `MODE` à la main | après les tests |
-| Docstring du script : préciser la lecture sur S3, et la commande de lancement si le script part dans `src/` | emplacement du script |
-| Script `maj_stations.py` : table `stations` dans Neon, mise à jour sans suppression (section 11) | réponses du collègue (section 11.4) |
-| Contrôle de couverture dans le bilan : stations inconnues ou sans coordonnées, hors des 14 déjà connues (section 11.3) | table `stations` |
-| Fonction `connecter_neon` dans un fichier commun (`neon_utils.py`), si `dev` n'en a pas déjà une | `maj_stations.py` |
-| Vue SQL `donnees_modele` : pollution + stations + météo (section 11.1) | tables `stations` et météo |
+| Ordre du robot quotidien : `extract_eea.py` (mise à jour des fichiers E2a) **avant** `filtre_pollution.py` (section 11.2) | branchement du robot |
+| Contrôle de couverture dans le bilan : stations inconnues ou sans coordonnées, hors des 14 déjà connues (section 11.3) | table `stations` (`docs/pistes_stations_meteo.md`) |
 | Détection des sauts entre heures voisines (piste JRC) | temps disponible |
 
-Faits le 26/11 au soir : réglages `MODE` / `JEUX`, lecture sur S3, colonne `dataset`, renommage `jour` → `date`, raison dans l'`ERROR` « aucune ligne à envoyer », bloc d'écriture dans Neon, filtre de la fenêtre dès la lecture en quotidien, alerte limitée à la borne haute, vidage de la table seulement en mode `complet` explicite, contrôle de `MODE` au lancement, alerte limitée aux capteurs devenus inactifs depuis la veille. Les noms de colonnes sont alignés, et l'historique repassera par les mêmes bornes que 2026, puisque le même script traite les deux jeux.
+Faits le 26/11 au soir : réglages `MODE` / `JEUX`, lecture sur S3, colonne `dataset`, renommage `jour` → `date`, raison dans l'`ERROR` « aucune ligne à envoyer », bloc d'écriture dans Neon, filtre de la fenêtre dès la lecture en quotidien, alerte limitée à la borne haute, vidage de la table seulement en mode `complet` explicite, contrôle de `MODE` au lancement, alerte limitée aux capteurs devenus inactifs depuis la veille. Fait le 27/11 : branche `dev` de l'équipe fusionnée (`src/s3_utils.py`, scripts d'extraction, documentation), script déplacé dans `src/` avec `git mv`. Faits le 27/11 au soir : jours en UTC (`DECALAGE_EEA`, `maintenant` en UTC), table Neon réduite à 5 colonnes (`samplingpoint`, `nb_heures` et `dataset` retirés, `pays` renommé `code_pays`, clé `(station_code, polluant, date)`), sécurité anti-doublons avant l'envoi. Les noms de colonnes sont alignés, et l'historique repassera par les mêmes bornes que 2026, puisque le même script traite les deux jeux.
 
 ---
 
@@ -572,14 +596,14 @@ Décidé le 26/11 avec l'équipe : le même script traite l'historique **et** l'
 | Météo ERA5 | `data/raw/era5/` |
 | Métadonnées des stations | `data/raw/metadata/EEA_stations_meta_table.parquet` |
 
-E2a est le nom EEA des données « UTD » explorées en section 6. Description complète dans `docs/extraction.md` (branche `dev`). Pas de chevauchement entre les deux jeux : l'historique s'arrête au 31/12/2025, les fichiers 2026 commencent au 1er janvier.
+E2a est le nom EEA des données « UTD » explorées en section 6. Description complète dans `docs/extraction.md`. Pas de chevauchement entre les deux jeux : l'historique s'arrête au 31/12/2025, les fichiers 2026 commencent au 1er janvier.
 
 ### 10.2 Deux modes de lancement
 
 | Mode | Quand | Données lues | Ce qui part dans Neon |
 |---|---|---|---|
 | `complet` | une seule fois, à la main, en local | E1a + E2a en entier | toutes les journées |
-| `quotidien` | chaque matin à 6 h (GitHub Actions) | E2a uniquement | les 7 derniers jours, en remplacement (section 4.6) |
+| `quotidien` | chaque matin à 5 h UTC (GitHub Actions) | E2a uniquement | les 7 derniers jours, en remplacement (section 4.6) |
 
 L'historique est figé : le relire chaque matin ne servirait à rien. Le chargement complet inclut déjà 2026, donc il n'y a pas de trou entre l'historique et le quotidien.
 
@@ -601,9 +625,9 @@ JEUX_PAR_MODE = {
 
 ### 10.3 Ce qui a changé dans le script (codé le 26/11, pas encore testé)
 
-- **Lecture** : les fichiers sont lus directement en mémoire depuis S3 avec `s3_utils.py` (`connecter_s3`, `lister_cles`, déjà dans `dev`), au lieu de `glob` en local. Rien n'est téléchargé sur le disque, ce qui convient à GitHub Actions. Seules les clés en `.parquet` sont gardées.
+- **Lecture** : les fichiers sont lus directement en mémoire depuis S3 avec `src/s3_utils.py` (`connecter_s3`, `lister_cles`), au lieu de `glob` en local. Rien n'est téléchargé sur le disque, ce qui convient à GitHub Actions. Seules les clés en `.parquet` sont gardées.
 - **Erreurs** : attraper aussi `ClientError` (boto3), pour qu'un fichier introuvable sur S3 soit écarté au lieu d'arrêter tout le traitement.
-- **Colonne `dataset`** (E1a / E2a) gardée jusqu'à la sortie : dans Neon, on saura si chaque ligne est vérifiée ou non.
+- **Colonne `dataset`** (E1a / E2a) : ajoutée le 26/11, retirée le 27/11 à la demande de l'équipe (section 4.8).
 - **Capteurs inactifs** : contrôlés seulement pour E2a. Sinon, tous les capteurs fermés depuis 2013 déclencheraient l'`ERROR` « trop de capteurs inactifs ».
 - **Fenêtre de 7 jours** : seulement en mode quotidien. En complet, toutes les dates sauf le jour en cours.
 - **Sortie** : écriture directe dans Neon (section 4.8), plus de fichier local. `DOSSIER_BRUT` et `FICHIER_SORTIE` sont supprimés.
@@ -611,8 +635,7 @@ JEUX_PAR_MODE = {
 
 ### 10.4 Points à régler
 
-- Récupérer `dev` dans la branche `feature/filtre-pollution` (`git fetch upstream` puis `git merge upstream/dev`) pour avoir `src/s3_utils.py`.
-- Emplacement du script : `s3_utils.py` est dans `src/`, `filtre_pollution.py` à la racine. Le déplacer probablement dans `src/`, selon la convention décrite dans `docs/extraction.md`.
+- Fait le 27/11 : `dev` fusionné dans `feature/filtre-pollution` (`git fetch upstream` puis `git merge upstream/dev`), et script déplacé dans `src/` (`git mv`), à côté de `s3_utils.py`.
 - Place dans Neon (offre gratuite : 1 Go de stockage par projet, 5 Go de transfert par mois), estimation à vérifier :
 
   | Élément | Lignes | Taille estimée |
@@ -620,83 +643,35 @@ JEUX_PAR_MODE = {
   | Historique 2013-2025 | 3 590 141 | |
   | 2026 en entier | environ 244 000 (219 029 au 24/11, extrapolé) | |
   | **Total fin 2026** | **environ 3,83 millions** | |
-  | Table (environ 84 octets par ligne) | | environ 320 Mo |
-  | Index de la clé capteur + date (environ 36 octets par ligne) | | environ 150 Mo |
-  | **Total** | | **environ 470 Mo**, puis environ 30 Mo de plus par an |
+  | Table (5 colonnes, environ 60 octets par ligne) | | environ 230 Mo |
+  | Index de la clé station + polluant + date (environ 31 octets par ligne) | | environ 120 Mo |
+  | **Total** | | **environ 350 Mo**, puis environ 22 Mo de plus par an |
 
-  L'estimation dépend surtout de la longueur moyenne de `samplingpoint`. Chaque index supplémentaire (par exemple sur `date` pour le dashboard) ajouterait environ 80 à 100 Mo. Pour gagner de la place : retirer `station_code` et `pays` (recalculables, environ 10 % de gain), ou séparer en une table `capteurs` et une table `mesures` avec un simple numéro de capteur (environ 270 à 300 Mo au total).
+  Avant le 27/11, avec 8 colonnes et la clé capteur + date, l'estimation était d'environ 470 Mo : retirer `samplingpoint`, `nb_heures` et `dataset` fait gagner environ 120 Mo, table et index compris. Chaque index supplémentaire (par exemple sur `date` pour le dashboard) ajouterait environ 80 à 100 Mo.
 - Transfert réseau : 5 Go par mois sur l'offre gratuite, et la base est suspendue jusqu'au mois suivant si la limite est atteinte. Le dashboard doit donc demander des données filtrées ou déjà agrégées, jamais les 3,8 millions de lignes à chaque affichage.
-- Plus tard : remplacer le changement de `MODE` à la main par une option au lancement (`python filtre_pollution.py --complet`), pour ne pas oublier de remettre `quotidien`.
+- Plus tard : remplacer le changement de `MODE` à la main par une option au lancement (`python src/filtre_pollution.py --complet`), pour ne pas oublier de remettre `quotidien`.
 
 ---
 
-## 11. Suite prévue : stations, météo et vue pour le modèle (pistes du 26/11)
+## 11. Lien avec la suite du pipeline
 
-Pour le modèle, chaque mesure doit être reliée à la position de sa station (table méta EEA) et à la météo du même jour. Ces jointures ne se font **pas** dans `filtre_pollution.py`, qui garde une seule mission : nettoyer la pollution et l'envoyer dans Neon. Elles se font **dans Neon**, entre des tables séparées.
+Les jointures avec les stations et la météo, le chargement de la météo dans Neon et la préparation des données du modèle ne font pas partie de ce script : ces pistes sont décrites dans `docs/pistes_stations_meteo.md`. Cette section ne garde que ce qui touche `filtre_pollution.py`.
 
-### 11.1 Organisation dans Neon
+### 11.1 Définition du jour : UTC, comme la météo (fait le 27/11)
 
-```
-mesures_journalieres        stations                         meteo_journaliere
-(filtre_pollution.py)       (maj_stations.py)                (pipeline météo)
-samplingpoint, date,        station_code, latitude,          latitude, longitude, date,
-station_code, moyenne…      longitude, type de station…      température, vent…
-        │                     │          │                          │
-        └── station_code ─────┘          └─ latitude + longitude ───┘
-                                            + date
-                                     ▼
-                     vue SQL « donnees_modele » : tout réuni
-```
+Les horodatages EEA sont en UTC+1 (`docs/dictionnaire_donnees_eea.md`). La météo, elle, est en jours UTC (de 00:00 à 24:00 UTC), et `docs/extraction.md` demande la même définition du jour pour la pollution. Avant le 27/11, le script calculait ses moyennes sur des jours UTC+1 (de 23:00 UTC la veille à 23:00 UTC) : les deux journées étaient décalées d'une heure.
 
-La jointure se fait en deux temps : les mesures avec les stations par `station_code`, puis les stations avec la météo par **latitude + longitude + date**.
+Depuis le 27/11, les horodatages sont ramenés en UTC dès la lecture (`DECALAGE_EEA`, section 4.5) et `maintenant` est en UTC (section 4.3). `agreger_date` n'a pas changé : ses jours sont simplement devenus des jours UTC. Reste à vérifier, comme le signale la documentation de l'équipe, que les réseaux français et suisses déclarent bien le même fuseau.
 
-**Point de vigilance** : joindre sur des coordonnées, c'est joindre sur des nombres à virgule. La table météo doit contenir **exactement** les mêmes valeurs que la table `stations`, avec le même nombre de décimales, sinon 45.7640 et 45.764 ne se retrouveront pas. Le plus sûr serait que le script météo ajoute aussi le `station_code` à chaque ligne : la jointure deviendrait simple et sans risque. À voir avec l'équipe.
+### 11.2 Ordre du robot quotidien
 
-Pourquoi des tables séparées plutôt que d'ajouter latitude et longitude à chaque ligne :
-- **Place** : la table des stations ne compte que quelques centaines de lignes. Recopier latitude et longitude sur 3,8 millions de lignes coûterait environ 60 Mo, pour une information qui ne change pas.
-- **Mises à jour** : une station corrigée dans la table méta se corrige à un seul endroit.
-- **La vue SQL** ne stocke rien : c'est une requête enregistrée, toujours à jour, que le modèle et le dashboard interrogent comme une table.
+`src/extract_eea.py` remplace les fichiers E2a à chaque lancement. Dans GitHub Actions, il doit donc tourner **avant** `filtre_pollution.py`, sinon le script traiterait les fichiers de la veille.
 
-### 11.2 Script `maj_stations.py` (à écrire)
+### 11.3 Contrôle de couverture dans le bilan (à ajouter)
 
-- Lit `data/raw/metadata/EEA_stations_meta_table.parquet` sur S3 et garde les colonnes utiles : code de station, latitude, longitude, et si elles existent, l'altitude et le type de station (urbaine ou rurale, trafic ou fond), qui sont de bonnes variables pour le modèle.
-- Écrit dans la table `stations` de Neon par **mise à jour par clé** (`INSERT … ON CONFLICT (station_code) DO UPDATE`) : une station nouvelle est ajoutée, une station modifiée est mise à jour, et **aucune station n'est supprimée**. Une station fermée doit rester, car son historique de mesures y fait toujours référence.
-- Lancé chaque matin dans `quotidien.yml`, **avant** `filtre_pollution.py`. Le coût est négligeable : quelques centaines de lignes.
-- Script séparé, et non ajouté à `filtre_pollution.py` : une mission par script, des tests indépendants, et une panne du fichier méta n'empêche pas la pollution du jour d'arriver.
+Une fois la table `stations` créée (`docs/pistes_stations_meteo.md`), le bilan signalera en `WARNING` les capteurs des données du jour dont la station est absente de cette table, ou sans coordonnées : sans coordonnées, pas de météo, et le capteur sortirait du modèle sans que personne ne le remarque.
 
-### 11.3 Contrôle de couverture dans le bilan de `filtre_pollution.py` (à ajouter)
-
-Le vrai signal d'alerte vient de nos mesures : un capteur des données du jour dont la station est absente de la table `stations`, ou sans coordonnées, n'aura pas de météo et sortira du modèle sans que personne ne le remarque. Le bilan l'écrira en `WARNING`, avec la liste des stations concernées.
-
-Les 14 stations françaises déjà connues sans coordonnées (FR03044, FR18058, FR21041, FR21042, FR23252, FR31057, FR31067, FR31069, FR37041, FR37095, FR41073, FR47157, FR50227, FR50232) seront notées une fois comme « connues », pour n'alerter que sur les nouvelles. Sinon, l'alerte sonnerait tous les matins (même problème que le `WARNING` sur les bornes, section 4.7). Sans coordonnées, ces 14 stations sortiront du jeu du modèle, sauf si on retrouve leurs coordonnées ailleurs.
-
-### 11.4 Questions à poser au collègue avant d'écrire `maj_stations.py`
-
-1. **Le fichier méta sur S3 est-il rafraîchi régulièrement** par le script de capture, ou a-t-il été déposé une seule fois ? S'il n'est jamais mis à jour, le relire chaque matin ne détecte rien : il faudrait que la capture le retélécharge depuis l'EEA de temps en temps (une fois par semaine suffit).
-2. **La météo est rattachée par latitude et longitude.** Ces coordonnées sont-elles exactement celles de la table des stations (même source, mêmes décimales), ou celles d'une grille (ERA5, une case tous les 0,25°) ? Dans le premier cas, la jointure se fait directement ; ajouter le `station_code` à la table météo la rendrait encore plus sûre. Dans le second, il faut d'abord associer à chaque station la case la plus proche, une fois pour toutes, dans la table `stations`.
-
-Autre point : `maj_stations.py` aura aussi besoin de se connecter à Neon. Plutôt que de recopier `connecter_neon()`, la placer dans un fichier commun sur le modèle de `s3_utils.py` (par exemple `neon_utils.py`), après avoir vérifié que `dev` n'en contient pas déjà une.
-
-### 11.5 Pistes pour le modèle : les jours précédents
-
-Il faut donner au modèle les mesures des jours précédents : c'est probablement l'information la plus utile.
-
-- **La pollution a de l'inertie.** Une situation météo qui piège la pollution, comme un anticyclone sans vent, dure souvent plusieurs jours. Le niveau d'hier est donc un très bon indicateur de celui d'aujourd'hui.
-- **Les épisodes se construisent sur plusieurs jours.** La pollution s'accumule jour après jour par temps stable. La tendance sur 3 jours (en hausse ou en baisse) dit si on entre dans un épisode ou si on en sort.
-- **Le modèle à battre.** Le modèle le plus simple consiste à dire « demain sera comme aujourd'hui ». En soutenance, il faut montrer que notre modèle fait mieux que lui.
-
-Variables à ajouter : la moyenne de la veille (J-1), de l'avant-veille (J-2), la moyenne des 3 ou 7 derniers jours, la météo des jours précédents en plus de celle du jour, et deux variables gratuites : le jour de la semaine (le NO2 baisse le week-end, avec moins de trafic) et la saison (l'O3 monte en été).
-
-Trois pièges à éviter :
-1. **N'utiliser que ce qui est connu au moment de la prévision.** Le matin du jour J, le dernier jour complet est J-1. Le modèle ne doit jamais voir la mesure du jour qu'il prédit, sinon il « triche » à l'entraînement et s'effondre en production. Il faut d'abord fixer clairement ce qu'on prédit : aujourd'hui ou demain.
-2. **Prendre la vraie veille, pas la ligne précédente.** Si un jour manque (moins de 18 heures valides), la « ligne d'avant » n'est plus la veille. En SQL, on joint donc sur la date :
-   ```sql
-   LEFT JOIN mesures_journalieres AS veille
-     ON veille.samplingpoint = m.samplingpoint
-    AND veille.date = m.date - 1
-   ```
-   Quand la veille manque, la colonne est vide, et le modèle doit savoir gérer ces valeurs manquantes.
-3. **Calculer capteur par capteur** : la veille du NO2 de Payerne, c'est le NO2 de Payerne du jour précédent, pas celui d'une autre station.
+Les stations déjà connues sans coordonnées seront notées une fois comme « connues », pour n'alerter que sur les nouvelles ; sinon, l'alerte sonnerait tous les matins (même problème que le `WARNING` sur les bornes, section 4.7). Notre jointure de l'historique en a trouvé 14, toutes françaises (FR03044, FR18058, FR21041, FR21042, FR23252, FR31057, FR31067, FR31069, FR37041, FR37095, FR41073, FR47157, FR50227, FR50232) ; `docs/extraction.md` compte 18 points de mesure sur 1 175 absents du fichier des stations.
 
 ---
 
