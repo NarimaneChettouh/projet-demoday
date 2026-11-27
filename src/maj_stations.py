@@ -3,7 +3,7 @@ maj_stations.py — Table des stations de mesure dans Neon, avec leur ville de r
 
 Entrées :
   - S3 : data/raw/metadata/EEA_stations_meta_table.parquet (métadonnées Zenodo, déposées par extract_metadata.py)
-  - Neon : la table cities (75 villes de la météo, chargée par load_meteo.py)
+  - Neon : la table villes (75 villes de la météo, chargée par load_meteo.py)
   - S3 : les noms des fichiers de mesures EEA, uniquement pour le bilan (stations mesurées sans métadonnées)
 
 Sortie : la table stations de Neon, une ligne par station :
@@ -21,7 +21,7 @@ sans relancer ce script.
   - aucune station n'est supprimée (son historique de mesures peut y faire référence).
 
 À lancer une fois, puis à chaque nouvelle version du fichier des stations.
-Prérequis : la table cities doit exister (lancer load_meteo.py avant).
+Prérequis : la table villes doit exister (lancer load_meteo.py avant).
 
 Lancement, depuis la racine du repo :
     python src/maj_stations.py              # calcul + écriture dans Neon
@@ -64,7 +64,7 @@ CREATE TABLE IF NOT EXISTS stations (
     zone               TEXT,
     latitude           DOUBLE PRECISION NOT NULL,
     longitude          DOUBLE PRECISION NOT NULL,
-    ville_id           SMALLINT NOT NULL REFERENCES cities (city_id),
+    ville_id           SMALLINT NOT NULL REFERENCES villes (ville_id),
     distance_ville_km  REAL NOT NULL CHECK (distance_ville_km >= 0)
 )
 """
@@ -113,11 +113,11 @@ def lire_metadonnees(s3, bucket):
 
 
 def lire_villes(engine):
-    """Lit les villes de la météo dans Neon (table cities)."""
+    """Lit les villes de la météo dans Neon (table villes)."""
     try:
-        return pd.read_sql("SELECT city_id, city_name, latitude, longitude FROM cities", engine)
+        return pd.read_sql("SELECT ville_id, nom_ville, latitude, longitude FROM villes", engine)
     except Exception as erreur:
-        raise RuntimeError("table cities introuvable dans Neon : lancer d'abord load_meteo.py") from erreur
+        raise RuntimeError("table villes introuvable dans Neon : lancer d'abord load_meteo.py") from erreur
 
 
 def codes_stations_mesurees(s3, bucket):
@@ -156,7 +156,7 @@ def rattacher(stations, villes):
     plus_proche = d.argmin(axis=1)
 
     stations = stations.copy()
-    stations["ville_id"] = villes["city_id"].to_numpy()[plus_proche].astype(int)
+    stations["ville_id"] = villes["ville_id"].to_numpy()[plus_proche].astype(int)
     stations["distance_ville_km"] = d.min(axis=1).round(2)
     return stations
 
@@ -171,7 +171,7 @@ def controler(stations, villes):
     assert stations["code_pays"].isin(PAYS).all(), "code pays inattendu"
     assert stations["latitude"].between(-90, 90).all(), "latitude impossible"
     assert stations["longitude"].between(-180, 180).all(), "longitude impossible"
-    assert stations["ville_id"].isin(villes["city_id"]).all(), "ville inconnue"
+    assert stations["ville_id"].isin(villes["ville_id"]).all(), "ville inconnue"
     assert (stations["distance_ville_km"] >= 0).all(), "distance négative"
     print(f"Contrôles OK : {len(stations)} stations")
 
