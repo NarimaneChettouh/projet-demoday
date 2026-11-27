@@ -1,0 +1,85 @@
+table 'public stations'
+	lineageTag: cb5deac7-a66f-4913-8db2-07da042bef27
+
+	column station_code
+		dataType: string
+		lineageTag: 2848bab2-1227-457c-8f33-b378f421a5a5
+		summarizeBy: none
+		sourceColumn: station_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column code_pays
+		dataType: string
+		lineageTag: 05e6720e-3e78-4fcc-afd5-e6825a8b2e0f
+		summarizeBy: none
+		sourceColumn: code_pays
+
+		annotation SummarizationSetBy = Automatic
+
+	column type_station
+		dataType: string
+		lineageTag: bc5eb9c1-19e4-4683-a690-a77007d0ec03
+		summarizeBy: none
+		sourceColumn: type_station
+
+		annotation SummarizationSetBy = Automatic
+
+	column zone
+		dataType: string
+		lineageTag: 5f664f7f-8b54-4f31-a381-74caef08af28
+		summarizeBy: none
+		sourceColumn: zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: double
+		lineageTag: 33c0de32-0612-41ad-a624-9cb540464973
+		summarizeBy: none
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column longitude
+		dataType: double
+		lineageTag: 05877c02-9e25-464b-9913-c095a0cd11f4
+		summarizeBy: none
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ville_id
+		dataType: int64
+		formatString: 0
+		lineageTag: e54bb172-3217-4318-990d-bb061cf703e8
+		summarizeBy: none
+		sourceColumn: ville_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column distance_ville_km
+		dataType: double
+		lineageTag: 03b1839e-ddd5-459b-87c2-d0d7a1f86f14
+		summarizeBy: sum
+		sourceColumn: distance_ville_km
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'public stations' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("ep-holy-meadow-bhl3vrmg.c-10.eu-central-1.aws.neon.tech:5432", "neondb"),
+				    public_stations = Source{[Schema="public",Item="stations"]}[Data]
+				in
+				    public_stations
+
+	annotation PBI_ResultType = Table
+

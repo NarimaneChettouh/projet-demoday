@@ -1,0 +1,139 @@
+table 'public meteo_journaliere'
+	lineageTag: d08fc22b-98e2-4bcb-a3c4-ddf2d48c57c9
+
+	column ville_id
+		dataType: int64
+		formatString: 0
+		lineageTag: a762d159-e526-45c2-a90e-3e882eb0cffa
+		summarizeBy: none
+		sourceColumn: ville_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_utc
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1c1e2dcb-7039-4dd4-86e7-ec1ced7c6d54
+		summarizeBy: none
+		sourceColumn: date_utc
+
+		variation Variation
+			isDefault
+			relationship: 3e9a1286-7a4c-44c8-9ca1-5e9ac5b2f413
+			defaultHierarchy: LocalDateTable_45207190-7f5c-4cc9-a373-222c5bd6907f.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column temp_c
+		dataType: double
+		lineageTag: 1e51447c-aac4-4e09-9885-423e561f7eb8
+		summarizeBy: sum
+		sourceColumn: temp_c
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column temp_max_c
+		dataType: double
+		lineageTag: e90068fe-bfbb-484f-ab48-4c48f176838e
+		summarizeBy: sum
+		sourceColumn: temp_max_c
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rh_pct
+		dataType: double
+		lineageTag: d9f61bc5-27da-4bc8-88cd-efb7b5232234
+		summarizeBy: sum
+		sourceColumn: rh_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column wind_ms
+		dataType: double
+		lineageTag: de1a5343-9de8-46e5-a5c5-5cc913c935ec
+		summarizeBy: sum
+		sourceColumn: wind_ms
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gust_ms
+		dataType: double
+		lineageTag: e1236641-6c80-4a27-97d0-175b2fce8f70
+		summarizeBy: sum
+		sourceColumn: gust_ms
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column mslp_hpa
+		dataType: double
+		lineageTag: 2391e64b-c4d1-4ab9-905d-9e4ce36a8a84
+		summarizeBy: sum
+		sourceColumn: mslp_hpa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pblh_m
+		dataType: double
+		lineageTag: dfa8ee76-56fe-43d9-8e5f-b7a89d7d3c40
+		summarizeBy: sum
+		sourceColumn: pblh_m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cloud_fraction
+		dataType: double
+		lineageTag: cd57a495-76c9-4ab4-8f73-5b3111eb73e3
+		summarizeBy: sum
+		sourceColumn: cloud_fraction
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column precip_mm
+		dataType: double
+		lineageTag: 3aec498f-1b22-44b3-b400-b394d316a732
+		summarizeBy: sum
+		sourceColumn: precip_mm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column solar_mj_m2
+		dataType: double
+		lineageTag: 26ff0b20-87dd-4034-9a76-d27671e52c88
+		summarizeBy: sum
+		sourceColumn: solar_mj_m2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'public meteo_journaliere' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("ep-holy-meadow-bhl3vrmg.c-10.eu-central-1.aws.neon.tech:5432", "neondb"),
+				    public_meteo_journaliere = Source{[Schema="public",Item="meteo_journaliere"]}[Data]
+				in
+				    public_meteo_journaliere
+
+	annotation PBI_ResultType = Table
+

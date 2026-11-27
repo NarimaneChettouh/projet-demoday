@@ -1,0 +1,74 @@
+table 'public mesures_journalieres'
+	lineageTag: f00dc2e8-fb30-4631-970b-5a68eae8ac18
+
+	column station_code
+		dataType: string
+		lineageTag: ff847f24-aea4-498b-9d42-f23b68b4f08c
+		summarizeBy: none
+		sourceColumn: station_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column code_pays
+		dataType: string
+		lineageTag: baa40bed-1ea5-4845-a2ec-b987d859be6f
+		summarizeBy: none
+		sourceColumn: code_pays
+
+		annotation SummarizationSetBy = Automatic
+
+	column polluant
+		dataType: string
+		lineageTag: ff00b0e4-c2dc-4915-a352-e9eb1925730f
+		summarizeBy: none
+		sourceColumn: polluant
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 767ea073-1182-4df7-b646-e1df876971f0
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: f8b3799c-0937-475e-9114-1fb91cbe083e
+			defaultHierarchy: LocalDateTable_53c94902-5106-46e8-8ab4-690507dfdf42.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column moyenne
+		dataType: double
+		lineageTag: 2b730fff-e3bd-4c4a-b079-66a1452a0be7
+		summarizeBy: none
+		sourceColumn: moyenne
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column max_moyenne_glissante_8h
+		dataType: double
+		lineageTag: a27f0511-a4f3-4c13-be11-a4186a926bc9
+		summarizeBy: none
+		sourceColumn: max_moyenne_glissante_8h
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'public mesures_journalieres' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("ep-holy-meadow-bhl3vrmg.c-10.eu-central-1.aws.neon.tech:5432", "neondb"),
+				    public_mesures_journalieres = Source{[Schema="public",Item="mesures_journalieres"]}[Data]
+				in
+				    public_mesures_journalieres
+
+	annotation PBI_ResultType = Table
+
