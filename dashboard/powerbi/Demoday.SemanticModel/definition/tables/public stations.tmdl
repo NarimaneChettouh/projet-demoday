@@ -1,9 +1,9 @@
 table 'public stations'
-	lineageTag: cb5deac7-a66f-4913-8db2-07da042bef27
+	lineageTag: 6ded8cd2-e998-43a7-80b7-7f7690323645
 
 	column station_code
 		dataType: string
-		lineageTag: 2848bab2-1227-457c-8f33-b378f421a5a5
+		lineageTag: 3db7bdc5-951c-4575-9920-9d9da94b3522
 		summarizeBy: none
 		sourceColumn: station_code
 
@@ -11,7 +11,7 @@ table 'public stations'
 
 	column code_pays
 		dataType: string
-		lineageTag: 05e6720e-3e78-4fcc-afd5-e6825a8b2e0f
+		lineageTag: bd26a9db-7133-4726-b9f8-ca709cdc66b6
 		summarizeBy: none
 		sourceColumn: code_pays
 
@@ -19,7 +19,7 @@ table 'public stations'
 
 	column type_station
 		dataType: string
-		lineageTag: bc5eb9c1-19e4-4683-a690-a77007d0ec03
+		lineageTag: 0b110204-c8e8-4a97-955c-65b73ec5ed5c
 		summarizeBy: none
 		sourceColumn: type_station
 
@@ -27,7 +27,7 @@ table 'public stations'
 
 	column zone
 		dataType: string
-		lineageTag: 5f664f7f-8b54-4f31-a381-74caef08af28
+		lineageTag: 421bea16-409c-4d6c-98a3-403bf0a4d538
 		summarizeBy: none
 		sourceColumn: zone
 
@@ -35,28 +35,28 @@ table 'public stations'
 
 	column latitude
 		dataType: double
-		lineageTag: 33c0de32-0612-41ad-a624-9cb540464973
-		summarizeBy: none
+		lineageTag: 76352399-08ee-485a-a515-68382b1ef8dc
+		summarizeBy: sum
 		sourceColumn: latitude
 
-		annotation SummarizationSetBy = User
+		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column longitude
 		dataType: double
-		lineageTag: 05877c02-9e25-464b-9913-c095a0cd11f4
-		summarizeBy: none
+		lineageTag: 5effa12e-fa39-4795-b2c3-9b6fb8aca279
+		summarizeBy: sum
 		sourceColumn: longitude
 
-		annotation SummarizationSetBy = User
+		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column ville_id
 		dataType: int64
 		formatString: 0
-		lineageTag: e54bb172-3217-4318-990d-bb061cf703e8
+		lineageTag: d4d688fa-ea08-4328-9faf-bee07cf61dd1
 		summarizeBy: none
 		sourceColumn: ville_id
 
@@ -64,7 +64,7 @@ table 'public stations'
 
 	column distance_ville_km
 		dataType: double
-		lineageTag: 03b1839e-ddd5-459b-87c2-d0d7a1f86f14
+		lineageTag: 3fe27271-7969-4c01-9e17-e4eb214bb9c1
 		summarizeBy: sum
 		sourceColumn: distance_ville_km
 
@@ -72,14 +72,20 @@ table 'public stations'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	column nom_ville = RELATED('public villes'[nom_ville])
+		lineageTag: 4ba23f2b-d1e3-4aaf-a105-b83c39bac35f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'public stations' = m
 		mode: import
 		source =
 				let
-				    Source = PostgreSQL.Database("ep-holy-meadow-bhl3vrmg.c-10.eu-central-1.aws.neon.tech:5432", "neondb"),
-				    public_stations = Source{[Schema="public",Item="stations"]}[Data]
+				  Source = PostgreSQL.Database("ep-holy-meadow-bhl3vrmg.c-10.eu-central-1.aws.neon.tech", "neondb"),
+				  #"Navigation 1" = Source{[Schema = "public", Item = "stations"]}[Data]
 				in
-				    public_stations
+				  #"Navigation 1"
 
 	annotation PBI_ResultType = Table
 

@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "8d899b121c38f57a52f4",
+  "name": "da357f907deaf3eb1bad",
   "position": {
     "x": 0,
-    "y": 480,
-    "z": 2,
-    "height": 560,
-    "width": 240,
-    "tabOrder": 2
+    "y": 0,
+    "z": 1,
+    "height": 96,
+    "width": 832,
+    "tabOrder": 1
   },
   "visual": {
     "visualType": "slicer",
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public villes"
+                      "Entity": "public mesures_journalieres"
                     }
                   },
-                  "Property": "nom_ville"
+                  "Property": "polluant"
                 }
               },
-              "queryRef": "public villes.nom_ville",
-              "nativeQueryRef": "nom_ville",
+              "queryRef": "public mesures_journalieres.polluant",
+              "nativeQueryRef": "polluant",
               "active": true
             }
           ]
@@ -41,7 +41,27 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'Basic'"
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "selection": [
+        {
+          "properties": {
+            "singleSelect": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "strictSingleSelect": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -57,7 +77,7 @@
                 "From": [
                   {
                     "Name": "p",
-                    "Entity": "public villes",
+                    "Entity": "public mesures_journalieres",
                     "Type": 0
                   }
                 ],
@@ -73,7 +93,7 @@
                                   "Source": "p"
                                 }
                               },
-                              "Property": "nom_ville"
+                              "Property": "polluant"
                             }
                           }
                         ],
@@ -81,7 +101,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Paris (greater city)'"
+                                "Value": "'NO2'"
                               }
                             }
                           ]
@@ -101,15 +121,15 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "014c2045c6d49ab85b11",
+        "name": "9399bd5fb421b74d6373",
         "field": {
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "public villes"
+                "Entity": "public mesures_journalieres"
               }
             },
-            "Property": "nom_ville"
+            "Property": "polluant"
           }
         },
         "type": "Categorical"

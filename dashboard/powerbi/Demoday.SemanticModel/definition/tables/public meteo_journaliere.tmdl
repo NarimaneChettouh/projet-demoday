@@ -1,10 +1,10 @@
 table 'public meteo_journaliere'
-	lineageTag: d08fc22b-98e2-4bcb-a3c4-ddf2d48c57c9
+	lineageTag: 7e2202d0-63d8-4c93-9d43-2f025f8bcb73
 
 	column ville_id
 		dataType: int64
 		formatString: 0
-		lineageTag: a762d159-e526-45c2-a90e-3e882eb0cffa
+		lineageTag: edf1ca67-6388-4004-bc47-ae8ca1ee85d4
 		summarizeBy: none
 		sourceColumn: ville_id
 
@@ -13,14 +13,14 @@ table 'public meteo_journaliere'
 	column date_utc
 		dataType: dateTime
 		formatString: Long Date
-		lineageTag: 1c1e2dcb-7039-4dd4-86e7-ec1ced7c6d54
+		lineageTag: 43c118f2-2b50-4096-85ac-862be182f4ab
 		summarizeBy: none
 		sourceColumn: date_utc
 
 		variation Variation
 			isDefault
-			relationship: 3e9a1286-7a4c-44c8-9ca1-5e9ac5b2f413
-			defaultHierarchy: LocalDateTable_45207190-7f5c-4cc9-a373-222c5bd6907f.'Hiérarchie de dates'
+			relationship: a6f8b964-9671-48e9-b338-bbefe33335fb
+			defaultHierarchy: LocalDateTable_d916ae60-e877-4385-8814-e62152b23882.'Hiérarchie de dates'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -28,7 +28,7 @@ table 'public meteo_journaliere'
 
 	column temp_c
 		dataType: double
-		lineageTag: 1e51447c-aac4-4e09-9885-423e561f7eb8
+		lineageTag: 4ea1a43c-bf26-435c-a424-f933b2652cfe
 		summarizeBy: sum
 		sourceColumn: temp_c
 
@@ -38,7 +38,7 @@ table 'public meteo_journaliere'
 
 	column temp_max_c
 		dataType: double
-		lineageTag: e90068fe-bfbb-484f-ab48-4c48f176838e
+		lineageTag: a2b6fbae-b63e-4311-9787-cbaa58e05532
 		summarizeBy: sum
 		sourceColumn: temp_max_c
 
@@ -48,7 +48,7 @@ table 'public meteo_journaliere'
 
 	column rh_pct
 		dataType: double
-		lineageTag: d9f61bc5-27da-4bc8-88cd-efb7b5232234
+		lineageTag: 2bf855fc-d342-49b2-a86b-e0e223732650
 		summarizeBy: sum
 		sourceColumn: rh_pct
 
@@ -58,7 +58,7 @@ table 'public meteo_journaliere'
 
 	column wind_ms
 		dataType: double
-		lineageTag: de1a5343-9de8-46e5-a5c5-5cc913c935ec
+		lineageTag: 0dff0915-987f-42d8-bd34-fb5b1a7aa775
 		summarizeBy: sum
 		sourceColumn: wind_ms
 
@@ -68,7 +68,7 @@ table 'public meteo_journaliere'
 
 	column gust_ms
 		dataType: double
-		lineageTag: e1236641-6c80-4a27-97d0-175b2fce8f70
+		lineageTag: e6753da2-9ad8-4158-be5b-1d4d8994b9a9
 		summarizeBy: sum
 		sourceColumn: gust_ms
 
@@ -78,7 +78,7 @@ table 'public meteo_journaliere'
 
 	column mslp_hpa
 		dataType: double
-		lineageTag: 2391e64b-c4d1-4ab9-905d-9e4ce36a8a84
+		lineageTag: e3e07b05-dec4-4cb4-8beb-c135014e85f3
 		summarizeBy: sum
 		sourceColumn: mslp_hpa
 
@@ -88,7 +88,7 @@ table 'public meteo_journaliere'
 
 	column pblh_m
 		dataType: double
-		lineageTag: dfa8ee76-56fe-43d9-8e5f-b7a89d7d3c40
+		lineageTag: dff7464d-7243-480f-977f-ad1b03ea6b86
 		summarizeBy: sum
 		sourceColumn: pblh_m
 
@@ -98,7 +98,7 @@ table 'public meteo_journaliere'
 
 	column cloud_fraction
 		dataType: double
-		lineageTag: cd57a495-76c9-4ab4-8f73-5b3111eb73e3
+		lineageTag: 4337444c-80f2-4777-b292-5b2901ebccbb
 		summarizeBy: sum
 		sourceColumn: cloud_fraction
 
@@ -108,7 +108,7 @@ table 'public meteo_journaliere'
 
 	column precip_mm
 		dataType: double
-		lineageTag: 3aec498f-1b22-44b3-b400-b394d316a732
+		lineageTag: 320f4347-ddec-42a8-9cae-fdc0f625a32f
 		summarizeBy: sum
 		sourceColumn: precip_mm
 
@@ -118,7 +118,7 @@ table 'public meteo_journaliere'
 
 	column solar_mj_m2
 		dataType: double
-		lineageTag: 26ff0b20-87dd-4034-9a76-d27671e52c88
+		lineageTag: 74d584a6-e1cb-44b7-8654-c4ab05ad3a24
 		summarizeBy: sum
 		sourceColumn: solar_mj_m2
 
@@ -130,10 +130,10 @@ table 'public meteo_journaliere'
 		mode: import
 		source =
 				let
-				    Source = PostgreSQL.Database("ep-holy-meadow-bhl3vrmg.c-10.eu-central-1.aws.neon.tech:5432", "neondb"),
-				    public_meteo_journaliere = Source{[Schema="public",Item="meteo_journaliere"]}[Data]
+				  Source = PostgreSQL.Database("ep-holy-meadow-bhl3vrmg.c-10.eu-central-1.aws.neon.tech", "neondb"),
+				  #"Navigation 1" = Source{[Schema = "public", Item = "meteo_journaliere"]}[Data]
 				in
-				    public_meteo_journaliere
+				  #"Navigation 1"
 
 	annotation PBI_ResultType = Table
 

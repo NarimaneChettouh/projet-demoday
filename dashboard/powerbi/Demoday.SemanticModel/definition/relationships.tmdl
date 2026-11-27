@@ -1,26 +1,26 @@
-relationship f8b3799c-0937-475e-9114-1fb91cbe083e
+relationship 4ce5748a-8fcc-4e48-976c-6cec30d68e3e
 	joinOnDateBehavior: datePartOnly
 	fromColumn: 'public mesures_journalieres'.date
-	toColumn: LocalDateTable_53c94902-5106-46e8-8ab4-690507dfdf42.Date
+	toColumn: LocalDateTable_2d788442-8ddd-40aa-b9cd-f59be4f1849b.Date
 
-relationship 3e9a1286-7a4c-44c8-9ca1-5e9ac5b2f413
+relationship a6f8b964-9671-48e9-b338-bbefe33335fb
 	joinOnDateBehavior: datePartOnly
 	fromColumn: 'public meteo_journaliere'.date_utc
-	toColumn: LocalDateTable_45207190-7f5c-4cc9-a373-222c5bd6907f.Date
+	toColumn: LocalDateTable_d916ae60-e877-4385-8814-e62152b23882.Date
 
-relationship 1a7b9023-e746-4397-9070-3232f10ccf9c
+relationship f6b17246-8295-464f-b50b-bd7808680380
 	fromColumn: 'public meteo_journaliere'.ville_id
 	toColumn: 'public villes'.ville_id
 
 	annotation PBI_IsFromSource = FS
 
-relationship bdbb3fdc-16b4-4467-b7b4-bb980aff7ce9
+relationship d28b17bc-3e62-47df-87d7-59f8daa03823
 	fromColumn: 'public stations'.ville_id
 	toColumn: 'public villes'.ville_id
 
 	annotation PBI_IsFromSource = FS
 
-relationship edacfa53-3fe9-d4d3-5c88-12e5d7d2ada5
+relationship ace6c9a2-08f7-896f-b6b8-64b6c050d89f
 	fromColumn: 'public mesures_journalieres'.station_code
 	toColumn: 'public stations'.station_code
 

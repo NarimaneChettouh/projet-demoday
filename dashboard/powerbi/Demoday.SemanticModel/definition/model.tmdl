@@ -1,7 +1,7 @@
 model Model
-	culture: fr-FR
+	culture: fr-CH
 	defaultPowerBIDataSourceVersion: powerBI_V3
-	sourceQueryCulture: fr-FR
+	sourceQueryCulture: fr-CH
 	valueFilterBehavior: independent
 	dataAccessOptions
 		legacyRedirects
@@ -14,12 +14,12 @@ annotation PBI_QueryOrder = ["public mesures_journalieres","public meteo_journal
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table 'public mesures_journalieres'
-ref table DateTableTemplate_43dbc7cd-e61e-40ed-a59c-8ca1193acab3
-ref table LocalDateTable_53c94902-5106-46e8-8ab4-690507dfdf42
+ref table DateTableTemplate_9063eff5-aaed-4f2d-849a-0408df3b0489
+ref table LocalDateTable_2d788442-8ddd-40aa-b9cd-f59be4f1849b
 ref table 'public meteo_journaliere'
-ref table LocalDateTable_45207190-7f5c-4cc9-a373-222c5bd6907f
+ref table LocalDateTable_d916ae60-e877-4385-8814-e62152b23882
 ref table 'public stations'
 ref table 'public villes'
 
-ref cultureInfo fr-FR
+ref cultureInfo fr-CH
 
