@@ -32,6 +32,24 @@
             }
           ]
         },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public mesures_journalieres"
+                    }
+                  },
+                  "Property": "polluant"
+                }
+              },
+              "queryRef": "public mesures_journalieres.polluant",
+              "nativeQueryRef": "polluant"
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {
@@ -216,7 +234,8 @@
               }
             }
           ]
-        }
+        },
+        "howCreated": "User"
       },
       {
         "name": "179c152606b49fb380ce",
@@ -236,6 +255,73 @@
           }
         },
         "type": "Advanced"
+      },
+      {
+        "name": "11f6e3574df5d6f34c7a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public villes"
+              }
+            },
+            "Property": "nom_ville"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "06f79dcf866bec258939",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public mesures_journalieres"
+              }
+            },
+            "Property": "polluant"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p",
+              "Entity": "public mesures_journalieres",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "p"
+                          }
+                        },
+                        "Property": "polluant"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'NO2'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     ]
   }

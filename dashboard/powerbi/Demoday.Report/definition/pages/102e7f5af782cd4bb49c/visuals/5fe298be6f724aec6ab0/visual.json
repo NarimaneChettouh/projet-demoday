@@ -3,10 +3,10 @@
   "name": "5fe298be6f724aec6ab0",
   "position": {
     "x": 714.95171250283886,
-    "y": 178.07347486130189,
+    "y": 0,
     "z": 1,
-    "height": 361.4625758378665,
-    "width": 811.961889106384,
+    "height": 358.80476278023514,
+    "width": 1205.3182216358268,
     "tabOrder": 1
   },
   "visual": {
@@ -50,26 +50,24 @@
             }
           ]
         },
+        "Tooltips": {
+          "projections": []
+        },
         "Y": {
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "public mesures_journalieres"
-                        }
-                      },
-                      "Property": "moyenne"
+                    "SourceRef": {
+                      "Entity": "_Mesures"
                     }
                   },
-                  "Function": 1
+                  "Property": "Concentration indicateur"
                 }
               },
-              "queryRef": "Sum(public mesures_journalieres.moyenne)",
-              "nativeQueryRef": "Moyenne de moyenne"
+              "queryRef": "_Mesures.Concentration indicateur",
+              "nativeQueryRef": "Concentration indicateur"
             }
           ]
         }
@@ -78,18 +76,13 @@
         "sort": [
           {
             "field": {
-              "Aggregation": {
+              "Measure": {
                 "Expression": {
-                  "Column": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Entity": "public mesures_journalieres"
-                      }
-                    },
-                    "Property": "moyenne"
+                  "SourceRef": {
+                    "Entity": "_Mesures"
                   }
                 },
-                "Function": 1
+                "Property": "Concentration indicateur"
               }
             },
             "direction": "Descending"
@@ -167,25 +160,6 @@
         "type": "Advanced"
       },
       {
-        "name": "0ceba664c6a19fddf233",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "public mesures_journalieres"
-                  }
-                },
-                "Property": "moyenne"
-              }
-            },
-            "Function": 1
-          }
-        },
-        "type": "Advanced"
-      },
-      {
         "name": "04b2b1c284d91a5b279c",
         "field": {
           "Column": {
@@ -197,7 +171,67 @@
             "Property": "polluant"
           }
         },
-        "type": "Categorical"
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p",
+              "Entity": "public mesures_journalieres",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "p"
+                          }
+                        },
+                        "Property": "polluant"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'O3'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'NO2'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "8d40c1e42d0fe29f04a6",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Mesures"
+              }
+            },
+            "Property": "Concentration indicateur"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

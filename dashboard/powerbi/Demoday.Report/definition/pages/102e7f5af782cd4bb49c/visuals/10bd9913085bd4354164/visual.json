@@ -32,6 +32,24 @@
             }
           ]
         },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public mesures_journalieres"
+                    }
+                  },
+                  "Property": "polluant"
+                }
+              },
+              "queryRef": "public mesures_journalieres.polluant",
+              "nativeQueryRef": "polluant"
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {
@@ -197,6 +215,59 @@
           }
         },
         "type": "Advanced"
+      },
+      {
+        "name": "5ca6bcc8a47ebbad7c39",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public mesures_journalieres"
+              }
+            },
+            "Property": "polluant"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p",
+              "Entity": "public mesures_journalieres",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "p"
+                          }
+                        },
+                        "Property": "polluant"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'NO2'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     ]
   }

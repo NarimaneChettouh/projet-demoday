@@ -62,14 +62,14 @@
                           "Entity": "public mesures_journalieres"
                         }
                       },
-                      "Property": "moyenne"
+                      "Property": "max_moyenne_glissante_8h"
                     }
                   },
                   "Function": 1
                 }
               },
-              "queryRef": "Sum(public mesures_journalieres.moyenne)",
-              "nativeQueryRef": "Moyenne de moyenne"
+              "queryRef": "Sum(public mesures_journalieres.max_moyenne_glissante_8h)",
+              "nativeQueryRef": "Moyenne de max_moyenne_glissante_8h"
             }
           ]
         }
@@ -86,7 +86,7 @@
                         "Entity": "public mesures_journalieres"
                       }
                     },
-                    "Property": "moyenne"
+                    "Property": "max_moyenne_glissante_8h"
                   }
                 },
                 "Function": 1
@@ -118,7 +118,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Par ville les plus polluées'"
+                  "Value": "'Par ville les plus polluées par le NO2'"
                 }
               }
             }
@@ -234,26 +234,8 @@
               }
             }
           ]
-        }
-      },
-      {
-        "name": "645bc808183c3ff3e861",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "public mesures_journalieres"
-                  }
-                },
-                "Property": "moyenne"
-              }
-            },
-            "Function": 1
-          }
         },
-        "type": "Advanced"
+        "howCreated": "User"
       },
       {
         "name": "9311e35f48abe00bc128",
@@ -307,6 +289,39 @@
             }
           ]
         }
+      },
+      {
+        "name": "d4d34e7ae541de4ce111",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public villes"
+              }
+            },
+            "Property": "nom_ville"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "0fcc95f39ccd7d46d080",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "public mesures_journalieres"
+                  }
+                },
+                "Property": "max_moyenne_glissante_8h"
+              }
+            },
+            "Function": 1
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }
