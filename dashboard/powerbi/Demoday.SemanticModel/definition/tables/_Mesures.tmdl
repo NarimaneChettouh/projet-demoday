@@ -154,6 +154,16 @@ table _Mesures
 		formatString: 0.0
 		lineageTag: 9930f88a-7eae-410f-bdf5-06084e33a660
 
+	measure 'Baisse avril 2020 %' =
+			
+			VAR reference = CALCULATE([Concentration indicateur], REMOVEFILTERS('Calendrier'),
+			    'Calendrier'[Année] IN {2017, 2018, 2019}, 'Calendrier'[N° mois] = 4)
+			VAR annee2020 = CALCULATE([Concentration indicateur], REMOVEFILTERS('Calendrier'),
+			    'Calendrier'[Année] = 2020, 'Calendrier'[N° mois] = 4)
+			RETURN DIVIDE(annee2020 - reference, reference)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 96fd4683-3e86-4250-8009-d2448a87a721
+
 	partition _Mesures = m
 		mode: import
 		source =
