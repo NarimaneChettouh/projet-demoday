@@ -1,0 +1,18 @@
+table _Mesures
+	lineageTag: fda6b54f-8515-4b7b-9be0-f42d8866ad17
+
+	measure 'Nb stations' = DISTINCTCOUNT('public mesures_journalieres'[station_code])
+		formatString: 0
+		lineageTag: 4edbc6b6-419a-4b0a-acfd-3c72522cff9f
+
+	partition _Mesures = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Colonne 1" = _t]),
+				    #"Colonnes supprimées" = Table.RemoveColumns(Source,{"Colonne 1"})
+				in
+				  #"Colonnes supprimées"
+
+	annotation PBI_ResultType = Table
+

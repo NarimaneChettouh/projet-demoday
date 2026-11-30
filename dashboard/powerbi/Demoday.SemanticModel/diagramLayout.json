@@ -4,14 +4,14 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 0,
+        "x": 105.38305001469416,
         "y": 2
       },
       "nodes": [
         {
           "location": {
             "x": 118.38305001469405,
-            "y": 491.41490436972168
+            "y": 516.04842783960578
           },
           "nodeIndex": "public mesures_journalieres",
           "nodeLineageTag": "e1dd503a-1980-40d2-aa37-c71a9d3138ab",
@@ -24,7 +24,7 @@
         {
           "location": {
             "x": 605.383050014694,
-            "y": 292.42234897992273
+            "y": 317.05587244980683
           },
           "nodeIndex": "public meteo_journaliere",
           "nodeLineageTag": "7e2202d0-63d8-4c93-9d43-2f025f8bcb73",
@@ -37,7 +37,7 @@
         {
           "location": {
             "x": 0,
-            "y": 66.422348979922731
+            "y": 91.055872449806827
           },
           "nodeIndex": "public stations",
           "nodeLineageTag": "6ded8cd2-e998-43a7-80b7-7f7690323645",
@@ -50,7 +50,7 @@
         {
           "location": {
             "x": 334.20156119318534,
-            "y": 49.267046939768207
+            "y": 73.9005704096523
           },
           "nodeIndex": "public villes",
           "nodeLineageTag": "73306abe-6171-497d-9f1c-f3de2635ffeb",
@@ -63,7 +63,7 @@
         {
           "location": {
             "x": 889.383050014694,
-            "y": 249.4962776948995
+            "y": 274.1298011647836
           },
           "nodeIndex": "Calendrier",
           "size": {
@@ -71,6 +71,19 @@
             "width": 234
           },
           "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1173.3830500146942,
+            "y": 305.70745218486081
+          },
+          "nodeIndex": "_Mesures",
+          "nodeLineageTag": "fda6b54f-8515-4b7b-9be0-f42d8866ad17",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "Toutes les tables",
