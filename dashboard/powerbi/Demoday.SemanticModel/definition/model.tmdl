@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["public mesures_journalieres","public meteo_journaliere","public stations","public villes"]
+annotation PBI_QueryOrder = ["public mesures_journalieres","public meteo_journaliere","public stations","public villes","_Mesures"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -18,6 +18,7 @@ ref table 'public meteo_journaliere'
 ref table 'public stations'
 ref table 'public villes'
 ref table Calendrier
+ref table _Mesures
 
 ref cultureInfo fr-CH
 
