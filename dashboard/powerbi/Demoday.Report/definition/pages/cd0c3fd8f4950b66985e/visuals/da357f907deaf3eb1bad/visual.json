@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "da357f907deaf3eb1bad",
   "position": {
-    "x": 0,
-    "y": 96,
+    "x": 20,
+    "y": 165,
     "z": 1000,
-    "height": 96,
-    "width": 96,
+    "height": 60,
+    "width": 300,
     "tabOrder": 1000
   },
   "visual": {
@@ -68,7 +68,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'NO2'"
+                                "Value": "'O3'"
                               }
                             }
                           ]
@@ -107,8 +107,67 @@
             }
           }
         }
+      ],
+      "header": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Polluant'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a40c7c534cce1fe4239e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public mesures_journalieres"
+              }
+            },
+            "Property": "polluant"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

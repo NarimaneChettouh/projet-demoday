@@ -32,6 +32,24 @@
             }
           ]
         },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendrier"
+                    }
+                  },
+                  "Property": "Saison"
+                }
+              },
+              "queryRef": "Calendrier.Saison",
+              "nativeQueryRef": "Saison"
+            }
+          ]
+        },
         "X": {
           "projections": [
             {
@@ -42,13 +60,13 @@
                       "Entity": "_Mesures"
                     }
                   },
-                  "Property": "Température moyenne"
+                  "Property": "Humidité moyenne"
                 }
               },
-              "queryRef": "_Mesures.Température moyenne",
-              "nativeQueryRef": "Température moyenne (°C)",
+              "queryRef": "_Mesures.Humidité moyenne",
+              "nativeQueryRef": "Humidité moyenne (%)",
               "active": true,
-              "displayName": "Température moyenne (°C)"
+              "displayName": "Humidité moyenne (%)"
             }
           ],
           "fieldParameters": [
@@ -109,6 +127,39 @@
               "expr": {
                 "Literal": {
                   "Value": "'Courbe de tendance 1'"
+                }
+              }
+            },
+            "style": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            },
+            "autoScale": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "lineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 8,
+                      "Percent": 0
+                    }
+                  }
                 }
               }
             }
@@ -185,6 +236,18 @@
                   "Value": "'Name'"
                 }
               }
+            },
+            "dataLabelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 5,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
             }
           },
           "selector": {
@@ -245,7 +308,8 @@
             "Property": "Température moyenne"
           }
         },
-        "type": "Advanced"
+        "type": "Advanced",
+        "howCreated": "User"
       },
       {
         "name": "d076001c849c0add44d4",
@@ -301,6 +365,20 @@
           ]
         },
         "howCreated": "User"
+      },
+      {
+        "name": "e524cabc994248ccbdb0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Calendrier"
+              }
+            },
+            "Property": "Saison"
+          }
+        },
+        "type": "Categorical"
       }
     ],
     "filterSortOrder": "Custom"
