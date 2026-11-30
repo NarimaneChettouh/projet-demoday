@@ -32,6 +32,24 @@
             }
           ]
         },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendrier"
+                    }
+                  },
+                  "Property": "Saison"
+                }
+              },
+              "queryRef": "Calendrier.Saison",
+              "nativeQueryRef": "Saison"
+            }
+          ]
+        },
         "X": {
           "projections": [
             {
@@ -42,13 +60,13 @@
                       "Entity": "_Mesures"
                     }
                   },
-                  "Property": "Température moyenne"
+                  "Property": "Humidité moyenne"
                 }
               },
-              "queryRef": "_Mesures.Température moyenne",
-              "nativeQueryRef": "Température moyenne (°C)",
+              "queryRef": "_Mesures.Humidité moyenne",
+              "nativeQueryRef": "Humidité moyenne (%)",
               "active": true,
-              "displayName": "Température moyenne (°C)"
+              "displayName": "Humidité moyenne (%)"
             }
           ],
           "fieldParameters": [
@@ -109,6 +127,32 @@
               "expr": {
                 "Literal": {
                   "Value": "'Courbe de tendance 1'"
+                }
+              }
+            },
+            "lineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 8,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "7D"
+                }
+              }
+            },
+            "autoScale": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -297,18 +341,18 @@
         "howCreated": "User"
       },
       {
-        "name": "72c077485fb54635bc65",
+        "name": "ae5e4f7b1d2e1b3155a3",
         "field": {
-          "Measure": {
+          "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "_Mesures"
+                "Entity": "Calendrier"
               }
             },
-            "Property": "Température moyenne"
+            "Property": "Saison"
           }
         },
-        "type": "Advanced"
+        "type": "Categorical"
       }
     ]
   }

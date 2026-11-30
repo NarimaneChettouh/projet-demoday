@@ -99,6 +99,17 @@ SELECT COUNT(*) FROM meteo_journaliere;   -- attendu : environ 380 000
 -- Période couverte
 SELECT MIN(date_utc), MAX(date_utc) FROM meteo_journaliere;
 
+-- Jours manquants par ville (attendu : nb_jours = jours_attendus pour les 75 villes)
+SELECT
+  ville_id,
+  MIN(date_utc) AS debut,
+  MAX(date_utc) AS fin,
+  COUNT(*) AS nb_jours,
+  MAX(date_utc) - MIN(date_utc) + 1 AS jours_attendus
+FROM meteo_journaliere
+GROUP BY ville_id
+ORDER BY nb_jours;
+
 -- Taille occupée par la table météo (données + index)
 SELECT pg_size_pretty(pg_total_relation_size('meteo_journaliere'));
 
@@ -110,6 +121,10 @@ WHERE v.ville_id = 6
 ORDER BY w.date_utc DESC
 LIMIT 5;
 ```
+Résultat de la vérification du 30.11.2026 : les 75 villes couvrent la même période,
+du 01.01.2013 au 18.11.2026, sans aucun jour manquant (5 070 jours par ville).
+C'est important pour le modèle, qui utilise la météo de la veille : un jour manquant
+ferait perdre aussi le jour suivant.
 
 ## Mise à jour
 
