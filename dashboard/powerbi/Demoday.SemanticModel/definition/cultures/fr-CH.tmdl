@@ -1,2 +1,5302 @@
 cultureInfo fr-CH
 
+	linguisticMetadata =
+			{
+			  "Version": "4.1.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "public_mesures_journaliere": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public mesures_journalieres"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "public mesures_journaliere": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "public_mesures_journaliere.station_code": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public mesures_journalieres",
+			          "ConceptualProperty": "station_code"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "station code": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "station_code": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "station id": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "station key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "public_mesures_journaliere.code_pay": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public mesures_journalieres",
+			          "ConceptualProperty": "code_pays"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "code pay": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "code_pays": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "pay": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "id pay": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "key pay": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "code salary": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "code reimbursement": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "code compensation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "code remuneration": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "code emolument": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "code stipend": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "salary": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "reimbursement": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        }
+			      ]
+			    },
+			    "public_mesures_journaliere.polluant": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public mesures_journalieres",
+			          "ConceptualProperty": "polluant"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "polluant": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "public_mesures_journaliere.date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public mesures_journalieres",
+			          "ConceptualProperty": "date"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "date": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "public_mesures_journaliere.moyenne": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public mesures_journalieres",
+			          "ConceptualProperty": "moyenne"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "moyenne": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "public_mesures_journaliere.max_moyenne_glissante_8h": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public mesures_journalieres",
+			          "ConceptualProperty": "max_moyenne_glissante_8h"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "max moyenne glissante 8h": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "max_moyenne_glissante_8h": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "maximum moyenne glissante 8h": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public meteo_journaliere"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "public meteo_journaliere": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere.ville_id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public meteo_journaliere",
+			          "ConceptualProperty": "ville_id"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "ville id": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ville_id": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "ville": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "ville identification": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "ville identity": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "ville identifier": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "ville credential": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere.date_utc": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public meteo_journaliere",
+			          "ConceptualProperty": "date_utc"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "date utc": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date_utc": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        },
+			        {
+			          "moment utc": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "period utc": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "public_meteo_journaliere.temp_c": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public meteo_journaliere",
+			          "ConceptualProperty": "temp_c"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "temp c": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "temp_c": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "c": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere.temp_max_c": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public meteo_journaliere",
+			          "ConceptualProperty": "temp_max_c"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "temp max c": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "temp_max_c": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "c": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "max c": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "temp maximum c": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "maximum c": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere.rh_pct": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public meteo_journaliere",
+			          "ConceptualProperty": "rh_pct"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "rh pct": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "rh_pct": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere.wind_ms": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public meteo_journaliere",
+			          "ConceptualProperty": "wind_ms"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "wind ms": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "wind_ms": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "ms": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere.gust_ms": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public meteo_journaliere",
+			          "ConceptualProperty": "gust_ms"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "gust ms": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "gust_ms": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "ms": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere.mslp_hpa": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public meteo_journaliere",
+			          "ConceptualProperty": "mslp_hpa"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mslp hpa": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "mslp_hpa": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere.pblh_m": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public meteo_journaliere",
+			          "ConceptualProperty": "pblh_m"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "pblh m": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "pblh_m": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere.cloud_fraction": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public meteo_journaliere",
+			          "ConceptualProperty": "cloud_fraction"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "cloud fraction": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "cloud_fraction": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "fraction": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "cloud element": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "cloud division": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "element": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "division": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "cloud portion": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "cloud segment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "cloud part": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "cloud section": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "portion": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "segment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere.precip_mm": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public meteo_journaliere",
+			          "ConceptualProperty": "precip_mm"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "precip mm": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "precip_mm": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere.solar_mj_m_2": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public meteo_journaliere",
+			          "ConceptualProperty": "solar_mj_m2"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "solar mj m 2": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "solar_mj_m2": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "public_station": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public stations"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "public station": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "station": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "public location": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "public situation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "public status": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "location": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "situation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "status": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "public position": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "public place": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "public post": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "public posting": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        }
+			      ]
+			    },
+			    "public_station.station_code": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public stations",
+			          "ConceptualProperty": "station_code"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "station code": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "code": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "station_code": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "station id": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "station key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ],
+			      "NameType": "Identifier"
+			    },
+			    "public_station.code_pay": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public stations",
+			          "ConceptualProperty": "code_pays"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "code pay": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "code_pays": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "pay": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "id pay": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "key pay": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "code salary": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "code reimbursement": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "code compensation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "code remuneration": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "code emolument": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "code stipend": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "salary": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "reimbursement": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        }
+			      ]
+			    },
+			    "public_station.type_station": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public stations",
+			          "ConceptualProperty": "type_station"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "type station": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "type_station": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "station": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "category station": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "genre station": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "manner station": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "variety station": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "brand station": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "class station": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "kind station": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "style station": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "form station": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "grouping station": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "public_station.zone": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public stations",
+			          "ConceptualProperty": "zone"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "zone": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "region": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "precinct": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "district": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "sector": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "neighborhood": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "area": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ]
+			    },
+			    "public_station.latitude": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public stations",
+			          "ConceptualProperty": "latitude"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "latitude": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "leeway": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "freedom": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "autonomy": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "liberty": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "opportunity": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "room": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "scope": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "space": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "rope": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "location": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        }
+			      ]
+			    },
+			    "public_station.longitude": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public stations",
+			          "ConceptualProperty": "longitude"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "longitude": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "public_station.ville_id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public stations",
+			          "ConceptualProperty": "ville_id"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "ville id": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ville_id": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "ville": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "ville identification": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "ville identity": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "ville identifier": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "ville credential": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "public_station.distance_ville_km": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public stations",
+			          "ConceptualProperty": "distance_ville_km"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "distance ville km": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "distance_ville_km": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "km": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "ville km": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "public_station.nom_ville": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public stations",
+			          "ConceptualProperty": "nom_ville"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nom ville": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "nom_ville": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "ville": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "public_ville": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public villes"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "public ville": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ville": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "public_ville.ville_id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public villes",
+			          "ConceptualProperty": "ville_id"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ville id": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "id": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "ville_id": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "ville": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "ville identification": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "ville identity": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "ville identifier": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "ville credential": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ],
+			      "NameType": "Identifier"
+			    },
+			    "public_ville.nom_ville": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public villes",
+			          "ConceptualProperty": "nom_ville"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nom ville": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "nom_ville": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "ville": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "public_ville.code_pay": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public villes",
+			          "ConceptualProperty": "code_pays"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "code pay": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "code_pays": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "pay": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "id pay": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "key pay": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "code salary": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "code reimbursement": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "code compensation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "code remuneration": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "code emolument": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "code stipend": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "salary": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "reimbursement": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        }
+			      ]
+			    },
+			    "public_ville.latitude": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public villes",
+			          "ConceptualProperty": "latitude"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "latitude": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "leeway": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "freedom": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "autonomy": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "liberty": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "opportunity": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "room": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "scope": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "space": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "rope": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "location": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        }
+			      ]
+			    },
+			    "public_ville.longitude": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public villes",
+			          "ConceptualProperty": "longitude"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "longitude": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "calendrier": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendrier"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "calendrier": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "calendrier.date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendrier",
+			          "ConceptualProperty": "Date"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "date": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "calendrier.année": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendrier",
+			          "ConceptualProperty": "Année"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "année": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "calendrier.n_trimestre": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendrier",
+			          "ConceptualProperty": "N° trimestre"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "n° trimestre": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "calendrier.trimestre": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendrier",
+			          "ConceptualProperty": "Trimestre"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "trimestre": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "calendrier.n_mois": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendrier",
+			          "ConceptualProperty": "N° mois"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "n° mois": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "calendrier.mois": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendrier",
+			          "ConceptualProperty": "Mois"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mois": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "calendrier.n_saison": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendrier",
+			          "ConceptualProperty": "N° saison"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "n° saison": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "calendrier.saison": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendrier",
+			          "ConceptualProperty": "Saison"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "saison": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "calendrier.hiérarchie_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendrier",
+			          "Hierarchy": "Hiérarchie Date"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "hiérarchie date": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "hiérarchie moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "hiérarchie period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "calendrier.hiérarchie_date.année": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendrier",
+			          "Hierarchy": "Hiérarchie Date",
+			          "HierarchyLevel": "Année"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "année": {
+			            "State": "Generated"
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "calendrier.hiérarchie_date.trimestre": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendrier",
+			          "Hierarchy": "Hiérarchie Date",
+			          "HierarchyLevel": "Trimestre"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "trimestre": {
+			            "State": "Generated"
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "calendrier.hiérarchie_date.mois": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendrier",
+			          "Hierarchy": "Hiérarchie Date",
+			          "HierarchyLevel": "Mois"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mois": {
+			            "State": "Generated"
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "calendrier.hiérarchie_date.date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendrier",
+			          "Hierarchy": "Hiérarchie Date",
+			          "HierarchyLevel": "Date"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "date": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "entity__mesure": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "_mesure": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.nb_stations": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Nb stations"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nb stations": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "stations": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "nb location": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "nb situation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "nb status": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "location": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "situation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "status": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "nb position": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "nb place": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "nb post": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "nb posting": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "Stations retenues": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.concentration_indicateur": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Concentration indicateur"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "concentration indicateur": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.titre_carte": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Titre carte"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "titre carte": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "carte": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.nb_stations_réseau": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Nb stations réseau"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nb stations réseau": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.part_stations_retenues": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Part stations retenues"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "part stations retenues": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.texte_périmètre": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Texte périmètre"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "texte périmètre": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.nb_villes": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Nb villes"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nb villes": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Villes météo": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.période": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Période"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "période": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.nb_mesures_journalières": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Nb mesures journalières"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nb mesures journalières": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.température_moyenne": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Température moyenne"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "température moyenne": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.vent_moyen": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Vent moyen"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "vent moyen": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.humidité_moyenne": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Humidité moyenne"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "humidité moyenne": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Humidité moyenne (%)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.précipitations_moyennes": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Précipitations moyennes"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "précipitations moyennes": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.rayonnement_moyen": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Rayonnement moyen"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "rayonnement moyen": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.couverture_nuageuse_moyenne": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Couverture nuageuse moyenne"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "couverture nuageuse moyenne": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.rafales_moyennes": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Rafales moyennes"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "rafales moyennes": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.pression_atmosphérique_moyenne": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Pression atmosphérique moyenne"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "pression atmosphérique moyenne": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.hauteur_moyenne_de_couche_limite": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Hauteur moyenne de couche limite"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "hauteur moyenne de couche limite": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.température_maximale_moyenne": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Température maximale moyenne"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "température maximale moyenne": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.nb_mesures_journalières_texte": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Nb mesures journalières (texte)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nb mesures journalières (texte)": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "nb mesures journalières": {
+			            "State": "Generated",
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "Mesures journalières": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "variable_météo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Variable météo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "variable météo": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "variable_météo.variable_météo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Variable météo",
+			          "ConceptualProperty": "Variable météo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "variable météo": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "variable météo name": {
+			            "State": "Generated"
+			          }
+			        }
+			      ],
+			      "NameType": "Name"
+			    },
+			    "variable_météo.variable_météo_champs": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Variable météo",
+			          "ConceptualProperty": "Variable météo Champs"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "variable météo champs": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "variable météo winner": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "variable météo victor": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "variable météo titleholder": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "variable météo champion": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        }
+			      ]
+			    },
+			    "variable_météo.variable_météo_commande": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Variable météo",
+			          "ConceptualProperty": "Variable météo Commande"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "variable météo commande": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    }
+			  },
+			  "Relationships": {
+			    "calendrier_hiérarchie_date_has_année": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendrier"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendrier.hiérarchie_date": {
+			          "Target": {
+			            "Entity": "calendrier.hiérarchie_date"
+			          }
+			        },
+			        "calendrier.hiérarchie_date.année": {
+			          "Target": {
+			            "Entity": "calendrier.hiérarchie_date.année"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendrier.hiérarchie_date"
+			            },
+			            "Object": {
+			              "Role": "calendrier.hiérarchie_date.année"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hiérarchie_dates_have_années"
+			        }
+			      ]
+			    },
+			    "public_station_has_public_ville": {
+			      "Binding": {
+			        "ConceptualEntity": "public stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_station": {
+			          "Target": {
+			            "Entity": "public_station"
+			          }
+			        },
+			        "public_ville": {
+			          "Target": {
+			            "Entity": "public_ville"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_station"
+			            },
+			            "Object": {
+			              "Role": "public_ville"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_stations_have_public_ville"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_ville"
+			            },
+			            "Object": {
+			              "Role": "public_station"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_ville_have_public_stations"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_calendrier": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "calendrier": {
+			          "Target": {
+			            "Entity": "calendrier"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "calendrier"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_calendriers"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendrier"
+			            },
+			            "Object": {
+			              "Role": "public_meteo_journaliere"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendriers_have_public_meteo_journalieres"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_public_ville": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "public_ville": {
+			          "Target": {
+			            "Entity": "public_ville"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "public_ville"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_public_ville"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_ville"
+			            },
+			            "Object": {
+			              "Role": "public_meteo_journaliere"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_ville_have_public_meteo_journalieres"
+			        }
+			      ]
+			    },
+			    "public_mesures_journaliere_has_calendrier": {
+			      "Binding": {
+			        "ConceptualEntity": "public mesures_journalieres"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_mesures_journaliere": {
+			          "Target": {
+			            "Entity": "public_mesures_journaliere"
+			          }
+			        },
+			        "calendrier": {
+			          "Target": {
+			            "Entity": "calendrier"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_mesures_journaliere"
+			            },
+			            "Object": {
+			              "Role": "calendrier"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_mesures_journalieres_have_calendriers"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendrier"
+			            },
+			            "Object": {
+			              "Role": "public_mesures_journaliere"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendriers_have_public_mesures_journalieres"
+			        }
+			      ]
+			    },
+			    "public_mesures_journaliere_has_public_station": {
+			      "Binding": {
+			        "ConceptualEntity": "public mesures_journalieres"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_mesures_journaliere": {
+			          "Target": {
+			            "Entity": "public_mesures_journaliere"
+			          }
+			        },
+			        "public_station": {
+			          "Target": {
+			            "Entity": "public_station"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_mesures_journaliere"
+			            },
+			            "Object": {
+			              "Role": "public_station"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_mesures_journalieres_have_public_stations"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_station"
+			            },
+			            "Object": {
+			              "Role": "public_mesures_journaliere"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_stations_have_public_mesures_journalieres"
+			        }
+			      ]
+			    },
+			    "variable_météo_has_variable_météo_commande": {
+			      "Binding": {
+			        "ConceptualEntity": "Variable météo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "variable_météo": {
+			          "Target": {
+			            "Entity": "variable_météo"
+			          }
+			        },
+			        "variable_météo.variable_météo_commande": {
+			          "Target": {
+			            "Entity": "variable_météo.variable_météo_commande"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "variable_météo"
+			            },
+			            "Object": {
+			              "Role": "variable_météo.variable_météo_commande"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "variable_météos_have_variable_météo_commandes"
+			        }
+			      ]
+			    },
+			    "variable_météo_has_variable_météo_champs": {
+			      "Binding": {
+			        "ConceptualEntity": "Variable météo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "variable_météo": {
+			          "Target": {
+			            "Entity": "variable_météo"
+			          }
+			        },
+			        "variable_météo.variable_météo_champs": {
+			          "Target": {
+			            "Entity": "variable_météo.variable_météo_champs"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "variable_météo"
+			            },
+			            "Object": {
+			              "Role": "variable_météo.variable_météo_champs"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "variable_météos_have_variable_météo_champs"
+			        }
+			      ]
+			    },
+			    "variable_météo_has_variable_météo": {
+			      "Binding": {
+			        "ConceptualEntity": "Variable météo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "variable_météo": {
+			          "Target": {
+			            "Entity": "variable_météo"
+			          }
+			        },
+			        "variable_météo.variable_météo": {
+			          "Target": {
+			            "Entity": "variable_météo.variable_météo"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "variable_météo"
+			            },
+			            "Object": {
+			              "Role": "variable_météo.variable_météo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "variable_météos_have_variable_météos"
+			        },
+			        {
+			          "Name": {
+			            "Subject": {
+			              "Role": "variable_météo"
+			            },
+			            "Name": {
+			              "Role": "variable_météo.variable_météo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "variable_météos_are_names_IDs_of_variable_météos"
+			        }
+			      ]
+			    },
+			    "public_mesures_journaliere_has_entity__mesure_nb_mesures_journalières_texte": {
+			      "Binding": {
+			        "ConceptualEntity": "public mesures_journalieres"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_mesures_journaliere": {
+			          "Target": {
+			            "Entity": "public_mesures_journaliere"
+			          }
+			        },
+			        "entity__mesure.nb_mesures_journalières_texte": {
+			          "Target": {
+			            "Entity": "entity__mesure.nb_mesures_journalières_texte"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_mesures_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.nb_mesures_journalières_texte"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_mesures_journalieres_have_nb_mesures_journalières_texte"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_entity__mesure_température_maximale_moyenne": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "entity__mesure.température_maximale_moyenne": {
+			          "Target": {
+			            "Entity": "entity__mesure.température_maximale_moyenne"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.température_maximale_moyenne"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_température_maximale_moyenne"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_entity__mesure_hauteur_moyenne_de_couche_limite": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "entity__mesure.hauteur_moyenne_de_couche_limite": {
+			          "Target": {
+			            "Entity": "entity__mesure.hauteur_moyenne_de_couche_limite"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.hauteur_moyenne_de_couche_limite"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_hauteur_moyenne_de_couche_limite"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_entity__mesure_pression_atmosphérique_moyenne": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "entity__mesure.pression_atmosphérique_moyenne": {
+			          "Target": {
+			            "Entity": "entity__mesure.pression_atmosphérique_moyenne"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.pression_atmosphérique_moyenne"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_pression_atmosphérique_moyenne"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_entity__mesure_rafales_moyennes": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "entity__mesure.rafales_moyennes": {
+			          "Target": {
+			            "Entity": "entity__mesure.rafales_moyennes"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.rafales_moyennes"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_rafales_moyennes"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_entity__mesure_couverture_nuageuse_moyenne": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "entity__mesure.couverture_nuageuse_moyenne": {
+			          "Target": {
+			            "Entity": "entity__mesure.couverture_nuageuse_moyenne"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.couverture_nuageuse_moyenne"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_couverture_nuageuse_moyenne"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_entity__mesure_rayonnement_moyen": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "entity__mesure.rayonnement_moyen": {
+			          "Target": {
+			            "Entity": "entity__mesure.rayonnement_moyen"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.rayonnement_moyen"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_rayonnement_moyen"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_entity__mesure_précipitations_moyennes": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "entity__mesure.précipitations_moyennes": {
+			          "Target": {
+			            "Entity": "entity__mesure.précipitations_moyennes"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.précipitations_moyennes"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_précipitations_moyennes"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_entity__mesure_humidité_moyenne": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "entity__mesure.humidité_moyenne": {
+			          "Target": {
+			            "Entity": "entity__mesure.humidité_moyenne"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.humidité_moyenne"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_humidité_moyenne"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_entity__mesure_vent_moyen": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "entity__mesure.vent_moyen": {
+			          "Target": {
+			            "Entity": "entity__mesure.vent_moyen"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.vent_moyen"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_vent_moyen"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_entity__mesure_température_moyenne": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "entity__mesure.température_moyenne": {
+			          "Target": {
+			            "Entity": "entity__mesure.température_moyenne"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.température_moyenne"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_température_moyenne"
+			        }
+			      ]
+			    },
+			    "public_mesures_journaliere_has_entity__mesure_nb_mesures_journalières": {
+			      "Binding": {
+			        "ConceptualEntity": "public mesures_journalieres"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_mesures_journaliere": {
+			          "Target": {
+			            "Entity": "public_mesures_journaliere"
+			          }
+			        },
+			        "entity__mesure.nb_mesures_journalières": {
+			          "Target": {
+			            "Entity": "entity__mesure.nb_mesures_journalières"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_mesures_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.nb_mesures_journalières"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_mesures_journalieres_have_nb_mesures_journalières"
+			        }
+			      ]
+			    },
+			    "public_mesures_journaliere_has_entity__mesure_période": {
+			      "Binding": {
+			        "ConceptualEntity": "public mesures_journalieres"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_mesures_journaliere": {
+			          "Target": {
+			            "Entity": "public_mesures_journaliere"
+			          }
+			        },
+			        "entity__mesure.période": {
+			          "Target": {
+			            "Entity": "entity__mesure.période"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_mesures_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.période"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_mesures_journalieres_have_période"
+			        }
+			      ]
+			    },
+			    "public_station_has_entity__mesure_nb_villes": {
+			      "Binding": {
+			        "ConceptualEntity": "public stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_station": {
+			          "Target": {
+			            "Entity": "public_station"
+			          }
+			        },
+			        "entity__mesure.nb_villes": {
+			          "Target": {
+			            "Entity": "entity__mesure.nb_villes"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_station"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.nb_villes"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_stations_have_nb_villes"
+			        }
+			      ]
+			    },
+			    "public_mesures_journaliere_has_entity__mesure_texte_périmètre": {
+			      "Binding": {
+			        "ConceptualEntity": "public mesures_journalieres"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_mesures_journaliere": {
+			          "Target": {
+			            "Entity": "public_mesures_journaliere"
+			          }
+			        },
+			        "entity__mesure.texte_périmètre": {
+			          "Target": {
+			            "Entity": "entity__mesure.texte_périmètre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_mesures_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.texte_périmètre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_mesures_journalieres_have_texte_périmètre"
+			        }
+			      ]
+			    },
+			    "public_mesures_journaliere_has_entity__mesure_part_stations_retenues": {
+			      "Binding": {
+			        "ConceptualEntity": "public mesures_journalieres"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_mesures_journaliere": {
+			          "Target": {
+			            "Entity": "public_mesures_journaliere"
+			          }
+			        },
+			        "entity__mesure.part_stations_retenues": {
+			          "Target": {
+			            "Entity": "entity__mesure.part_stations_retenues"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_mesures_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.part_stations_retenues"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_mesures_journalieres_have_part_stations_retenues"
+			        }
+			      ]
+			    },
+			    "public_mesures_journaliere_has_entity__mesure_nb_stations_réseau": {
+			      "Binding": {
+			        "ConceptualEntity": "public mesures_journalieres"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_mesures_journaliere": {
+			          "Target": {
+			            "Entity": "public_mesures_journaliere"
+			          }
+			        },
+			        "entity__mesure.nb_stations_réseau": {
+			          "Target": {
+			            "Entity": "entity__mesure.nb_stations_réseau"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_mesures_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.nb_stations_réseau"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_mesures_journalieres_have_nb_stations_réseau"
+			        }
+			      ]
+			    },
+			    "public_mesures_journaliere_has_entity__mesure_titre_carte": {
+			      "Binding": {
+			        "ConceptualEntity": "public mesures_journalieres"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_mesures_journaliere": {
+			          "Target": {
+			            "Entity": "public_mesures_journaliere"
+			          }
+			        },
+			        "entity__mesure.titre_carte": {
+			          "Target": {
+			            "Entity": "entity__mesure.titre_carte"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_mesures_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.titre_carte"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_mesures_journalieres_have_titre_carte"
+			        }
+			      ]
+			    },
+			    "public_mesures_journaliere_has_entity__mesure_concentration_indicateur": {
+			      "Binding": {
+			        "ConceptualEntity": "public mesures_journalieres"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_mesures_journaliere": {
+			          "Target": {
+			            "Entity": "public_mesures_journaliere"
+			          }
+			        },
+			        "entity__mesure.concentration_indicateur": {
+			          "Target": {
+			            "Entity": "entity__mesure.concentration_indicateur"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_mesures_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.concentration_indicateur"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_mesures_journalieres_have_concentration_indicateur"
+			        }
+			      ]
+			    },
+			    "public_mesures_journaliere_has_entity__mesure_nb_stations": {
+			      "Binding": {
+			        "ConceptualEntity": "public mesures_journalieres"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_mesures_journaliere": {
+			          "Target": {
+			            "Entity": "public_mesures_journaliere"
+			          }
+			        },
+			        "entity__mesure.nb_stations": {
+			          "Target": {
+			            "Entity": "entity__mesure.nb_stations"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_mesures_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.nb_stations"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_mesures_journalieres_have_nb_stations"
+			        }
+			      ]
+			    },
+			    "calendrier_has_hiérarchie_date": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendrier"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendrier": {
+			          "Target": {
+			            "Entity": "calendrier"
+			          }
+			        },
+			        "calendrier.hiérarchie_date": {
+			          "Target": {
+			            "Entity": "calendrier.hiérarchie_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendrier"
+			            },
+			            "Object": {
+			              "Role": "calendrier.hiérarchie_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendriers_have_hiérarchie_dates"
+			        }
+			      ]
+			    },
+			    "calendrier_has_saison": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendrier"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendrier": {
+			          "Target": {
+			            "Entity": "calendrier"
+			          }
+			        },
+			        "calendrier.saison": {
+			          "Target": {
+			            "Entity": "calendrier.saison"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendrier"
+			            },
+			            "Object": {
+			              "Role": "calendrier.saison"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendriers_have_saison"
+			        }
+			      ]
+			    },
+			    "calendrier_has_n_saison": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendrier"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendrier": {
+			          "Target": {
+			            "Entity": "calendrier"
+			          }
+			        },
+			        "calendrier.n_saison": {
+			          "Target": {
+			            "Entity": "calendrier.n_saison"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendrier"
+			            },
+			            "Object": {
+			              "Role": "calendrier.n_saison"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendriers_have_n_saison"
+			        }
+			      ]
+			    },
+			    "calendrier_has_mois": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendrier"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendrier": {
+			          "Target": {
+			            "Entity": "calendrier"
+			          }
+			        },
+			        "calendrier.mois": {
+			          "Target": {
+			            "Entity": "calendrier.mois"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendrier"
+			            },
+			            "Object": {
+			              "Role": "calendrier.mois"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendriers_have_moises"
+			        }
+			      ]
+			    },
+			    "calendrier_has_n_mois": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendrier"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendrier": {
+			          "Target": {
+			            "Entity": "calendrier"
+			          }
+			        },
+			        "calendrier.n_mois": {
+			          "Target": {
+			            "Entity": "calendrier.n_mois"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendrier"
+			            },
+			            "Object": {
+			              "Role": "calendrier.n_mois"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendriers_have_n_moises"
+			        }
+			      ]
+			    },
+			    "calendrier_has_trimestre": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendrier"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendrier": {
+			          "Target": {
+			            "Entity": "calendrier"
+			          }
+			        },
+			        "calendrier.trimestre": {
+			          "Target": {
+			            "Entity": "calendrier.trimestre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendrier"
+			            },
+			            "Object": {
+			              "Role": "calendrier.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendriers_have_trimestres"
+			        }
+			      ]
+			    },
+			    "calendrier_has_n_trimestre": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendrier"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendrier": {
+			          "Target": {
+			            "Entity": "calendrier"
+			          }
+			        },
+			        "calendrier.n_trimestre": {
+			          "Target": {
+			            "Entity": "calendrier.n_trimestre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendrier"
+			            },
+			            "Object": {
+			              "Role": "calendrier.n_trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendriers_have_n_trimestres"
+			        }
+			      ]
+			    },
+			    "calendrier_has_année": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendrier"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendrier": {
+			          "Target": {
+			            "Entity": "calendrier"
+			          }
+			        },
+			        "calendrier.année": {
+			          "Target": {
+			            "Entity": "calendrier.année"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendrier"
+			            },
+			            "Object": {
+			              "Role": "calendrier.année"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendriers_have_années"
+			        }
+			      ]
+			    },
+			    "calendrier_has_date": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendrier"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendrier": {
+			          "Target": {
+			            "Entity": "calendrier"
+			          }
+			        },
+			        "calendrier.date": {
+			          "Target": {
+			            "Entity": "calendrier.date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendrier"
+			            },
+			            "Object": {
+			              "Role": "calendrier.date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendriers_have_dates"
+			        }
+			      ]
+			    },
+			    "public_ville_has_longitude": {
+			      "Binding": {
+			        "ConceptualEntity": "public villes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_ville": {
+			          "Target": {
+			            "Entity": "public_ville"
+			          }
+			        },
+			        "public_ville.longitude": {
+			          "Target": {
+			            "Entity": "public_ville.longitude"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_ville"
+			            },
+			            "Object": {
+			              "Role": "public_ville.longitude"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_ville_have_longitudes"
+			        }
+			      ]
+			    },
+			    "public_ville_has_latitude": {
+			      "Binding": {
+			        "ConceptualEntity": "public villes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_ville": {
+			          "Target": {
+			            "Entity": "public_ville"
+			          }
+			        },
+			        "public_ville.latitude": {
+			          "Target": {
+			            "Entity": "public_ville.latitude"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_ville"
+			            },
+			            "Object": {
+			              "Role": "public_ville.latitude"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_ville_have_latitudes"
+			        }
+			      ]
+			    },
+			    "public_ville_has_code_pay": {
+			      "Binding": {
+			        "ConceptualEntity": "public villes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_ville": {
+			          "Target": {
+			            "Entity": "public_ville"
+			          }
+			        },
+			        "public_ville.code_pay": {
+			          "Target": {
+			            "Entity": "public_ville.code_pay"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_ville"
+			            },
+			            "Object": {
+			              "Role": "public_ville.code_pay"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_ville_have_code_pays"
+			        }
+			      ]
+			    },
+			    "public_ville_has_nom_ville": {
+			      "Binding": {
+			        "ConceptualEntity": "public villes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_ville": {
+			          "Target": {
+			            "Entity": "public_ville"
+			          }
+			        },
+			        "public_ville.nom_ville": {
+			          "Target": {
+			            "Entity": "public_ville.nom_ville"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_ville"
+			            },
+			            "Object": {
+			              "Role": "public_ville.nom_ville"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_ville_have_nom_ville"
+			        }
+			      ]
+			    },
+			    "public_ville_has_ville_id": {
+			      "Binding": {
+			        "ConceptualEntity": "public villes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_ville": {
+			          "Target": {
+			            "Entity": "public_ville"
+			          }
+			        },
+			        "public_ville.ville_id": {
+			          "Target": {
+			            "Entity": "public_ville.ville_id"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_ville"
+			            },
+			            "Object": {
+			              "Role": "public_ville.ville_id"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_ville_have_ville_ids"
+			        },
+			        {
+			          "Name": {
+			            "Subject": {
+			              "Role": "public_ville"
+			            },
+			            "Name": {
+			              "Role": "public_ville.ville_id"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ville_ids_are_names_IDs_of_public_ville"
+			        }
+			      ]
+			    },
+			    "public_station_has_nom_ville": {
+			      "Binding": {
+			        "ConceptualEntity": "public stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_station": {
+			          "Target": {
+			            "Entity": "public_station"
+			          }
+			        },
+			        "public_station.nom_ville": {
+			          "Target": {
+			            "Entity": "public_station.nom_ville"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_station"
+			            },
+			            "Object": {
+			              "Role": "public_station.nom_ville"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_stations_have_nom_ville"
+			        }
+			      ]
+			    },
+			    "public_station_has_distance_ville_km": {
+			      "Binding": {
+			        "ConceptualEntity": "public stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_station": {
+			          "Target": {
+			            "Entity": "public_station"
+			          }
+			        },
+			        "public_station.distance_ville_km": {
+			          "Target": {
+			            "Entity": "public_station.distance_ville_km"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_station"
+			            },
+			            "Object": {
+			              "Role": "public_station.distance_ville_km"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_stations_have_distance_ville_km"
+			        }
+			      ]
+			    },
+			    "public_station_has_longitude": {
+			      "Binding": {
+			        "ConceptualEntity": "public stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_station": {
+			          "Target": {
+			            "Entity": "public_station"
+			          }
+			        },
+			        "public_station.longitude": {
+			          "Target": {
+			            "Entity": "public_station.longitude"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_station"
+			            },
+			            "Object": {
+			              "Role": "public_station.longitude"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_stations_have_longitudes"
+			        }
+			      ]
+			    },
+			    "public_station_has_latitude": {
+			      "Binding": {
+			        "ConceptualEntity": "public stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_station": {
+			          "Target": {
+			            "Entity": "public_station"
+			          }
+			        },
+			        "public_station.latitude": {
+			          "Target": {
+			            "Entity": "public_station.latitude"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_station"
+			            },
+			            "Object": {
+			              "Role": "public_station.latitude"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_stations_have_latitudes"
+			        }
+			      ]
+			    },
+			    "public_station_has_zone": {
+			      "Binding": {
+			        "ConceptualEntity": "public stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_station": {
+			          "Target": {
+			            "Entity": "public_station"
+			          }
+			        },
+			        "public_station.zone": {
+			          "Target": {
+			            "Entity": "public_station.zone"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_station"
+			            },
+			            "Object": {
+			              "Role": "public_station.zone"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_stations_have_zones"
+			        }
+			      ]
+			    },
+			    "public_station_has_type_station": {
+			      "Binding": {
+			        "ConceptualEntity": "public stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_station": {
+			          "Target": {
+			            "Entity": "public_station"
+			          }
+			        },
+			        "public_station.type_station": {
+			          "Target": {
+			            "Entity": "public_station.type_station"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_station"
+			            },
+			            "Object": {
+			              "Role": "public_station.type_station"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_stations_have_type_stations"
+			        }
+			      ]
+			    },
+			    "public_station_has_code_pay": {
+			      "Binding": {
+			        "ConceptualEntity": "public stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_station": {
+			          "Target": {
+			            "Entity": "public_station"
+			          }
+			        },
+			        "public_station.code_pay": {
+			          "Target": {
+			            "Entity": "public_station.code_pay"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_station"
+			            },
+			            "Object": {
+			              "Role": "public_station.code_pay"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_stations_have_code_pays"
+			        }
+			      ]
+			    },
+			    "public_station_has_station_code": {
+			      "Binding": {
+			        "ConceptualEntity": "public stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_station": {
+			          "Target": {
+			            "Entity": "public_station"
+			          }
+			        },
+			        "public_station.station_code": {
+			          "Target": {
+			            "Entity": "public_station.station_code"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_station"
+			            },
+			            "Object": {
+			              "Role": "public_station.station_code"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_stations_have_station_codes"
+			        },
+			        {
+			          "Name": {
+			            "Subject": {
+			              "Role": "public_station"
+			            },
+			            "Name": {
+			              "Role": "public_station.station_code"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "station_codes_are_names_IDs_of_public_stations"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_solar_mj_m_2": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "public_meteo_journaliere.solar_mj_m_2": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere.solar_mj_m_2"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "public_meteo_journaliere.solar_mj_m_2"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_solar_mj_m_2"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_precip_mm": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "public_meteo_journaliere.precip_mm": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere.precip_mm"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "public_meteo_journaliere.precip_mm"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_precip_mms"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_cloud_fraction": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "public_meteo_journaliere.cloud_fraction": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere.cloud_fraction"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "public_meteo_journaliere.cloud_fraction"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_cloud_fractions"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_pblh_m": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "public_meteo_journaliere.pblh_m": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere.pblh_m"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "public_meteo_journaliere.pblh_m"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_pblh_m"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_mslp_hpa": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "public_meteo_journaliere.mslp_hpa": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere.mslp_hpa"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "public_meteo_journaliere.mslp_hpa"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_mslp_hpas"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_gust_ms": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "public_meteo_journaliere.gust_ms": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere.gust_ms"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "public_meteo_journaliere.gust_ms"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_gust_ms"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_wind_ms": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "public_meteo_journaliere.wind_ms": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere.wind_ms"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "public_meteo_journaliere.wind_ms"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_wind_ms"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_rh_pct": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "public_meteo_journaliere.rh_pct": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere.rh_pct"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "public_meteo_journaliere.rh_pct"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_rh_pcts"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_temp_max_c": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "public_meteo_journaliere.temp_max_c": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere.temp_max_c"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "public_meteo_journaliere.temp_max_c"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_temp_max_c"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_temp_c": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "public_meteo_journaliere.temp_c": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere.temp_c"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "public_meteo_journaliere.temp_c"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_temp_c"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_date_utc": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "public_meteo_journaliere.date_utc": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere.date_utc"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "public_meteo_journaliere.date_utc"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_date_utcs"
+			        }
+			      ]
+			    },
+			    "public_mesures_journaliere_has_max_moyenne_glissante_8h": {
+			      "Binding": {
+			        "ConceptualEntity": "public mesures_journalieres"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_mesures_journaliere": {
+			          "Target": {
+			            "Entity": "public_mesures_journaliere"
+			          }
+			        },
+			        "public_mesures_journaliere.max_moyenne_glissante_8h": {
+			          "Target": {
+			            "Entity": "public_mesures_journaliere.max_moyenne_glissante_8h"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_mesures_journaliere"
+			            },
+			            "Object": {
+			              "Role": "public_mesures_journaliere.max_moyenne_glissante_8h"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_mesures_journalieres_have_max_moyenne_glissante_8hs"
+			        }
+			      ]
+			    },
+			    "public_mesures_journaliere_has_moyenne": {
+			      "Binding": {
+			        "ConceptualEntity": "public mesures_journalieres"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_mesures_journaliere": {
+			          "Target": {
+			            "Entity": "public_mesures_journaliere"
+			          }
+			        },
+			        "public_mesures_journaliere.moyenne": {
+			          "Target": {
+			            "Entity": "public_mesures_journaliere.moyenne"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_mesures_journaliere"
+			            },
+			            "Object": {
+			              "Role": "public_mesures_journaliere.moyenne"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_mesures_journalieres_have_moyennes"
+			        }
+			      ]
+			    },
+			    "public_mesures_journaliere_has_date": {
+			      "Binding": {
+			        "ConceptualEntity": "public mesures_journalieres"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_mesures_journaliere": {
+			          "Target": {
+			            "Entity": "public_mesures_journaliere"
+			          }
+			        },
+			        "public_mesures_journaliere.date": {
+			          "Target": {
+			            "Entity": "public_mesures_journaliere.date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_mesures_journaliere"
+			            },
+			            "Object": {
+			              "Role": "public_mesures_journaliere.date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_mesures_journalieres_have_dates"
+			        }
+			      ]
+			    },
+			    "public_mesures_journaliere_has_polluant": {
+			      "Binding": {
+			        "ConceptualEntity": "public mesures_journalieres"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_mesures_journaliere": {
+			          "Target": {
+			            "Entity": "public_mesures_journaliere"
+			          }
+			        },
+			        "public_mesures_journaliere.polluant": {
+			          "Target": {
+			            "Entity": "public_mesures_journaliere.polluant"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_mesures_journaliere"
+			            },
+			            "Object": {
+			              "Role": "public_mesures_journaliere.polluant"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_mesures_journalieres_have_polluants"
+			        }
+			      ]
+			    },
+			    "public_mesures_journaliere_has_code_pay": {
+			      "Binding": {
+			        "ConceptualEntity": "public mesures_journalieres"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_mesures_journaliere": {
+			          "Target": {
+			            "Entity": "public_mesures_journaliere"
+			          }
+			        },
+			        "public_mesures_journaliere.code_pay": {
+			          "Target": {
+			            "Entity": "public_mesures_journaliere.code_pay"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_mesures_journaliere"
+			            },
+			            "Object": {
+			              "Role": "public_mesures_journaliere.code_pay"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_mesures_journalieres_have_code_pays"
+			        }
+			      ]
+			    },
+			    "calendrier_hiérarchie_date_has_trimestre": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendrier"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendrier.hiérarchie_date": {
+			          "Target": {
+			            "Entity": "calendrier.hiérarchie_date"
+			          }
+			        },
+			        "calendrier.hiérarchie_date.trimestre": {
+			          "Target": {
+			            "Entity": "calendrier.hiérarchie_date.trimestre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendrier.hiérarchie_date"
+			            },
+			            "Object": {
+			              "Role": "calendrier.hiérarchie_date.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hiérarchie_dates_have_trimestres"
+			        }
+			      ]
+			    },
+			    "calendrier_hiérarchie_date_has_mois": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendrier"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendrier.hiérarchie_date": {
+			          "Target": {
+			            "Entity": "calendrier.hiérarchie_date"
+			          }
+			        },
+			        "calendrier.hiérarchie_date.mois": {
+			          "Target": {
+			            "Entity": "calendrier.hiérarchie_date.mois"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendrier.hiérarchie_date"
+			            },
+			            "Object": {
+			              "Role": "calendrier.hiérarchie_date.mois"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hiérarchie_dates_have_moises"
+			        }
+			      ]
+			    },
+			    "calendrier_hiérarchie_date_has_date": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendrier"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendrier.hiérarchie_date": {
+			          "Target": {
+			            "Entity": "calendrier.hiérarchie_date"
+			          }
+			        },
+			        "calendrier.hiérarchie_date.date": {
+			          "Target": {
+			            "Entity": "calendrier.hiérarchie_date.date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendrier.hiérarchie_date"
+			            },
+			            "Object": {
+			              "Role": "calendrier.hiérarchie_date.date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hiérarchie_dates_have_dates"
+			        }
+			      ]
+			    }
+			  },
+			  "Agents": {
+			    "Internal": {
+			      "Version": "1.1.0"
+			    }
+			  }
+			}
+		contentType: json
+

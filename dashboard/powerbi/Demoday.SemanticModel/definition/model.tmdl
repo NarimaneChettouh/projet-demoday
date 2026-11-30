@@ -19,6 +19,7 @@ ref table 'public stations'
 ref table 'public villes'
 ref table Calendrier
 ref table _Mesures
+ref table 'Variable météo'
 
 ref cultureInfo fr-CH
 

@@ -1,0 +1,54 @@
+table 'Variable météo'
+	lineageTag: c6f09fd7-c23d-47fc-8f7d-3b997a9ea98d
+
+	column 'Variable météo'
+		lineageTag: 25d4a269-f3e3-4ac4-87e4-62d325403b7d
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Variable météo Commande'
+
+		relatedColumnDetails
+			groupByColumn: 'Variable météo Champs'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Variable météo Champs'
+		lineageTag: 38f322ca-1bf8-4cf0-bcce-43fd94ede257
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Variable météo Commande'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Variable météo Commande'
+		formatString: 0
+		lineageTag: 674ee92e-7c99-4b55-9c3d-f333b1e07b95
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Variable météo' = calculated
+		mode: import
+		source =
+				{
+				    ("Température moyenne (°C)", NAMEOF('_Mesures'[Température moyenne]), 0),
+				    ("Température maximale moyenne (°C)", NAMEOF('_Mesures'[Température maximale moyenne]), 1),
+				    ("Vent moyen (m/s)", NAMEOF('_Mesures'[Vent moyen]), 2),
+				    ("Rafales moyennes (m/s)", NAMEOF('_Mesures'[Rafales moyennes]), 3),
+				    ("Humidité moyenne (%)", NAMEOF('_Mesures'[Humidité moyenne]), 4),
+				    ("Précipitations moyennes (mm/jour)", NAMEOF('_Mesures'[Précipitations moyennes]), 5),
+				    ("Rayonnement moyen (MJ/m²/jour)", NAMEOF('_Mesures'[Rayonnement moyen]), 6),
+				    ("Couverture nuageuse moyenne (%)", NAMEOF('_Mesures'[Couverture nuageuse moyenne]), 7),
+				    ("Pression atmosphérique moyenne (hPa)", NAMEOF('_Mesures'[Pression atmosphérique moyenne]), 8),
+				    ("Hauteur moyenne de couche limite (m)", NAMEOF('_Mesures'[Hauteur moyenne de couche limite]), 9)
+				}
+
+	annotation PBI_Id = 11df17dccb2444bea8907bba3771a6d7
+
