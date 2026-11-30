@@ -67,6 +67,86 @@ table _Mesures
 		formatString: 0
 		lineageTag: 27901f14-4ec8-45b6-8ec7-e9bf41cf0db6
 
+	measure 'Température moyenne' =
+			
+			AVERAGE('public meteo_journaliere'[temp_c])
+		displayFolder: Météo
+		lineageTag: f0ef7a5c-0b00-4504-8706-fa820006e945
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Vent moyen' =
+			
+			AVERAGE('public meteo_journaliere'[wind_ms])
+		displayFolder: Météo
+		lineageTag: b3501d7c-dc34-402a-b496-55e836825d0a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Humidité moyenne' =
+			
+			AVERAGE('public meteo_journaliere'[rh_pct])
+		displayFolder: Météo
+		lineageTag: 932c7bfb-70f6-4a04-aa1d-4520fbdadcb3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Précipitations moyennes' =
+			
+			AVERAGE('public meteo_journaliere'[precip_mm])
+		displayFolder: Météo
+		lineageTag: b45d6b85-760c-4bbb-bbca-b92884e60fd4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Rayonnement moyen' =
+			
+			AVERAGE('public meteo_journaliere'[solar_mj_m2])
+		displayFolder: Météo
+		lineageTag: 355ca24a-3968-4b95-8aeb-c3a6c8e02623
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Couverture nuageuse moyenne' =
+			
+			AVERAGE('public meteo_journaliere'[cloud_fraction])
+		displayFolder: Météo
+		lineageTag: 2153a123-8da6-477e-90ef-2e8846b1b226
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Rafales moyennes' =
+			
+			AVERAGE('public meteo_journaliere'[gust_ms])
+		displayFolder: Météo
+		lineageTag: b050c4c8-051c-4f0e-82a3-388bde7f4ee7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Pression atmosphérique moyenne' =
+			
+			AVERAGE('public meteo_journaliere'[mslp_hpa])
+		displayFolder: Météo
+		lineageTag: 2c47c591-2445-4969-8477-3a207ecf7bf5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Hauteur moyenne de couche limite' =
+			
+			AVERAGE('public meteo_journaliere'[pblh_m])
+		displayFolder: Météo
+		lineageTag: b24289ce-fa69-4f7e-96a0-f987c45abf8b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Température maximale moyenne' =
+			
+			AVERAGE('public meteo_journaliere'[temp_max_c])
+		displayFolder: Météo
+		lineageTag: 5d9724bb-1ea4-4af5-ab13-0d0478930157
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	partition _Mesures = m
 		mode: import
 		source =
