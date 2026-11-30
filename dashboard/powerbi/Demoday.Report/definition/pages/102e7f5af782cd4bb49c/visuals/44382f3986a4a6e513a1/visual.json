@@ -5,7 +5,7 @@
     "x": 0,
     "y": 0,
     "z": 0,
-    "height": 118.27268106459603,
+    "height": 90.365643959466624,
     "width": 500.99776136351352,
     "tabOrder": 0
   },
@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Evolution de la pollution pas ville et par année'"
+                  "Value": "'Evolution de la pollution par ville et par année'"
                 }
               }
             },

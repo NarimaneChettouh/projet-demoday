@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "5fe298be6f724aec6ab0",
   "position": {
-    "x": 500.99776136351352,
-    "y": 0,
+    "x": 714.95171250283886,
+    "y": 178.07347486130189,
     "z": 1,
-    "height": 370.76492153957633,
+    "height": 361.4625758378665,
     "width": 811.961889106384,
     "tabOrder": 1
   },
@@ -98,12 +98,62 @@
         "isDefaultSort": true
       }
     },
+    "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "-3D"
+                }
+              }
+            },
+            "end": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Moyenne par année et par polluant'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [
       {
-        "name": "ee1d336c28fbf8dc7411",
+        "name": "50cfcb3e40dc5bbeec72",
         "field": {
           "Column": {
             "Expression": {
@@ -117,7 +167,7 @@
         "type": "Advanced"
       },
       {
-        "name": "f0dc2e955cf92f56d967",
+        "name": "0ceba664c6a19fddf233",
         "field": {
           "Aggregation": {
             "Expression": {
@@ -136,7 +186,7 @@
         "type": "Advanced"
       },
       {
-        "name": "94e3ba1606449978031b",
+        "name": "04b2b1c284d91a5b279c",
         "field": {
           "Column": {
             "Expression": {
