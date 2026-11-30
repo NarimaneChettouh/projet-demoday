@@ -150,6 +150,10 @@ table _Mesures
 	measure 'Nb mesures journalières (texte)' = FORMAT([Nb mesures journalières], "#,0")
 		lineageTag: 16f56a77-d97c-4e71-b31e-0feddadb9bbf
 
+	measure 'NO2 pour tri' = CALCULATE([Concentration indicateur], 'public mesures_journalieres'[polluant] = "NO2")
+		formatString: 0.0
+		lineageTag: 9930f88a-7eae-410f-bdf5-06084e33a660
+
 	partition _Mesures = m
 		mode: import
 		source =
