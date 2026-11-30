@@ -2519,6 +2519,16 @@ cultureInfo fr-CH
 			          "nb villes": {
 			            "State": "Generated"
 			          }
+			        },
+			        {
+			          "Villes météo": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -2551,6 +2561,198 @@ cultureInfo fr-CH
 			          "nb mesures journalières": {
 			            "State": "Generated"
 			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.température_moyenne": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Température moyenne"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "température moyenne": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.vent_moyen": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Vent moyen"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "vent moyen": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.humidité_moyenne": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Humidité moyenne"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "humidité moyenne": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Humidité moyenne (%)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.précipitations_moyennes": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Précipitations moyennes"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "précipitations moyennes": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.rayonnement_moyen": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Rayonnement moyen"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "rayonnement moyen": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.couverture_nuageuse_moyenne": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Couverture nuageuse moyenne"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "couverture nuageuse moyenne": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.rafales_moyennes": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Rafales moyennes"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "rafales moyennes": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.pression_atmosphérique_moyenne": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Pression atmosphérique moyenne"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "pression atmosphérique moyenne": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.hauteur_moyenne_de_couche_limite": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Hauteur moyenne de couche limite"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "hauteur moyenne de couche limite": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.température_maximale_moyenne": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Température maximale moyenne"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "température maximale moyenne": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.nb_mesures_journalières_texte": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Nb mesures journalières (texte)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nb mesures journalières (texte)": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "nb mesures journalières": {
+			            "State": "Generated",
+			            "Weight": 0.75
+			          }
 			        },
 			        {
 			          "Mesures journalières": {
@@ -2563,42 +2765,118 @@ cultureInfo fr-CH
 			          }
 			        }
 			      ]
-			    }
-			  },
-			  "Relationships": {
-			    "calendrier_hiérarchie_date_has_trimestre": {
-			      "Binding": {
-			        "ConceptualEntity": "Calendrier"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "calendrier.hiérarchie_date": {
-			          "Target": {
-			            "Entity": "calendrier.hiérarchie_date"
-			          }
-			        },
-			        "calendrier.hiérarchie_date.trimestre": {
-			          "Target": {
-			            "Entity": "calendrier.hiérarchie_date.trimestre"
-			          }
+			    },
+			    "variable_météo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Variable météo"
 			        }
 			      },
-			      "Phrasings": [
+			      "State": "Generated",
+			      "Terms": [
 			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "calendrier.hiérarchie_date"
-			            },
-			            "Object": {
-			              "Role": "calendrier.hiérarchie_date.trimestre"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "hiérarchie_dates_have_trimestres"
+			          "variable météo": {
+			            "State": "Generated"
+			          }
 			        }
 			      ]
 			    },
+			    "variable_météo.variable_météo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Variable météo",
+			          "ConceptualProperty": "Variable météo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "variable météo": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "variable météo name": {
+			            "State": "Generated"
+			          }
+			        }
+			      ],
+			      "NameType": "Name"
+			    },
+			    "variable_météo.variable_météo_champs": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Variable météo",
+			          "ConceptualProperty": "Variable météo Champs"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "variable météo champs": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "variable météo winner": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "variable météo victor": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "variable météo titleholder": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "variable météo champion": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        }
+			      ]
+			    },
+			    "variable_météo.variable_météo_commande": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Variable météo",
+			          "ConceptualProperty": "Variable météo Commande"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "variable météo commande": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    }
+			  },
+			  "Relationships": {
 			    "calendrier_hiérarchie_date_has_année": {
 			      "Binding": {
 			        "ConceptualEntity": "Calendrier"
@@ -2859,6 +3137,481 @@ cultureInfo fr-CH
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "public_stations_have_public_mesures_journalieres"
+			        }
+			      ]
+			    },
+			    "variable_météo_has_variable_météo_commande": {
+			      "Binding": {
+			        "ConceptualEntity": "Variable météo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "variable_météo": {
+			          "Target": {
+			            "Entity": "variable_météo"
+			          }
+			        },
+			        "variable_météo.variable_météo_commande": {
+			          "Target": {
+			            "Entity": "variable_météo.variable_météo_commande"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "variable_météo"
+			            },
+			            "Object": {
+			              "Role": "variable_météo.variable_météo_commande"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "variable_météos_have_variable_météo_commandes"
+			        }
+			      ]
+			    },
+			    "variable_météo_has_variable_météo_champs": {
+			      "Binding": {
+			        "ConceptualEntity": "Variable météo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "variable_météo": {
+			          "Target": {
+			            "Entity": "variable_météo"
+			          }
+			        },
+			        "variable_météo.variable_météo_champs": {
+			          "Target": {
+			            "Entity": "variable_météo.variable_météo_champs"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "variable_météo"
+			            },
+			            "Object": {
+			              "Role": "variable_météo.variable_météo_champs"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "variable_météos_have_variable_météo_champs"
+			        }
+			      ]
+			    },
+			    "variable_météo_has_variable_météo": {
+			      "Binding": {
+			        "ConceptualEntity": "Variable météo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "variable_météo": {
+			          "Target": {
+			            "Entity": "variable_météo"
+			          }
+			        },
+			        "variable_météo.variable_météo": {
+			          "Target": {
+			            "Entity": "variable_météo.variable_météo"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "variable_météo"
+			            },
+			            "Object": {
+			              "Role": "variable_météo.variable_météo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "variable_météos_have_variable_météos"
+			        },
+			        {
+			          "Name": {
+			            "Subject": {
+			              "Role": "variable_météo"
+			            },
+			            "Name": {
+			              "Role": "variable_météo.variable_météo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "variable_météos_are_names_IDs_of_variable_météos"
+			        }
+			      ]
+			    },
+			    "public_mesures_journaliere_has_entity__mesure_nb_mesures_journalières_texte": {
+			      "Binding": {
+			        "ConceptualEntity": "public mesures_journalieres"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_mesures_journaliere": {
+			          "Target": {
+			            "Entity": "public_mesures_journaliere"
+			          }
+			        },
+			        "entity__mesure.nb_mesures_journalières_texte": {
+			          "Target": {
+			            "Entity": "entity__mesure.nb_mesures_journalières_texte"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_mesures_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.nb_mesures_journalières_texte"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_mesures_journalieres_have_nb_mesures_journalières_texte"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_entity__mesure_température_maximale_moyenne": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "entity__mesure.température_maximale_moyenne": {
+			          "Target": {
+			            "Entity": "entity__mesure.température_maximale_moyenne"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.température_maximale_moyenne"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_température_maximale_moyenne"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_entity__mesure_hauteur_moyenne_de_couche_limite": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "entity__mesure.hauteur_moyenne_de_couche_limite": {
+			          "Target": {
+			            "Entity": "entity__mesure.hauteur_moyenne_de_couche_limite"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.hauteur_moyenne_de_couche_limite"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_hauteur_moyenne_de_couche_limite"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_entity__mesure_pression_atmosphérique_moyenne": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "entity__mesure.pression_atmosphérique_moyenne": {
+			          "Target": {
+			            "Entity": "entity__mesure.pression_atmosphérique_moyenne"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.pression_atmosphérique_moyenne"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_pression_atmosphérique_moyenne"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_entity__mesure_rafales_moyennes": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "entity__mesure.rafales_moyennes": {
+			          "Target": {
+			            "Entity": "entity__mesure.rafales_moyennes"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.rafales_moyennes"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_rafales_moyennes"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_entity__mesure_couverture_nuageuse_moyenne": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "entity__mesure.couverture_nuageuse_moyenne": {
+			          "Target": {
+			            "Entity": "entity__mesure.couverture_nuageuse_moyenne"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.couverture_nuageuse_moyenne"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_couverture_nuageuse_moyenne"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_entity__mesure_rayonnement_moyen": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "entity__mesure.rayonnement_moyen": {
+			          "Target": {
+			            "Entity": "entity__mesure.rayonnement_moyen"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.rayonnement_moyen"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_rayonnement_moyen"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_entity__mesure_précipitations_moyennes": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "entity__mesure.précipitations_moyennes": {
+			          "Target": {
+			            "Entity": "entity__mesure.précipitations_moyennes"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.précipitations_moyennes"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_précipitations_moyennes"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_entity__mesure_humidité_moyenne": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "entity__mesure.humidité_moyenne": {
+			          "Target": {
+			            "Entity": "entity__mesure.humidité_moyenne"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.humidité_moyenne"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_humidité_moyenne"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_entity__mesure_vent_moyen": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "entity__mesure.vent_moyen": {
+			          "Target": {
+			            "Entity": "entity__mesure.vent_moyen"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.vent_moyen"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_vent_moyen"
+			        }
+			      ]
+			    },
+			    "public_meteo_journaliere_has_entity__mesure_température_moyenne": {
+			      "Binding": {
+			        "ConceptualEntity": "public meteo_journaliere"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_meteo_journaliere": {
+			          "Target": {
+			            "Entity": "public_meteo_journaliere"
+			          }
+			        },
+			        "entity__mesure.température_moyenne": {
+			          "Target": {
+			            "Entity": "entity__mesure.température_moyenne"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_meteo_journaliere"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.température_moyenne"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_meteo_journalieres_have_température_moyenne"
 			        }
 			      ]
 			    },
@@ -4436,6 +5189,39 @@ cultureInfo fr-CH
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "public_mesures_journalieres_have_code_pays"
+			        }
+			      ]
+			    },
+			    "calendrier_hiérarchie_date_has_trimestre": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendrier"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendrier.hiérarchie_date": {
+			          "Target": {
+			            "Entity": "calendrier.hiérarchie_date"
+			          }
+			        },
+			        "calendrier.hiérarchie_date.trimestre": {
+			          "Target": {
+			            "Entity": "calendrier.hiérarchie_date.trimestre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendrier.hiérarchie_date"
+			            },
+			            "Object": {
+			              "Role": "calendrier.hiérarchie_date.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hiérarchie_dates_have_trimestres"
 			        }
 			      ]
 			    },

@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Mesures.Nb villes",
-              "nativeQueryRef": "Nb villes"
+              "nativeQueryRef": "Villes météo",
+              "displayName": "Villes météo"
             }
           ]
         }
