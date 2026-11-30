@@ -3,11 +3,11 @@
   "name": "da357f907deaf3eb1bad",
   "position": {
     "x": 0,
-    "y": 0,
-    "z": 1,
+    "y": 96,
+    "z": 1000,
     "height": 96,
-    "width": 832,
-    "tabOrder": 1
+    "width": 96,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "slicer",
@@ -110,23 +110,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "9399bd5fb421b74d6373",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "public mesures_journalieres"
-              }
-            },
-            "Property": "polluant"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

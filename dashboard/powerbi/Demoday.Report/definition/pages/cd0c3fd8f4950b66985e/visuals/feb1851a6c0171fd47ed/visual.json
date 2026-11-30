@@ -3,10 +3,10 @@
   "name": "feb1851a6c0171fd47ed",
   "position": {
     "x": 0,
-    "y": 96,
+    "y": 192,
     "z": 0,
-    "height": 976,
-    "width": 832,
+    "height": 848.00000000000011,
+    "width": 720,
     "tabOrder": 0
   },
   "visual": {
@@ -17,22 +17,17 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "public mesures_journalieres"
-                        }
-                      },
-                      "Property": "moyenne"
+                    "SourceRef": {
+                      "Entity": "_Mesures"
                     }
                   },
-                  "Function": 1
+                  "Property": "Concentration indicateur"
                 }
               },
-              "queryRef": "Sum(public mesures_journalieres.moyenne)",
-              "nativeQueryRef": "Moyenne de moyenne"
+              "queryRef": "_Mesures.Concentration indicateur",
+              "nativeQueryRef": "Concentration indicateur"
             }
           ]
         },
@@ -116,14 +111,101 @@
         }
       }
     },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "FillRule": {
+                      "Input": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "_Mesures"
+                            }
+                          },
+                          "Property": "Concentration indicateur"
+                        }
+                      },
+                      "FillRule": {
+                        "linearGradient3": {
+                          "min": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#f0e199'"
+                              }
+                            }
+                          },
+                          "mid": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#F28E2B'"
+                              }
+                            }
+                          },
+                          "max": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#910B0B'"
+                              }
+                            }
+                          },
+                          "nullColoringStrategy": {
+                            "strategy": {
+                              "Literal": {
+                                "Value": "'noColor'"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "bubbles": [
+        {
+          "properties": {
+            "bubbleSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "-9L"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
           "properties": {
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Concentration moyenne par station'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Titre carte"
                 }
               }
             }
@@ -149,35 +231,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "023e9ea848a0d3d332cd",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "public stations"
-              }
-            },
-            "Property": "latitude"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "9af6dee249700ce8db17",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "public stations"
-              }
-            },
-            "Property": "longitude"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "390c9edd7ebac74bdad7",
+        "name": "0d88686ac61c26d0db61",
         "field": {
           "Aggregation": {
             "Expression": {
@@ -196,7 +250,7 @@
         "type": "Advanced"
       },
       {
-        "name": "780c2a25d93c2f03a834",
+        "name": "6d8c0dbcf498308f4e18",
         "field": {
           "Aggregation": {
             "Expression": {
@@ -215,20 +269,43 @@
         "type": "Advanced"
       },
       {
-        "name": "c91db6461f38bb1acf62",
+        "name": "1b9a219b1a3177e51ef9",
         "field": {
-          "Aggregation": {
+          "Column": {
             "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "public mesures_journalieres"
-                  }
-                },
-                "Property": "moyenne"
+              "SourceRef": {
+                "Entity": "public stations"
               }
             },
-            "Function": 1
+            "Property": "longitude"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "fdfc67f162c53858779f",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public stations"
+              }
+            },
+            "Property": "latitude"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6a6eaf06cb5c0bec4b48",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Mesures"
+              }
+            },
+            "Property": "Concentration indicateur"
           }
         },
         "type": "Advanced"
