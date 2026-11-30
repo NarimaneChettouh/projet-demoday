@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "cac5b5cd27c54976785b",
   "position": {
-    "x": 0,
-    "y": 0,
+    "x": 20,
+    "y": 70,
     "z": 3000,
-    "height": 96,
-    "width": 1920,
+    "height": 50,
+    "width": 1880,
     "tabOrder": 3000
   },
   "visual": {
@@ -52,5 +52,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "f167c42d80beb75a4de9",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Mesures"
+              }
+            },
+            "Property": "Texte périmètre"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }
