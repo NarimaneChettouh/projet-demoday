@@ -147,6 +147,9 @@ table _Mesures
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	measure 'Nb mesures journalières (texte)' = FORMAT([Nb mesures journalières], "#,0")
+		lineageTag: 16f56a77-d97c-4e71-b31e-0feddadb9bbf
+
 	partition _Mesures = m
 		mode: import
 		source =

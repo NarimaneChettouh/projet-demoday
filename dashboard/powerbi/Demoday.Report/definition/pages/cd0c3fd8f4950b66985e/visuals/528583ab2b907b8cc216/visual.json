@@ -23,13 +23,12 @@
                       "Entity": "_Mesures"
                     }
                   },
-                  "Property": "Nb mesures journalières"
+                  "Property": "Nb mesures journalières (texte)"
                 }
               },
-              "queryRef": "_Mesures.Nb mesures journalières",
+              "queryRef": "_Mesures.Nb mesures journalières (texte)",
               "nativeQueryRef": "Mesures journalières",
-              "displayName": "Mesures journalières",
-              "format": "0"
+              "displayName": "Mesures journalières"
             }
           ]
         }
@@ -80,7 +79,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "dc6164498a7091c10065",
+        "name": "031ccd41c927a0176dd7",
         "field": {
           "Measure": {
             "Expression": {
@@ -88,7 +87,7 @@
                 "Entity": "_Mesures"
               }
             },
-            "Property": "Nb mesures journalières"
+            "Property": "Nb mesures journalières (texte)"
           }
         },
         "type": "Advanced"
