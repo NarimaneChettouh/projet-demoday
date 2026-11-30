@@ -32,11 +32,6 @@ table 'public mesures_journalieres'
 		summarizeBy: none
 		sourceColumn: date
 
-		variation Variation
-			isDefault
-			relationship: 4ce5748a-8fcc-4e48-976c-6cec30d68e3e
-			defaultHierarchy: LocalDateTable_2d788442-8ddd-40aa-b9cd-f59be4f1849b.'Hiérarchie de dates'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date

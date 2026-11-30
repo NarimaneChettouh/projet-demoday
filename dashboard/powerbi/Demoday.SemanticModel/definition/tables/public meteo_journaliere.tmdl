@@ -17,11 +17,6 @@ table 'public meteo_journaliere'
 		summarizeBy: none
 		sourceColumn: date_utc
 
-		variation Variation
-			isDefault
-			relationship: a6f8b964-9671-48e9-b338-bbefe33335fb
-			defaultHierarchy: LocalDateTable_d916ae60-e877-4385-8814-e62152b23882.'Hiérarchie de dates'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
