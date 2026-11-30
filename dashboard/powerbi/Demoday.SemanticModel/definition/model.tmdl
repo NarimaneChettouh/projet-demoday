@@ -7,19 +7,17 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation __PBI_TimeIntelligenceEnabled = 1
+annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_QueryOrder = ["public mesures_journalieres","public meteo_journaliere","public stations","public villes"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table 'public mesures_journalieres'
-ref table DateTableTemplate_9063eff5-aaed-4f2d-849a-0408df3b0489
-ref table LocalDateTable_2d788442-8ddd-40aa-b9cd-f59be4f1849b
 ref table 'public meteo_journaliere'
-ref table LocalDateTable_d916ae60-e877-4385-8814-e62152b23882
 ref table 'public stations'
 ref table 'public villes'
+ref table Calendrier
 
 ref cultureInfo fr-CH
 
