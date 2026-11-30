@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "4605c33c4cc10c160e13",
   "position": {
-    "x": 714.95171250283886,
-    "y": 360.13366930905084,
+    "x": 714.33431651203944,
+    "y": 268.86383868718826,
     "z": 12,
-    "height": 358.80476278023514,
+    "height": 271.09693187839986,
     "width": 1205.3182216358268,
     "tabOrder": 12
   },
@@ -84,7 +84,7 @@
             "end": {
               "expr": {
                 "Literal": {
-                  "Value": "100D"
+                  "Value": "115D"
                 }
               }
             }
@@ -99,7 +99,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Moyenne par année et par polluant'"
+                  "Value": "'Cycle saisonnier : NO₂ et O₃ par mois (µg/m³)'"
                 }
               }
             }

@@ -50,6 +50,24 @@
             }
           ]
         },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Nb stations"
+                }
+              },
+              "queryRef": "_Mesures.Nb stations",
+              "nativeQueryRef": "Nb stations"
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {
@@ -69,7 +87,8 @@
                 }
               },
               "queryRef": "Sum(public mesures_journalieres.moyenne)",
-              "nativeQueryRef": "Moyenne de moyenne"
+              "nativeQueryRef": "NO₂ (µg/m³)",
+              "displayName": "NO₂ (µg/m³)"
             }
           ]
         }
@@ -98,6 +117,131 @@
         "isDefaultSort": true
       }
     },
+    "objects": {
+      "y1AxisReferenceLine": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "displayName": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Seuil OMS NO2 annuel'"
+                }
+              }
+            },
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "style": {
+              "expr": {
+                "Literal": {
+                  "Value": "'solid'"
+                }
+              }
+            },
+            "lineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 4,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "dataLabelShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "dataLabelText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Name'"
+                }
+              }
+            },
+            "dataLabelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 4,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "dataLabelVerticalPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'above'"
+                }
+              }
+            },
+            "dataLabelHorizontalPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'right'"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "24D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "1"
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "showGradientLegend": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -105,7 +249,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Moyenne de NO2'"
+                  "Value": "'NO₂ : les 15 villes les plus polluées (µg/m³)'"
                 }
               }
             }
@@ -118,7 +262,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Par ville les plus polluées'"
+                  "Value": "'Ligne orange: seuil OMS annuel (10 µg/m³)'"
                 }
               }
             }
@@ -322,6 +466,20 @@
             }
           ]
         }
+      },
+      {
+        "name": "3c9d34532816302a7394",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Mesures"
+              }
+            },
+            "Property": "Nb stations"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

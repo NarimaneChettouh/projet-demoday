@@ -5,7 +5,7 @@
     "x": 714.95171250283886,
     "y": 0,
     "z": 1,
-    "height": 358.80476278023514,
+    "height": 268.4391188207685,
     "width": 1205.3182216358268,
     "tabOrder": 1
   },
@@ -120,7 +120,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Moyenne par année et par polluant'"
+                  "Value": "'NO₂ et O₃ par année (µg/m³) '"
                 }
               }
             }
