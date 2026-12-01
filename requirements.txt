@@ -26,3 +26,5 @@ plotly
 ipython
 ipykernel
 s3fs
+scikit-learn
+xgboost
