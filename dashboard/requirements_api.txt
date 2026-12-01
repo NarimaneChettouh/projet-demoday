@@ -6,3 +6,8 @@ pandas>=2,<3
 joblib>=1.4,<2
 scikit-learn>=1.5,<2
 xgboost>=2,<4
+
+# Lecture des donnees Neon pour la prediction par ville
+SQLAlchemy>=2,<3
+psycopg[binary]>=3,<4
+python-dotenv>=1,<2
