@@ -56,6 +56,7 @@ RENOMMAGE = {
     "Longitude": "longitude",
 }
 
+# Même définition que dans sql/schema.sql : toute modification doit être faite aux deux endroits
 SQL_CREATION = """
 CREATE TABLE IF NOT EXISTS stations (
     station_code       TEXT PRIMARY KEY,
