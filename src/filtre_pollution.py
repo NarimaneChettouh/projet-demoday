@@ -1,16 +1,25 @@
 """
 filtre_pollution.py
-Traitement quotidien des données brutes EEA (NO2 et O3, France et Suisse).
+Traitement des données brutes EEA (NO2 et O3, France et Suisse) vers Neon.
 
-Chaque matin, le script :
-1. lit les fichiers sur S3 en bruts horaires (un fichier par capteur) ;
+Deux modes, choisis par la variable MODE (section Réglages) :
+- "complet" : lancé une seule fois, traite tout l'historique (E1a 2013-2025
+  + E2a de l'année en cours), vide la table puis la recharge entièrement ;
+- "quotidien" : lancé chaque matin, traite les données récentes (E2a) et
+  remplace les 7 derniers jours, car les réseaux corrigent leurs données
+  pendant environ 24 heures.
+
+Dans les deux modes, le script :
+1. lit les fichiers bruts horaires sur S3 (un fichier par capteur) ;
 2. contrôle chaque fichier et écarte ceux qui ne sont pas conformes ;
 3. garde les mesures valides et plausibles ;
 4. calcule la moyenne journalière (au moins 18 heures valides) et, pour l'O3,
    le maximum journalier de la moyenne glissante sur 8 heures ;
-5. garde les 7 derniers jours, car les données sont révisées pendant environ 24 heures ;
-6. écrit le résultat dans Neon, en remplaçant les jours déjà présents ;
-7. affiche un bilan.
+5. écrit le résultat dans Neon ;
+6. affiche un bilan.
+
+Les messages passent par logging (heure et niveau sur chaque ligne) : plus
+lisible qu'un print dans le journal d'un lancement automatique.
 
 Lancement, depuis la racine du dépôt :
     python src/filtre_pollution.py
@@ -32,7 +41,7 @@ from s3_utils import connecter_s3, lister_cles
 # %% Réglages
 MODE = "quotidien"  # "complet" : une seule fois (E1a + E2a) ; "quotidien" : chaque matin (E2a)
 
-# Fichiers bruts sur S3 (bucket air-meteo-jedha-nd), voir docs/extraction.md sur dev
+# Fichiers bruts sur S3 (bucket air-meteo-jedha-nd), voir docs/extraction.md
 JEUX = {
     "E1a": ["data/raw/FR/", "data/raw/CH/"],  # vérifiées, 2013-2025
     "E2a": [
@@ -60,12 +69,12 @@ BORNES = {  # µg/m³ (minimum, maximum) par code de polluant
     # min = -3 : seules 0,01 % des heures 2026 sont sous -2,7, arrondi à l'entier inférieur
     7: (-3, 500),
 }
-JOURS_A_RECALCULER = 7  # fenêtre recalculée chaque matin sur 7 jours glissants, à confirmer avec l'équipe
+JOURS_A_RECALCULER = 7  # fenêtre recalculée chaque matin sur 7 jours glissants
 # horodatages EEA en UTC+1 ; tout est converti en UTC, comme la météo
 DECALAGE_EEA = pd.Timedelta(hours=1)
 SEUIL_INACTIF_H = 48  # au-delà, un capteur est signalé comme inactif
 MAX_CAPTEURS_INACTIFS = 100  # au-delà, problème probable côté pipeline ou EEA
-TABLE_NEON = "mesures_journalieres"  # nom provisoire, à valider en équipe
+TABLE_NEON = "mesures_journalieres"  # table des indicateurs journaliers dans Neon
 
 
 logging.basicConfig(
@@ -173,7 +182,8 @@ def nettoyer_heures(df, maintenant):
     compteurs["futur"] = int(futur.sum())
     df = df[~futur]
 
-    # Pour le bilan : valeurs négatives gardées (décision d'équipe en attente)
+    # Pour le bilan : petites valeurs négatives gardées, décision d'équipe
+    # (voir docs/filtre_pollution.md, section 7.4)
     compteurs["negatives_gardees"] = int((df["Value"] < 0).sum())
 
     return df[["Samplingpoint", "Pollutant", "Start", "Value"]], compteurs
@@ -482,7 +492,9 @@ def main():
     moteur = connecter_db()
     envoyer_vers_neon(moteur, a_envoyer, maintenant)
 
-    # Code de sortie pour GitHub Actions : 1 = lancement affiché en rouge, à regarder
+    # Code de sortie : 1 si rien n'a été écrit dans Neon
+    # ou si trop de capteurs sont inactifs (utile en lancement
+    # automatique, par exemple avec GitHub Actions)
     if a_envoyer.empty or len(inactifs) > MAX_CAPTEURS_INACTIFS:
         return 1
     return 0
