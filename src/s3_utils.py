@@ -13,12 +13,12 @@ import os
 
 import boto3
 from botocore.exceptions import ClientError
-from dotenv import load_dotenv
+from dotenv import find_dotenv, load_dotenv
 
 
 def connecter_s3():
     """Charge le .env et renvoie (client S3, nom du bucket)."""
-    load_dotenv()   # cherche le .env dans le dossier du script, puis dans les dossiers parents
+    load_dotenv(find_dotenv(usecwd=True))   # cherche le .env depuis le dossier de lancement, puis au-dessus (comme db_utils.py)
 
     bucket = os.getenv("S3_BUCKET")
     if not bucket:
