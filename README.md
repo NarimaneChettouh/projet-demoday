@@ -20,7 +20,8 @@ Les données météorologiques peuvent elles avoir un rôle prédictif ?
 - [Traitement de la pollution](docs/filtre_pollution.md) : nettoyage des mesures EEA, moyennes journalières, maximum sur 8 h de l'O3 et chargement dans la base
 - [Chargement de la météo](docs/chargement_meteo.md) : nettoyage, contrôles et chargement dans la base
 - [Table des stations](docs/stations.md) : rattachement des stations aux villes de la météo
-- [Schéma de la base de données](docs/schema_bdd.md) : tables, liens et vue pour le modèle
+- [Schéma de la base de données](docs/schema_bdd.md) : tables, liens et reconstruction de la base
+- [Structure SQL de la base](sql/schema.sql) : création des 4 tables (clés et contrôles)
 
     
 # Collaborateurs :

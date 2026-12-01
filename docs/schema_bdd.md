@@ -48,7 +48,7 @@ Tous les jours sont des **jours UTC**, pour la pollution comme pour la météo :
 | `stations` → `villes` | `ville_id` | Oui (clé étrangère) |
 | `mesures_journalieres` → `stations` | `station_code` | Non |
 
-Le lien entre les mesures et les stations n'est **pas une clé étrangère**, volontairement : 18 stations ont des mesures
+Le lien entre les mesures et les stations n'est **pas une clé étrangère**, volontairement : 17 stations (au 01.12.2026) ont des mesures
 mais pas de métadonnées (absentes du fichier Zenodo, voir [Table des stations](stations.md)). Une clé étrangère obligerait
 à écarter leurs mesures dès le chargement. Sans clé étrangère, elles sont conservées, et simplement exclues des jointures
 avec les stations et la météo.
@@ -60,35 +60,6 @@ mesures_journalieres ──(station_code)──► stations ──(ville_id)─�
         │                                    │
         └──────── (date = date_utc) ─────────┴──(ville_id)──► meteo_journaliere
 ```
-
-## Vue `donnees_modele` (proposition)
-
-Une vue est une requête enregistrée : elle ne stocke rien et reste toujours à jour. Celle-ci réunit mesures, stations et météo,
-pour le modèle et le dashboard. Elle n'est pas encore créée dans la base.
-
-```sql
-CREATE OR REPLACE VIEW donnees_modele AS
-SELECT
-    m.station_code, m.code_pays, m.polluant, m.date, m.moyenne, m.max_moyenne_glissante_8h,
-    s.type_station, s.zone, s.ville_id, s.distance_ville_km,
-    v.nom_ville,
-    w.temp_c, w.temp_max_c, w.rh_pct, w.wind_ms, w.gust_ms, w.mslp_hpa,
-    w.pblh_m, w.cloud_fraction, w.precip_mm, w.solar_mj_m2
-FROM mesures_journalieres AS m
-JOIN stations AS s           ON s.station_code = m.station_code
-JOIN villes AS v             ON v.ville_id = s.ville_id
-LEFT JOIN meteo_journaliere AS w
-                             ON w.ville_id = s.ville_id
-                            AND w.date_utc = m.date;
-```
-
-- Le `JOIN` sur `stations` écarte les mesures des stations sans métadonnées, qu'on ne peut pas localiser.
-- Le `LEFT JOIN` sur la météo garde les mesures même quand la météo du jour n'est pas encore disponible (ERA5 a quelques jours de retard) : les colonnes météo sont alors vides.
-- La vue garde `distance_ville_km` et `type_station`, pour filtrer à l'usage, par exemple :
-  ```sql
-  SELECT * FROM donnees_modele
-  WHERE distance_ville_km <= 20 AND type_station = 'background';
-  ```
 
 ## Vérifier la base
 
@@ -104,7 +75,7 @@ SELECT relname AS table_, pg_size_pretty(pg_total_relation_size(relid)) AS taill
 FROM pg_catalog.pg_statio_user_tables
 ORDER BY pg_total_relation_size(relid) DESC;
 
--- Mesures dont la station est inconnue (attendu : les 18 stations sans métadonnées)
+-- Mesures dont la station est inconnue (attendu : les 17 stations sans métadonnées)
 SELECT DISTINCT m.station_code
 FROM mesures_journalieres m
 LEFT JOIN stations s ON s.station_code = m.station_code
@@ -126,10 +97,11 @@ python src/filtre_pollution.py  # mesures_journalieres (en mode "complet" pour t
 
 Les scripts créent aussi leurs tables si elles n'existent pas : l'étape 1 est donc facultative, mais elle donne la structure complète d'un coup.
 
-## Points ouverts
+## Points tranchés
 
-| Sujet | Remarque |
-|---|---|
-| Décalage horaire des mesures suisses | `filtre_pollution.py` retire 1 h à toutes les mesures ; à vérifier sur une station suisse |
-| Création de la vue `donnees_modele` | à faire une fois `mesures_journalieres` stabilisée |
-| Table des prédictions | à définir avec le modèle (ce qu'on prédit : le jour même ou le lendemain) |
+- **Décalage horaire des mesures suisses** (vérifié le 01.12.2026) : le profil horaire moyen du NO₂ des stations de trafic, en hiver et en jours ouvrés, est le même en France et en Suisse dans les fichiers bruts de l'EEA (pic du matin à 8 h, pic du soir vers 17-18 h). Les deux pays suivent donc la même convention horaire, et le décalage d'une heure appliqué par `filtre_pollution.py` vaut pour les deux.
+
+![Profil horaire du NO₂ en France et en Suisse](images/profil_no2_fr_ch.png)
+
+- **Vue `donnees_modele`** (décidé le 01.12.2026) : non retenue. La jointure entre mesures, stations et météo est faite directement dans `notebooks/Train.ipynb` et `src/reglage_xgboost.py`.
+- **Table des prédictions** (décidé le 01.12.2026) : pas de table dans Neon. L'API FastAPI calcule les prédictions à la demande (route `/predict`).
