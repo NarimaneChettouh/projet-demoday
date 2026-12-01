@@ -230,12 +230,16 @@ Pour vérifier le code, sur une seule année d'apprentissage. Les résultats off
 | Limite | Explication | Piste |
 |---|---|---|
 | Météo « observée », pas « prévue » | Le modèle utilise la météo réelle du jour (réanalyse ERA5). Pour prévoir demain en conditions réelles, il faudrait la météo **prévue** | Brancher une API de prévision météo (ex. Open-Meteo Forecast) pour le dashboard |
+| Rattachement station → ville | Distance à vol d'oiseau, sans tenir compte du relief | Tester un seuil plus strict (ex. 10 km) |
+| Stations rurales peu représentées | Le filtre des 20 km écarte la plupart des stations rurales (19 gardées sur 88 pour l'O₃), là où l'ozone est le plus élevé. Le modèle décrit donc la pollution en ville et autour des villes | Extraire la météo ERA5 directement à la position de chaque station au lieu de la ville la plus proche, pour garder toutes les stations |
+| O₃ peu mesuré au bord des routes | Les réseaux mesurent l'ozone surtout dans des stations de fond : près des routes, le NO des voitures le détruit (NO + O₃ → NO₂ + O₂) et la mesure serait artificiellement basse. Après le filtre des 20 km, le modèle O₃ n'a appris que sur 1 station trafic française et 12 suisses | Présenter le modèle O₃ comme un modèle de la pollution de fond ; ne pas l'utiliser pour des stations trafic |
+| Stations sans métadonnées | 18 stations écartées faute de coordonnées | Autre source de métadonnées EEA |
+| Direction du vent | Non disponible dans les données météo actuelles | Ajouter les composantes du vent (u, v) à l'extraction ERA5 |
+| Confinements COVID dans l'entraînement | 2020 fait partie des années d'apprentissage. Pendant les confinements, le NO₂ a chuté sans que la météo l'explique, et le modèle n'a pas de variable « confinement ». Effet probablement faible (environ 2 mois sur 12 ans, et la pollution de la veille suit la baisse) ; l'année de test 2025 n'est pas concernée | Réentraîner sans les périodes de confinement et comparer l'erreur |
+| NO₂ et O₃ modélisés séparément | Les deux polluants sont liés chimiquement (le NO₂ des villes se forme en partie en consommant de l'ozone), mais chaque modèle ignore l'autre polluant | Ajouter le NO₂ de la veille comme variable du modèle O₃ |
 | Seuils santé | Le modèle O₃ prédit le max sur 8 h, le même indicateur que la valeur guide de l'OMS (100 µg/m³), mais on ne mesure pas encore s'il prévoit bien les **dépassements** | Compter les jours au-dessus de 100 µg/m³ bien prévus (ou ratés) en 2025 |
 | 2026 non utilisé | Données non vérifiées par l'EEA | Tester le modèle sur 2026 comme « données de production » |
-| Rattachement station → ville | Distance à vol d'oiseau, sans tenir compte du relief | Tester un seuil plus strict (ex. 10 km) |
-| Direction du vent | Non disponible dans les données météo actuelles | Ajouter les composantes du vent (u, v) à l'extraction ERA5 |
-| Stations sans métadonnées | 18 stations écartées faute de coordonnées | Autre source de métadonnées EEA |
-
+| Corse non couverte | aucune des 75 villes météo n'y est située | Ajouter Ajaccio et Bastia à la liste des villes de l'extraction météo
 ---
 
 ## 10. Petit glossaire
