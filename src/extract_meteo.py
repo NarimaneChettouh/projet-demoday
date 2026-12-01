@@ -9,7 +9,8 @@ indicateurs météo journaliers, puis envoie un fichier CSV par mois dans S3 :
 Les calculs sont faits sur les serveurs de Google, par tranches de 7 jours
 (au-delà, Earth Engine renvoie "Too many concurrent aggregations").
 
-Idempotent : un mois complet déjà présent dans S3 est sauté.
+Idempotent : un mois complet déjà présent dans S3 est sauté, s'il contient bien
+son dernier jour (sinon, il a été extrait en cours de mois et il est réextrait).
 Le mois en cours (incomplet) est toujours ré-extrait et remplacé.
 
 Prérequis :
@@ -22,6 +23,7 @@ Lancement, depuis la racine du repo :
     python src/extract_meteo.py
 """
 
+import io
 import os
 import time
 from datetime import date, datetime, timedelta
@@ -266,6 +268,17 @@ def liste_des_mois(annee_debut, fin_exclue):
     return mois
 
 
+def fichier_complet(s3, bucket, cle, dernier_jour):
+    """True si le CSV mensuel déjà présent dans S3 contient le dernier jour du mois.
+
+    Un mois extrait alors qu'il était en cours reste incomplet dans S3 :
+    sans ce contrôle, il serait sauté pour toujours une fois le mois terminé.
+    """
+    objet = s3.get_object(Bucket=bucket, Key=cle)
+    dates = pd.read_csv(io.BytesIO(objet["Body"].read()), usecols=["date_utc"])["date_utc"]
+    return dates.max() == dernier_jour.isoformat()
+
+
 def extraire_mois(horaire, points, debut, fin):
     """Calcule un mois sur Earth Engine, par tranches de JOURS_PAR_REQUETE jours,
     et rapatrie le tout dans un seul DataFrame.
@@ -310,8 +323,9 @@ def main():
     for debut, fin, complet in mois:
         cle = f"{PREFIXE_S3}era5_{debut.year}_{debut.month:02d}.csv"
 
-        # Mois complet déjà dans S3 → on saute (le script peut être relancé sans tout refaire)
-        if complet and cle in deja_la:
+        # Mois complet déjà dans S3, avec son dernier jour → on saute
+        # (le script peut être relancé sans tout refaire)
+        if complet and cle in deja_la and fichier_complet(s3, bucket, cle, fin - timedelta(days=1)):
             continue
 
         for essai in range(1, NB_ESSAIS + 1):

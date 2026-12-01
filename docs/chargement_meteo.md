@@ -77,15 +77,15 @@ python src/load_meteo.py             # nettoyage, contrôles et chargement
 Il est conseillé de lancer d'abord `--dry-run`, pour vérifier les chiffres affichés.
 Le chargement complet prend quelques minutes (envoi d'environ 380 000 lignes).
 
-## Résultat du chargement du 27.11.2026
+## Résultat du chargement du 01.12.2026
 
 | Étape | Résultat |
 |---|---|
-| Lecture | 167 fichiers, 380 325 lignes |
-| Jours incomplets écartés | 75 (le 19.11.2026, pour les 75 villes) |
+| Lecture | 167 fichiers, 380 700 lignes |
+| Jours incomplets écartés | 0 |
 | Doublons, valeurs manquantes, corrections | 0 |
 | Chargé dans `villes` | 75 villes |
-| Chargé dans `meteo_journaliere` | 380 250 lignes, du 01.01.2013 au 18.11.2026 |
+| Chargé dans `meteo_journaliere` | 380 700 lignes, du 01.01.2013 au 24.11.2026 |
 
 ## Vérifier le contenu de la base
 
@@ -121,8 +121,8 @@ WHERE v.ville_id = 6
 ORDER BY w.date_utc DESC
 LIMIT 5;
 ```
-Résultat de la vérification du 30.11.2026 : les 75 villes couvrent la même période,
-du 01.01.2013 au 18.11.2026, sans aucun jour manquant (5 070 jours par ville).
+Résultat de la vérification du 01.12.2026 : les 75 villes couvrent la même période,
+du 01.01.2013 au 24.11.2026, sans aucun jour manquant (5 076 jours par ville).
 C'est important pour le modèle, qui utilise la météo de la veille : un jour manquant
 ferait perdre aussi le jour suivant.
 
