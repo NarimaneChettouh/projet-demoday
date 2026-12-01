@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "0db7a330352e5a27f86b",
   "position": {
-    "x": 0,
-    "y": 94.35236354591369,
-    "z": 13,
-    "height": 83.7211113153882,
-    "width": 490.366509132988,
-    "tabOrder": 13
+    "x": 11.861639942081835,
+    "y": 79.0775996138789,
+    "z": 5000,
+    "height": 98.846999517348635,
+    "width": 490.28111760604918,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "slicer",
@@ -51,6 +51,34 @@
       "general": [
         {
           "properties": {}
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
         }
       ]
     },

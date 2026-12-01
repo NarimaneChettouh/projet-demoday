@@ -4,10 +4,10 @@
   "position": {
     "x": 0,
     "y": 539.53605069916841,
-    "z": 8,
+    "z": 1000,
     "height": 540.86495722798406,
     "width": 714.95171250283886,
-    "tabOrder": 8
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "barChart",
@@ -145,7 +145,7 @@
             "style": {
               "expr": {
                 "Literal": {
-                  "Value": "'solid'"
+                  "Value": "'dashed'"
                 }
               }
             },
@@ -153,9 +153,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 4,
-                      "Percent": 0
+                    "Literal": {
+                      "Value": "'#9B2C2C'"
                     }
                   }
                 }
@@ -205,6 +204,13 @@
               "expr": {
                 "Literal": {
                   "Value": "24D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
                 }
               }
             }
@@ -262,7 +268,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ligne orange: seuil OMS annuel (10 µg/m³)'"
+                  "Value": "'Pointillé rouge : seuil OMS annuel (10 µg/m³)'"
                 }
               }
             }
@@ -382,39 +388,6 @@
         "howCreated": "User"
       },
       {
-        "name": "179c152606b49fb380ce",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "public mesures_journalieres"
-                  }
-                },
-                "Property": "moyenne"
-              }
-            },
-            "Function": 1
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "11f6e3574df5d6f34c7a",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "public villes"
-              }
-            },
-            "Property": "nom_ville"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
         "name": "06f79dcf866bec258939",
         "field": {
           "Column": {
@@ -466,20 +439,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "3c9d34532816302a7394",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Mesures"
-              }
-            },
-            "Property": "Nb stations"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

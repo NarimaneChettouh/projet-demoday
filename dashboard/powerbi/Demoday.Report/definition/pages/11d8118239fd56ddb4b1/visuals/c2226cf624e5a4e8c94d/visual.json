@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "c2226cf624e5a4e8c94d",
   "position": {
-    "x": 0,
-    "y": 80,
+    "x": 29.235943633945084,
+    "y": 79.734391728941148,
     "z": 0,
-    "height": 64,
-    "width": 208,
+    "height": 87.707830901835251,
+    "width": 208.63832502406265,
     "tabOrder": 0
   },
   "visual": {
@@ -94,11 +94,51 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "16D"
                 }
               }
             },
             "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6A645B'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
@@ -114,7 +154,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "864ed839de5909dffb4d",
+        "name": "c8cb0e6190ae9cfc4ce7",
         "field": {
           "Column": {
             "Expression": {

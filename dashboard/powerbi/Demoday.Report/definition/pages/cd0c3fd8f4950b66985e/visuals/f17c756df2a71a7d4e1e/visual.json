@@ -4,10 +4,10 @@
   "position": {
     "x": 1280,
     "y": 440,
-    "z": 3002,
+    "z": 5000,
     "height": 190,
     "width": 620,
-    "tabOrder": 3002
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -104,23 +104,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "f35dfcdc0c13df6d33c6",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Mesures"
-              }
-            },
-            "Property": "Nb villes"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

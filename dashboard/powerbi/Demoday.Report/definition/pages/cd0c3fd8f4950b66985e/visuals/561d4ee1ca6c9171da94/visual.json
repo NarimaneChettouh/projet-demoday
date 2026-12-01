@@ -4,10 +4,10 @@
   "position": {
     "x": 20,
     "y": 15,
-    "z": 3005,
+    "z": 8000,
     "height": 50,
     "width": 1880,
-    "tabOrder": 3005
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "textbox",
@@ -22,7 +22,8 @@
                     "value": "Vue d'ensemble des données",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "20pt"
+                      "fontFamily": "Georgia",
+                      "fontSize": "24pt"
                     }
                   }
                 ]

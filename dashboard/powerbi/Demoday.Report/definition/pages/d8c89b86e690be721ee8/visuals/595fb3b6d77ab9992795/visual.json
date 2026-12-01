@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "595fb3b6d77ab9992795",
   "position": {
-    "x": 1438.5671641791046,
-    "y": 200.59701492537314,
-    "z": 7000,
-    "height": 424.11940298507466,
-    "width": 481.43283582089555,
-    "tabOrder": 6000
+    "x": 1438.2299182299182,
+    "y": 190.45053711720379,
+    "z": 5000,
+    "height": 434.75260541927207,
+    "width": 482.03687670354338,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -153,6 +153,55 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Suisse             France'"
+                }
+              }
+            },
+            "preferredCategoryWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            },
+            "titleFontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "23D"
+                }
+              }
+            },
+            "titleBold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleFontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "initialScrollPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'start'"
                 }
               }
             }
@@ -359,20 +408,6 @@
           ]
         },
         "howCreated": "User"
-      },
-      {
-        "name": "53f9ad2d4bb6886e5ef3",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "public mesures_journalieres"
-              }
-            },
-            "Property": "code_pays"
-          }
-        },
-        "type": "Categorical"
       }
     ],
     "filterSortOrder": "Custom"

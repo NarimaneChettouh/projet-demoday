@@ -5,6 +5,11 @@
   "displayOption": "FitToPage",
   "height": 1080,
   "width": 1920,
+  "pageBinding": {
+    "name": "15cd851a783a38ac3bb5",
+    "type": "Default",
+    "parameters": []
+  },
   "objects": {
     "outspacePane": [
       {
@@ -12,7 +17,7 @@
           "width": {
             "expr": {
               "Literal": {
-                "Value": "257L"
+                "Value": "183L"
               }
             }
           }

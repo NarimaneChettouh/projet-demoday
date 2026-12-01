@@ -3,11 +3,11 @@
   "name": "75ac23c960cc2c759f0f",
   "position": {
     "x": 0,
-    "y": 800.00000000000011,
-    "z": 8,
-    "height": 80,
-    "width": 128,
-    "tabOrder": 7
+    "y": 800.00173034704278,
+    "z": 5000,
+    "height": 79.734391728941148,
+    "width": 95.681270074729369,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "textbox",
@@ -21,7 +21,9 @@
                   {
                     "value": "NO2",
                     "textStyle": {
-                      "fontSize": "32pt"
+                      "fontWeight": "bold",
+                      "fontSize": "32pt",
+                      "color": "#6a645b"
                     }
                   }
                 ]
