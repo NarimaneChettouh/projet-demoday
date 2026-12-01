@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "6a6a08f13e67823c21dd",
   "position": {
-    "x": 18.620689655172413,
-    "y": 164.92610837438423,
-    "z": 1,
-    "height": 424.28571428571428,
-    "width": 941.67487684729065,
-    "tabOrder": 1
+    "x": 0,
+    "y": 200.59701492537314,
+    "z": 2000,
+    "height": 424.11940298507466,
+    "width": 960,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "lineChart",
@@ -269,6 +269,13 @@
                   "Value": "'center'"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
             }
           }
         }
@@ -305,20 +312,6 @@
   },
   "filterConfig": {
     "filters": [
-      {
-        "name": "f5dd4cad7846b246a49d",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Mesures"
-              }
-            },
-            "Property": "Concentration indicateur"
-          }
-        },
-        "type": "Advanced"
-      },
       {
         "name": "e5a1ce662ffd96a41f64",
         "field": {
@@ -394,7 +387,7 @@
         }
       },
       {
-        "name": "4180b6e9ac8855bf0a8c",
+        "name": "9cdf93ae29e565003f0f",
         "field": {
           "Column": {
             "Expression": {
@@ -406,6 +399,20 @@
           }
         },
         "type": "Categorical"
+      },
+      {
+        "name": "703b4e85e893345a2a69",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Mesures"
+              }
+            },
+            "Property": "Concentration indicateur"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

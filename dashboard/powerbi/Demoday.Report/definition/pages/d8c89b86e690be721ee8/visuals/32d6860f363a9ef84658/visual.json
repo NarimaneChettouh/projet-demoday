@@ -2,18 +2,18 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "32d6860f363a9ef84658",
   "position": {
-    "x": 18.086956521739129,
-    "y": 589.91304347826087,
-    "z": 4,
-    "height": 286.60869565217394,
-    "width": 941.91304347826087,
-    "tabOrder": 4
+    "x": 368.23880597014926,
+    "y": 255.04477611940297,
+    "z": 5000,
+    "height": 369.67164179104481,
+    "width": 378.26865671641792,
+    "tabOrder": 4000
   },
   "visual": {
-    "visualType": "pivotTable",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
-        "Rows": {
+        "Category": {
           "projections": [
             {
               "field": {
@@ -32,23 +32,8 @@
             }
           ]
         },
-        "Values": {
+        "Y": {
           "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Mesures"
-                    }
-                  },
-                  "Property": "Température maximale moyenne"
-                }
-              },
-              "queryRef": "_Mesures.Température maximale moyenne",
-              "nativeQueryRef": "Temp. max (°C)",
-              "displayName": "Temp. max (°C)"
-            },
             {
               "field": {
                 "Measure": {
@@ -61,53 +46,7 @@
                 }
               },
               "queryRef": "_Mesures.Vent moyen",
-              "nativeQueryRef": "Vent (m/s)",
-              "displayName": "Vent (m/s)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Mesures"
-                    }
-                  },
-                  "Property": "Précipitations moyennes"
-                }
-              },
-              "queryRef": "_Mesures.Précipitations moyennes",
-              "nativeQueryRef": "Pluie (mm)",
-              "displayName": "Pluie (mm)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Mesures"
-                    }
-                  },
-                  "Property": "Rayonnement moyen"
-                }
-              },
-              "queryRef": "_Mesures.Rayonnement moyen",
-              "nativeQueryRef": "Soleil (MJ/m²)",
-              "displayName": "Soleil (MJ/m²)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Mesures"
-                    }
-                  },
-                  "Property": "Hauteur moyenne de couche limite"
-                }
-              },
-              "queryRef": "_Mesures.Hauteur moyenne de couche limite",
-              "nativeQueryRef": "Couche limite (m)",
-              "displayName": "Couche limite (m)"
+              "nativeQueryRef": "Vent moyen"
             }
           ]
         }
@@ -122,29 +61,96 @@
                     "Entity": "_Mesures"
                   }
                 },
-                "Property": "Hauteur moyenne de couche limite"
+                "Property": "Vent moyen"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
-      "subTotals": [
+      "dataPoint": [
         {
           "properties": {
-            "rowSubtotals": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 9,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Calendrier"
+                          }
+                        },
+                        "Property": "Année"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "2020L"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "false"
                 }
               }
-            },
-            "columnSubtotals": {
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }
@@ -166,7 +172,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'La météo peut-elle expliquer cette baisse ?'"
+                  "Value": "'Vent (m/s)'"
                 }
               }
             },
@@ -186,7 +192,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Météo moyenne d''avril'"
+                  "Value": "'Moins de vent = moins de dispersion'"
                 }
               }
             },
@@ -199,10 +205,37 @@
             }
           }
         }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
   },
+  "parentGroupName": "6261bf97192586318d62",
   "filterConfig": {
     "filters": [
       {
@@ -281,21 +314,6 @@
         }
       },
       {
-        "name": "4a24c75799e69ac27437",
-        "ordinal": 1,
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Mesures"
-              }
-            },
-            "Property": "Hauteur moyenne de couche limite"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
         "name": "94f107698a9d8b19b7e4",
         "ordinal": 2,
         "field": {
@@ -351,53 +369,7 @@
         "howCreated": "User"
       },
       {
-        "name": "10d7b0fd254933fd38eb",
-        "ordinal": 3,
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Mesures"
-              }
-            },
-            "Property": "Précipitations moyennes"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "7bcaddf402654902741e",
-        "ordinal": 4,
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Mesures"
-              }
-            },
-            "Property": "Rayonnement moyen"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "d7ca5a6e6cadc8cedb0a",
-        "ordinal": 5,
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Mesures"
-              }
-            },
-            "Property": "Température maximale moyenne"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "5def11531f3a9eb0c7be",
-        "ordinal": 6,
+        "name": "81b2d44a79f79e70b7d9",
         "field": {
           "Measure": {
             "Expression": {

@@ -2,9 +2,9 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "d321244190f41cf2a2df",
   "position": {
-    "x": 18.620689655172413,
-    "y": 86.453201970443345,
-    "z": 0,
+    "x": 21.492537313432837,
+    "y": 24.358208955223883,
+    "z": 1000,
     "height": 61.182266009852214,
     "width": 246.05911330049261,
     "tabOrder": 0
@@ -130,23 +130,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "3b187b3c4a5dac439667",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "public mesures_journalieres"
-              }
-            },
-            "Property": "polluant"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

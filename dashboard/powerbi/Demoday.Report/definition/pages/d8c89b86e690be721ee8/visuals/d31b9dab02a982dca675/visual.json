@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "d31b9dab02a982dca675",
   "position": {
-    "x": 960.295566502463,
-    "y": 164.92610837438423,
-    "z": 3,
-    "height": 424.28571428571428,
-    "width": 937.6847290640394,
-    "tabOrder": 3
+    "x": 960,
+    "y": 200.59701492537314,
+    "z": 4000,
+    "height": 424.11940298507466,
+    "width": 478.56716417910451,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -162,6 +162,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'center'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
                 }
               }
             }
