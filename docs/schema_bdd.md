@@ -130,6 +130,11 @@ Les scripts créent aussi leurs tables si elles n'existent pas : l'étape 1 est 
 
 | Sujet | Remarque |
 |---|---|
-| Décalage horaire des mesures suisses | `filtre_pollution.py` retire 1 h à toutes les mesures ; à vérifier sur une station suisse |
 | Création de la vue `donnees_modele` | à faire une fois `mesures_journalieres` stabilisée |
 | Table des prédictions | à définir avec le modèle (ce qu'on prédit : le jour même ou le lendemain) |
+
+## Points vérifiés
+
+- **Décalage horaire des mesures suisses** (vérifié le 01.12.2026) : le profil horaire moyen du NO₂ des stations de trafic, en hiver et en jours ouvrés, est le même en France et en Suisse dans les fichiers bruts de l'EEA (pic du matin à 8 h, pic du soir vers 17-18 h). Les deux pays suivent donc la même convention horaire, et le décalage d'une heure appliqué par `filtre_pollution.py` vaut pour les deux.
+
+![Profil horaire du NO₂ en France et en Suisse](images/profil_no2_fr_ch.png)
