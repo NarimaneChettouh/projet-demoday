@@ -3,8 +3,7 @@
 ## Modèles
 
 Placer `modele_O3.joblib` et `modele_NO2.joblib` dans `models/` à la racine.
-Pour les essais actuels, l'API utilise aussi les fichiers dans `data/ml/` :
-pour chaque polluant, `models/` est prioritaire, puis `data/ml/` sert de repli.
+Les deux fichiers sont chargés depuis `models/` au démarrage.
 Format déjà utilisé dans `notebooks/Train.ipynb` :
 
 ```python
@@ -15,7 +14,7 @@ Utiliser les mêmes versions de Python, scikit-learn et XGBoost que pour
 l'entraînement. Les plages de versions de requirements_api.txt sont un point
 de départ : les fixer aux versions d'entraînement avant le déploiement final.
 N'utiliser que des fichiers joblib de confiance : leur chargement exécute du code.
-Un modèle absent est ignoré ; un fichier présent mais invalide bloque le démarrage.
+Un modèle absent ou invalide bloque le démarrage.
 Redémarrer le service après l'ajout ou le remplacement d'un modèle.
 
 ## Lancement local

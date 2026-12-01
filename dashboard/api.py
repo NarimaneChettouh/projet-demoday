@@ -1,4 +1,4 @@
-"""API de prédiction Demoday : lancer depuis la racine avec uvicorn work.api:app."""
+"""API Demoday : lancer depuis la racine avec uvicorn dashboard.api:app."""
 
 from contextlib import asynccontextmanager
 import logging
@@ -14,7 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field, FiniteFloat
 
 # Le chemin reste correct quel que soit le dossier depuis lequel on lance l'API.
 RACINE = Path(__file__).resolve().parents[1]
-DOSSIERS_MODELES = [RACINE / "models", RACINE / "data" / "ml"]
+DOSSIER_MODELES = RACINE / "models"
 MODELES = {}
 logger = logging.getLogger(__name__)
 
@@ -24,17 +24,7 @@ async def lifespan(app: FastAPI):
     """Charger les modèles une seule fois, au démarrage du serveur."""
     MODELES.clear()
     for polluant in ("O3", "NO2"):
-        # Chercher d'abord dans models/, puis dans le dossier temporaire data/ml/.
-        chemin = None
-        for dossier in DOSSIERS_MODELES:
-            candidat = dossier / f"modele_{polluant}.joblib"
-            if candidat.is_file():
-                chemin = candidat
-                break
-        if chemin is None:
-            logger.warning("Modèle %s absent de models/ et data/ml/.", polluant)
-            continue
-
+        chemin = DOSSIER_MODELES / f"modele_{polluant}.joblib"
         # Charger uniquement les fichiers de confiance produits par le projet.
         paquet = joblib.load(chemin)
         logger.info("Modèle %s chargé depuis %s", polluant, chemin)
