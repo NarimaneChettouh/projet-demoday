@@ -53,8 +53,6 @@ Le fichier est découpé en cellules `# %%` : dans VS Code, chaque bloc peut aus
 
 Le mode se choisit avec le réglage `MODE`, en haut du fichier (section 10.2).
 
-> **État au 26/11** : la logique des deux modes est codée (lecture sur S3, choix des jeux, fenêtre seulement en quotidien, envoi vers Neon), mais pas encore testée.
-
 | | `complet` | `quotidien` |
 |---|---|---|
 | **À quoi il sert** | remplir Neon une première fois avec tout l'historique et l'année en cours | tenir Neon à jour chaque matin |
