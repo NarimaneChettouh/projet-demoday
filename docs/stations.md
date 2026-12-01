@@ -110,7 +110,9 @@ ORDER BY s.distance_ville_km;
     FR31069, FR37041, FR37095, FR41073, FR47157, FR50227, FR50232 ;
   - 4 apparaissent seulement dans les données non vérifiées de 2026 : FR25500, FR35031, FR47131, FR50064.
     Ce sont probablement des stations ouvertes après 2023.
-- **Fichier des stations figé** : une station ouverte après 2023 n'y figurera jamais. Il faudrait une autre source
+  - Dans Neon, 17 de ces 18 stations ont des mesures (vérifié le 01.12.2026). FR25500 n'en a aucune,
+    probablement parce qu'aucun de ses jours n'a passé le filtre de `filtre_pollution.py`.
+  - **Fichier des stations figé** : une station ouverte après 2023 n'y figurera jamais. Il faudrait une autre source
   de métadonnées (par exemple le service de l'EEA, indisponible lors de la mise en place) pour les intégrer.
 - **Distance à vol d'oiseau** : le rattachement ne tient compte ni du relief ni des vallées. Une station en altitude
   peut être rattachée à une ville de plaine proche, dont la météo est différente.

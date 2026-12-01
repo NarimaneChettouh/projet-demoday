@@ -49,7 +49,7 @@ COLONNES_METEO = [
 # Variables physiquement positives ou nulles
 COLONNES_POSITIVES = ["wind_ms", "gust_ms", "pblh_m", "precip_mm", "solar_mj_m2"]
 
-# Même définition que dans sql/schema.sql
+# Même définition que dans sql/schema.sql : toute modification doit être faite aux deux endroits
 SQL_CREATION = """
 CREATE TABLE IF NOT EXISTS villes (
     ville_id       SMALLINT PRIMARY KEY,

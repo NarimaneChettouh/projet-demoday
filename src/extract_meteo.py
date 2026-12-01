@@ -44,6 +44,7 @@ JOURS_PAR_REQUETE = 7      # taille des tranches envoyées à Earth Engine (limi
 
 # Villes de France métropolitaine et de Suisse (DOM-TOM exclus volontairement :
 # climat tropical trop différent de la métropole pour un même modèle).
+# La Corse n'a pas de ville dans la liste : ses stations sont donc hors périmètre.
 VILLES = [
     {"id": 1, "country": "CH", "city": "Zürich (greater city)", "lat": 47.3744489, "lon": 8.5410422},
     {"id": 2, "country": "CH", "city": "Basel (greater city)", "lat": 47.5581077, "lon": 7.5878261},

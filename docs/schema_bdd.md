@@ -113,7 +113,10 @@ WHERE s.station_code IS NULL;
 
 ## Reconstruire la base
 
-Toutes les tables se reconstruisent à partir de S3 avec les scripts du projet, dans cet ordre :
+Toutes les tables se reconstruisent en deux temps :
+
+1. créer les tables vides en exécutant `sql/schema.sql` (éditeur SQL de Neon, ou `psql "$DATABASE_URL" -f sql/schema.sql`) ;
+2. les remplir à partir de S3 avec les scripts du projet, dans cet ordre :
 
 ```bash
 python src/load_meteo.py        # villes, meteo_journaliere
@@ -121,13 +124,12 @@ python src/maj_stations.py      # stations (a besoin de la table villes)
 python src/filtre_pollution.py  # mesures_journalieres (en mode "complet" pour tout l'historique)
 ```
 
+Les scripts créent aussi leurs tables si elles n'existent pas : l'étape 1 est donc facultative, mais elle donne la structure complète d'un coup.
+
 ## Points ouverts
 
 | Sujet | Remarque |
 |---|---|
-| Distance maximale station → ville | 20 km proposés, à appliquer dans les requêtes |
-| Types de station retenus pour le modèle | toutes, ou seulement les stations de fond |
 | Décalage horaire des mesures suisses | `filtre_pollution.py` retire 1 h à toutes les mesures ; à vérifier sur une station suisse |
 | Création de la vue `donnees_modele` | à faire une fois `mesures_journalieres` stabilisée |
-| Variable cible du modèle | `moyenne` pour le NO₂ ; pour l'O₃, `max_moyenne_glissante_8h` (indicateur de référence) ou `moyenne` |
 | Table des prédictions | à définir avec le modèle (ce qu'on prédit : le jour même ou le lendemain) |
