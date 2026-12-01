@@ -56,10 +56,11 @@ def test_s3():
 
 
 def test_neon():
-    from sqlalchemy import create_engine, text
+    from sqlalchemy import text
 
-    url = os.getenv("DATABASE_URL", "").replace("postgresql://", "postgresql+psycopg://", 1)
-    engine = create_engine(url)
+    from db_utils import connecter_db
+
+    engine = connecter_db()   # même connexion que les scripts du projet
     with engine.connect() as conn:
         nom = conn.execute(text("SELECT current_database()")).scalar()
     engine.dispose()
