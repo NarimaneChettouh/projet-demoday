@@ -185,7 +185,14 @@
             "bubbleSize": {
               "expr": {
                 "Literal": {
-                  "Value": "-9L"
+                  "Value": "-15L"
+                }
+              }
+            },
+            "markerRangeType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dataRange'"
                 }
               }
             }
@@ -218,7 +225,21 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Couleur et taille des bulles : du plus faible (jaune) au plus élevé (rouge foncé), selon les stations affichées'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
                 }
               }
             }

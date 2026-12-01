@@ -4,5 +4,87 @@
   "displayName": "Evolution de la pollution",
   "displayOption": "FitToPage",
   "height": 1080,
-  "width": 1920
+  "width": 1920,
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "188L"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "132716f1fd0294846c59",
+      "target": "5fe298be6f724aec6ab0",
+      "type": "DataFilter"
+    },
+    {
+      "source": "132716f1fd0294846c59",
+      "target": "44382f3986a4a6e513a1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "132716f1fd0294846c59",
+      "target": "10bd9913085bd4354164",
+      "type": "NoFilter"
+    },
+    {
+      "source": "132716f1fd0294846c59",
+      "target": "4605c33c4cc10c160e13",
+      "type": "DataFilter"
+    },
+    {
+      "source": "10bd9913085bd4354164",
+      "target": "132716f1fd0294846c59",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6619ce41881296e95db6",
+      "target": "132716f1fd0294846c59",
+      "type": "NoFilter"
+    },
+    {
+      "source": "132716f1fd0294846c59",
+      "target": "6619ce41881296e95db6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "0db7a330352e5a27f86b",
+      "target": "4605c33c4cc10c160e13",
+      "type": "NoFilter"
+    },
+    {
+      "source": "0db7a330352e5a27f86b",
+      "target": "5fe298be6f724aec6ab0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6619ce41881296e95db6",
+      "target": "4605c33c4cc10c160e13",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6619ce41881296e95db6",
+      "target": "5fe298be6f724aec6ab0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e07f11753991aa950b5c",
+      "target": "44382f3986a4a6e513a1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "72e515fa403e83a94aa8",
+      "target": "44382f3986a4a6e513a1",
+      "type": "NoFilter"
+    }
+  ]
 }
