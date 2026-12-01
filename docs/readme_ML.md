@@ -24,9 +24,8 @@ Répondre à la question du projet, « les données météorologiques peuvent-el
 
 | Fichier | Rôle |
 |---|---|
-| `notebooks/Train.ipynb` | Le notebook principal : lecture des données dans Neon, préparation, corrélations, entraînement des modèles bloc par bloc, graphiques, sauvegarde |
-| `notebooks/reglage_xgboost.ipynb` | Bonus : teste 7 réglages de XGBoost sur une année de validation (section 7) |
-| `src/reglage_xgboost.py` | Le même réglage, en script à lancer dans le terminal |
+| `models/Train.ipynb` | Le notebook principal : lecture des données dans Neon, préparation, corrélations, entraînement des modèles bloc par bloc, graphiques, sauvegarde |
+| `models/reglage_xgboost.ipynb` | Bonus : teste 7 réglages de XGBoost sur une année de validation (section 7) |
 
 **Prérequis**
 - Le fichier `.env` à la racine du projet contient `DATABASE_URL=...` (l'adresse de la base Neon). Elle n'est jamais écrite dans le code.
@@ -34,10 +33,9 @@ Répondre à la question du projet, « les données météorologiques peuvent-el
 
 **Lancement**
 - Notebooks : ouvrir dans VS Code ou Jupyter, puis lancer les cellules dans l'ordre (Maj + Entrée).
-- Script de réglage, depuis la racine du projet : `python src/reglage_xgboost.py`.
-- Durée indicative : quelques minutes pour lire Neon, environ 1 à 3 minutes par modèle XGBoost, 10 à 30 minutes pour le script de réglage.
+- Durée indicative : quelques minutes pour lire Neon, environ 1 à 3 minutes par modèle XGBoost, 10 à 30 minutes pour le notebook de réglage.
 
-**Sorties**, dans `data/ml/` : `resultats.csv`, `modele_O3.joblib`, `modele_NO2.joblib` et les graphiques `.png`. Le dossier `data/` est exclu de git : **chacun obtient ses résultats en lançant le notebook chez lui**, rien n'est envoyé sur GitHub.
+**Sorties**, dans `models/` : `resultats.csv`, `modele_O3.joblib`, `modele_NO2.joblib` et les graphiques `.png`. Le dossier `models/` n'est **pas** exclu de git : les modèles `.joblib` y sont partagés avec l'équipe (l'API `dashboard/api.py` les lit dans ce dossier). Relancer `Train.ipynb` remplace ces fichiers : bien vérifier avant de les committer.
 
 **À savoir avant de committer un notebook** : les sorties (tableaux, graphiques) sont enregistrées *dans* le fichier `.ipynb`. Pour envoyer un notebook propre : Clear All Outputs, puis Ctrl + S.
 
@@ -66,7 +64,7 @@ Les données sont lues dans la base Neon de l'équipe (voir [`schema_bdd.md`](sc
 | Stations avec **au moins 365 jours** de mesures pour un polluant | Trop peu de jours pour apprendre quelque chose de fiable |
 | Jointure pollution × météo sur la **ville et le jour** | On ne garde que les jours où l'on a les deux. Les deux sont des jours UTC dans Neon |
 | Jours O₃ sans `max_moyenne_glissante_8h` | Pas assez d'heures mesurées ce jour-là pour calculer le max sur 8 h : rien à prédire, jour retiré |
-| Stations sans métadonnées (18) | Écartées automatiquement par la jointure avec `stations` : on ne peut pas les localiser |
+| Stations sans métadonnées (14 sur 2013-2025) | Écartées automatiquement par la jointure avec `stations` : on ne peut pas les localiser. 18 stations n'ont pas de métadonnées, mais 17 seulement ont des mesures dans Neon (FR25500 n'en a aucune) et 3 de ces 17 n'ont que des mesures de 2026, déjà exclues par le filtre de date (voir `docs/stations.md`) |
 
 **Valeurs négatives** : de petites valeurs juste sous zéro existent (bruit des appareils quand l'air est très propre). Le script de l'équipe retire les heures trop basses (sous −2 µg/m³ pour le NO₂, −3 pour l'O₃). Les petites négatives restantes sont **gardées telles quelles**, comme décidé par l'équipe : les retirer ou les remplacer par 0 tirerait les moyennes vers le haut. Leur effet sur le modèle est négligeable (environ 0,06 % des lignes, toutes entre 0 et −3,6 µg/m³).
 
@@ -177,7 +175,7 @@ Des **valeurs de départ classiques**, choisies pour un apprentissage lent et st
 
 ### 8.1 Résultats officiels (Neon, test 2025)
 
-*À compléter avec le fichier `data/ml/resultats.csv` après le lancement de `Train.ipynb`.*
+*À compléter avec le fichier `models/resultats.csv` après le lancement de `Train.ipynb`.*
 
 | MAE en µg/m³ (R²) | O₃ | NO₂ |
 |---|---|---|
@@ -209,7 +207,7 @@ Pour vérifier le code, sur une seule année d'apprentissage. Les résultats off
 - **La pollution de la veille est la variable la plus importante** pour les deux polluants (graphique d'importance). Pour le NO₂ suivent le type « trafic », le week-end et le jour de la semaine. Pour l'O₃ suivent le soleil et la couche limite.
 - **Message pour le Demoday** : sans la veille, la météo explique déjà une bonne partie de la pollution (réponse à la question du projet). Avec la veille, on obtient un vrai outil de prévision, plus précis.
 
-### 8.4 Graphiques produits (dans `data/ml/`)
+### 8.4 Graphiques produits (dans `models/`)
 
 | Fichier | Contenu |
 |---|---|
@@ -219,7 +217,7 @@ Pour vérifier le code, sur une seule année d'apprentissage. Les résultats off
 | `evolution_precision.png` | l'erreur de v1 à v4, régression linéaire vs XGBoost vs référence naïve (slide « résultats ») |
 | `importance.png` | les 10 variables les plus utilisées par XGBoost v4 |
 | `reel_vs_predit.png` | pollution mesurée et prédite, jour par jour, sur une station en 2025 |
-| `reglage_xgboost.png` | comparaison des 7 réglages (script de réglage) |
+| `reglage_xgboost.png` | comparaison des 7 réglages (notebook `reglage_xgboost.ipynb`) |
 
 **Limite des corrélations** : elles ne voient que les liens « en ligne droite », une variable à la fois. Par exemple, `mois` paraît peu lié à l'ozone (qui monte jusqu'en juillet puis redescend), alors que XGBoost s'en sert. La vraie preuve qu'une variable aide, c'est la baisse de l'erreur entre deux versions.
 
@@ -233,13 +231,14 @@ Pour vérifier le code, sur une seule année d'apprentissage. Les résultats off
 | Rattachement station → ville | Distance à vol d'oiseau, sans tenir compte du relief | Tester un seuil plus strict (ex. 10 km) |
 | Stations rurales peu représentées | Le filtre des 20 km écarte la plupart des stations rurales (19 gardées sur 88 pour l'O₃), là où l'ozone est le plus élevé. Le modèle décrit donc la pollution en ville et autour des villes | Extraire la météo ERA5 directement à la position de chaque station au lieu de la ville la plus proche, pour garder toutes les stations |
 | O₃ peu mesuré au bord des routes | Les réseaux mesurent l'ozone surtout dans des stations de fond : près des routes, le NO des voitures le détruit (NO + O₃ → NO₂ + O₂) et la mesure serait artificiellement basse. Après le filtre des 20 km, le modèle O₃ n'a appris que sur 1 station trafic française et 12 suisses | Présenter le modèle O₃ comme un modèle de la pollution de fond ; ne pas l'utiliser pour des stations trafic |
-| Stations sans métadonnées | 18 stations écartées faute de coordonnées | Autre source de métadonnées EEA |
+| Stations sans métadonnées | 14 stations écartées faute de coordonnées (sur 18 sans métadonnées, voir `docs/stations.md`) | Autre source de métadonnées EEA |
 | Direction du vent | Non disponible dans les données météo actuelles | Ajouter les composantes du vent (u, v) à l'extraction ERA5 |
 | Confinements COVID dans l'entraînement | 2020 fait partie des années d'apprentissage. Pendant les confinements, le NO₂ a chuté sans que la météo l'explique, et le modèle n'a pas de variable « confinement ». Effet probablement faible (environ 2 mois sur 12 ans, et la pollution de la veille suit la baisse) ; l'année de test 2025 n'est pas concernée | Réentraîner sans les périodes de confinement et comparer l'erreur |
 | NO₂ et O₃ modélisés séparément | Les deux polluants sont liés chimiquement (le NO₂ des villes se forme en partie en consommant de l'ozone), mais chaque modèle ignore l'autre polluant | Ajouter le NO₂ de la veille comme variable du modèle O₃ |
 | Seuils santé | Le modèle O₃ prédit le max sur 8 h, le même indicateur que la valeur guide de l'OMS (100 µg/m³), mais on ne mesure pas encore s'il prévoit bien les **dépassements** | Compter les jours au-dessus de 100 µg/m³ bien prévus (ou ratés) en 2025 |
 | 2026 non utilisé | Données non vérifiées par l'EEA | Tester le modèle sur 2026 comme « données de production » |
-| Corse non couverte | aucune des 75 villes météo n'y est située | Ajouter Ajaccio et Bastia à la liste des villes de l'extraction météo
+| Corse non couverte | aucune des 75 villes météo n'y est située | Ajouter Ajaccio et Bastia à la liste des villes de l'extraction météo |
+
 ---
 
 ## 10. Petit glossaire

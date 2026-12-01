@@ -25,3 +25,5 @@ ipykernel
 ipywidgets
 tqdm
 s3fs
+scikit-learn
+xgboost
