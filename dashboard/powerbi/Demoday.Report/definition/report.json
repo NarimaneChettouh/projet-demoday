@@ -9,6 +9,15 @@
         "page": "2.3.1"
       },
       "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Qualit__de_l'air_FR-CH5479725142913275.json",
+      "reportVersionAtImport": {
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
     }
   },
   "filterConfig": {
@@ -88,6 +97,17 @@
           "name": "Fluent2-CY26SU11",
           "path": "BaseThemes/Fluent2-CY26SU11.json",
           "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Qualit__de_l'air_FR-CH5479725142913275.json",
+          "path": "Qualit__de_l'air_FR-CH5479725142913275.json",
+          "type": "CustomTheme"
         }
       ]
     }

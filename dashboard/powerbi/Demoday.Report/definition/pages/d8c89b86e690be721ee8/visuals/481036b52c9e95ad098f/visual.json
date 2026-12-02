@@ -3,11 +3,11 @@
   "name": "481036b52c9e95ad098f",
   "position": {
     "x": 0,
-    "y": 143.42471166491094,
+    "y": 0,
     "z": 12000,
-    "height": 369.67164179104481,
-    "width": 368.23880597014926,
-    "tabOrder": 11000
+    "height": 369.08000641333967,
+    "width": 368.28997484917886,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -367,20 +367,6 @@
           ]
         },
         "howCreated": "User"
-      },
-      {
-        "name": "923d1033fbc4d428338e",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Mesures"
-              }
-            },
-            "Property": "Température maximale moyenne"
-          }
-        },
-        "type": "Advanced"
       }
     ],
     "filterSortOrder": "Custom"

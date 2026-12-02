@@ -1,20 +1,17 @@
+# API, modeles et connexion Neon (inclut pandas et python-dotenv)
+-r api/requirements_api.txt
+
 # Donnees et fichiers Parquet
-pandas
 numpy
 pyarrow
 
 # Configuration et requetes HTTP
-python-dotenv
 requests
 
 # AWS S3 et Google Earth Engine (import ee)
 boto3
 botocore
 earthengine-api
-
-# PostgreSQL / Neon (pilote psycopg 3)
-SQLAlchemy
-psycopg[binary]
 
 # Dashboard
 streamlit
@@ -25,6 +22,8 @@ matplotlib
 plotly
 ipython
 ipykernel
+ipywidgets
+tqdm
 s3fs
 scikit-learn
 xgboost

@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "444318278d6234fd5020",
+  "name": "cb1cab43b1c0832a1c3f",
   "position": {
-    "x": 1727.3735725938009,
-    "y": 0,
-    "z": 15500,
-    "height": 54.532019704433495,
-    "width": 126.35467980295566,
-    "tabOrder": 10000
+    "x": 133.97210197210197,
+    "y": 88.00128266794934,
+    "z": 12001,
+    "height": 32.83629950296617,
+    "width": 98.508898508898511,
+    "tabOrder": 10001
   },
   "visual": {
     "visualType": "textbox",
@@ -19,9 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "France",
+                    "value": "Polluant",
                     "textStyle": {
-                      "fontSize": "14pt"
+                      "fontWeight": "bold",
+                      "fontSize": "16pt",
+                      "color": "#6a645b"
                     }
                   }
                 ]
@@ -32,6 +34,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "parentGroupName": "6261bf97192586318d62"
+  }
 }

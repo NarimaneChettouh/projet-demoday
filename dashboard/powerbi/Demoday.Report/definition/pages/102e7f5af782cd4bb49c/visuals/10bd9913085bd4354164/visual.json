@@ -4,10 +4,10 @@
   "position": {
     "x": 0,
     "y": 178.07347486130189,
-    "z": 10,
+    "z": 2000,
     "height": 361.4625758378665,
     "width": 714.95171250283886,
-    "tabOrder": 10
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "barChart",
@@ -112,7 +112,7 @@
             "displayName": {
               "expr": {
                 "Literal": {
-                  "Value": "'Seuil OMS 10 µg/m³'"
+                  "Value": "'Seuil OMS : 10 µg/m³'"
                 }
               }
             },
@@ -120,9 +120,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 4,
-                      "Percent": 0
+                    "Literal": {
+                      "Value": "'#9B2C2C'"
                     }
                   }
                 }
@@ -131,7 +130,7 @@
             "style": {
               "expr": {
                 "Literal": {
-                  "Value": "'solid'"
+                  "Value": "'dashed'"
                 }
               }
             },
@@ -160,9 +159,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 4,
-                      "Percent": 0
+                    "Literal": {
+                      "Value": "'#9B2C2C'"
                     }
                   }
                 }
@@ -172,6 +170,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'right'"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
                 }
               }
             }
@@ -309,25 +314,6 @@
         }
       },
       {
-        "name": "05646e4c662a24f45818",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "public mesures_journalieres"
-                  }
-                },
-                "Property": "moyenne"
-              }
-            },
-            "Function": 1
-          }
-        },
-        "type": "Advanced"
-      },
-      {
         "name": "5ca6bcc8a47ebbad7c39",
         "field": {
           "Column": {
@@ -379,6 +365,25 @@
             }
           ]
         }
+      },
+      {
+        "name": "51ae5aca32e9aad1057e",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "public mesures_journalieres"
+                  }
+                },
+                "Property": "moyenne"
+              }
+            },
+            "Function": 1
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

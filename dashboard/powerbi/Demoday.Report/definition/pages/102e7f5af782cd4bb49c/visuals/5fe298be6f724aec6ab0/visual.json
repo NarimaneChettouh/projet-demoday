@@ -4,10 +4,10 @@
   "position": {
     "x": 714.95171250283886,
     "y": 0,
-    "z": 1,
+    "z": 0,
     "height": 268.4391188207685,
     "width": 1205.3182216358268,
-    "tabOrder": 1
+    "tabOrder": 0
   },
   "visual": {
     "visualType": "lineChart",
@@ -49,9 +49,6 @@
               "nativeQueryRef": "polluant"
             }
           ]
-        },
-        "Tooltips": {
-          "projections": []
         },
         "Y": {
           "projections": [
@@ -146,20 +143,6 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "50cfcb3e40dc5bbeec72",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Calendrier"
-              }
-            },
-            "Property": "Année"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
         "name": "04b2b1c284d91a5b279c",
         "field": {
           "Column": {
@@ -218,20 +201,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "8d40c1e42d0fe29f04a6",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Mesures"
-              }
-            },
-            "Property": "Concentration indicateur"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

@@ -4,10 +4,10 @@
   "position": {
     "x": 1280,
     "y": 860,
-    "z": 3004,
+    "z": 7000,
     "height": 190,
     "width": 620,
-    "tabOrder": 3004
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -107,23 +107,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "031ccd41c927a0176dd7",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Mesures"
-              }
-            },
-            "Property": "Nb mesures journalières (texte)"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

@@ -83,7 +83,9 @@ def test_zenodo():
 def test_earth_engine():
     import ee
 
-    ee.Initialize(project=os.getenv("GEE_PROJECT"))
+    from extract_meteo import connecter_earth_engine
+
+    connecter_earth_engine()   # même connexion que le script (jeton local ou compte de service)
     ee.Number(1).getInfo()   # petit calcul côté Google pour vérifier que tout répond
     return f"connecté au projet « {os.getenv('GEE_PROJECT')} »"
 

@@ -4,10 +4,10 @@
   "position": {
     "x": 714.95171250283886,
     "y": 539.53605069916841,
-    "z": 11,
+    "z": 3000,
     "height": 540.86495722798406,
     "width": 714.95171250283886,
-    "tabOrder": 11
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "barChart",
@@ -121,14 +121,14 @@
                           "min": {
                             "color": {
                               "Literal": {
-                                "Value": "'#f0e199'"
+                                "Value": "'#E8B47A'"
                               }
                             }
                           },
                           "max": {
                             "color": {
                               "Literal": {
-                                "Value": "'#D64550'"
+                                "Value": "'#7E3F10'"
                               }
                             }
                           },
@@ -185,7 +185,7 @@
             "style": {
               "expr": {
                 "Literal": {
-                  "Value": "'solid'"
+                  "Value": "'dashed'"
                 }
               }
             },
@@ -207,11 +207,17 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 4,
-                      "Percent": 0
+                    "Literal": {
+                      "Value": "'#9B2C2C'"
                     }
                   }
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
                 }
               }
             }
@@ -236,14 +242,14 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Arial'"
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
                 }
               }
             },
@@ -263,7 +269,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Max. journalier sur 8 h, ordre du classement NO₂. Ligne orange : seuil OMS saison chaude (60 µg/m³)'"
+                  "Value": "'Max. journalier sur 8 h, ordre du classement NO₂. Pointillé rouge : seuil OMS saison chaude (60 µg/m³)'"
                 }
               }
             },
@@ -444,53 +450,6 @@
           ]
         },
         "howCreated": "User"
-      },
-      {
-        "name": "d4d34e7ae541de4ce111",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "public villes"
-              }
-            },
-            "Property": "nom_ville"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "0fcc95f39ccd7d46d080",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "public mesures_journalieres"
-                  }
-                },
-                "Property": "max_moyenne_glissante_8h"
-              }
-            },
-            "Function": 1
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "eca3f1601ed85236bfb0",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Mesures"
-              }
-            },
-            "Property": "NO2 pour tri"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

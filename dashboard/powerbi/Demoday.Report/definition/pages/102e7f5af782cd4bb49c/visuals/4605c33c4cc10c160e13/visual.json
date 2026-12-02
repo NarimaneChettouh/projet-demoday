@@ -4,10 +4,10 @@
   "position": {
     "x": 714.33431651203944,
     "y": 268.86383868718826,
-    "z": 12,
+    "z": 4000,
     "height": 271.09693187839986,
     "width": 1205.3182216358268,
-    "tabOrder": 12
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "lineChart",
@@ -183,34 +183,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "deaf001e368a90047555",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Mesures"
-              }
-            },
-            "Property": "Concentration indicateur"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "a31e46b93f5884e9a11f",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Calendrier"
-              }
-            },
-            "Property": "Mois"
-          }
-        },
-        "type": "Categorical"
       }
     ]
   }

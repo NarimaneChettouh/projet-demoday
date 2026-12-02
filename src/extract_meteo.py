@@ -9,19 +9,24 @@ indicateurs météo journaliers, puis envoie un fichier CSV par mois dans S3 :
 Les calculs sont faits sur les serveurs de Google, par tranches de 7 jours
 (au-delà, Earth Engine renvoie "Too many concurrent aggregations").
 
-Idempotent : un mois complet déjà présent dans S3 est sauté.
+Idempotent : un mois complet déjà présent dans S3 est sauté, s'il contient bien
+son dernier jour (sinon, il a été extrait en cours de mois et il est réextrait).
 Le mois en cours (incomplet) est toujours ré-extrait et remplacé.
 
 Prérequis :
     - un projet Google Cloud enregistré pour Earth Engine (usage non commercial) ;
     - une authentification Earth Engine faite une fois sur la machine
       (dans un notebook : ee.Authenticate(auth_mode="notebook")) ;
+    - ou, pour un lancement automatique (GitHub Actions) : GEE_SERVICE_ACCOUNT_KEY
+      dans le .env ou les secrets, avec le contenu JSON de la clé d'un compte de service ;
     - dans le .env : GEE_PROJECT=<id du projet>, plus les variables AWS (voir s3_utils.py).
 
 Lancement, depuis la racine du repo :
     python src/extract_meteo.py
 """
 
+import io
+import json
 import os
 import time
 from datetime import date, datetime, timedelta
@@ -138,17 +143,33 @@ COLONNES = [
 # ---------------------------------------------------------------------------
 
 def connecter_earth_engine():
-    """Initialise Earth Engine avec le projet Google Cloud indiqué dans le .env."""
+    """Initialise Earth Engine avec le projet Google Cloud indiqué dans le .env.
+
+    Deux modes d'authentification :
+      - GEE_SERVICE_ACCOUNT_KEY renseignée (GitHub Actions) : compte de service,
+        à partir du contenu JSON de sa clé ;
+      - sinon (PC d'un membre de l'équipe) : jeton créé une fois par ee.Authenticate.
+    """
     projet = os.getenv("GEE_PROJECT")
     if not projet:
         raise RuntimeError("GEE_PROJECT manquant dans le fichier .env")
+
+    cle = os.getenv("GEE_SERVICE_ACCOUNT_KEY")
     try:
-        ee.Initialize(project=projet)
+        if cle:
+            email = json.loads(cle)["client_email"]   # l'adresse du compte est dans la clé
+            identifiants = ee.ServiceAccountCredentials(email, key_data=cle)
+            ee.Initialize(identifiants, project=projet)
+        else:
+            ee.Initialize(project=projet)
     except Exception as erreur:
-        raise RuntimeError(
-            "Connexion à Earth Engine impossible. Authentification à refaire ? "
-            "(dans un notebook : ee.Authenticate(auth_mode=\"notebook\"))"
-        ) from erreur
+        if cle:
+            message = ("Connexion à Earth Engine impossible avec le compte de service : "
+                       "clé invalide, ou rôles manquants dans le projet Google Cloud ?")
+        else:
+            message = ("Connexion à Earth Engine impossible. Authentification à refaire ? "
+                       "(dans un notebook : ee.Authenticate(auth_mode=\"notebook\"))")
+        raise RuntimeError(message) from erreur
 
 
 # ---------------------------------------------------------------------------
@@ -266,6 +287,17 @@ def liste_des_mois(annee_debut, fin_exclue):
     return mois
 
 
+def fichier_complet(s3, bucket, cle, dernier_jour):
+    """True si le CSV mensuel déjà présent dans S3 contient le dernier jour du mois.
+
+    Un mois extrait alors qu'il était en cours reste incomplet dans S3 :
+    sans ce contrôle, il serait sauté pour toujours une fois le mois terminé.
+    """
+    objet = s3.get_object(Bucket=bucket, Key=cle)
+    dates = pd.read_csv(io.BytesIO(objet["Body"].read()), usecols=["date_utc"])["date_utc"]
+    return dates.max() == dernier_jour.isoformat()
+
+
 def extraire_mois(horaire, points, debut, fin):
     """Calcule un mois sur Earth Engine, par tranches de JOURS_PAR_REQUETE jours,
     et rapatrie le tout dans un seul DataFrame.
@@ -310,8 +342,9 @@ def main():
     for debut, fin, complet in mois:
         cle = f"{PREFIXE_S3}era5_{debut.year}_{debut.month:02d}.csv"
 
-        # Mois complet déjà dans S3 → on saute (le script peut être relancé sans tout refaire)
-        if complet and cle in deja_la:
+        # Mois complet déjà dans S3, avec son dernier jour → on saute
+        # (le script peut être relancé sans tout refaire)
+        if complet and cle in deja_la and fichier_complet(s3, bucket, cle, fin - timedelta(days=1)):
             continue
 
         for essai in range(1, NB_ESSAIS + 1):
