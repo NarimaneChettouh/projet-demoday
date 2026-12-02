@@ -27,10 +27,14 @@ Fonctionnement, pour chaque jeu de données :
 LIMITE CONNUE : un fichier VÉRIFIÉ déjà présent dans S3 n'est pas retéléchargé, même si
 l'EEA l'a modifié depuis. Pour forcer la mise à jour, mettre FORCER = True.
 
+En cas d'échec (après toutes les tentatives), le script se termine avec le code 1 :
+le workflow GitHub Actions s'arrête alors avant le chargement dans la base.
+
 Lancement, depuis la racine du repo :
     python src/extract_eea.py
 """
 
+import sys
 import time
 
 import requests
@@ -182,6 +186,8 @@ def main():
 
     if echecs:
         print(f"\n{len(echecs)} fichier(s) en échec au total : relancer le script pour les retenter.")
+        # Code de sortie 1 : signale l'échec (GitHub Actions n'exécute alors pas le chargement)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

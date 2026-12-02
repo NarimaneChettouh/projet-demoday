@@ -45,7 +45,10 @@ Avant d'écrire quoi que ce soit dans la base, le script vérifie que :
 - chaque ville a un identifiant unique, et le pays vaut FR ou CH ;
 - il n'y a aucun doublon ville/jour, et chaque ligne météo correspond à une ville connue ;
 - aucune variable météo n'est manquante ;
-- les valeurs sont plausibles : humidité entre 0 et 100 %, nuages entre 0 et 1, variables physiques positives ou nulles, température moyenne entre −50 et +50 °C.
+- les valeurs sont plausibles : humidité entre 0 et 100 %, nuages entre 0 et 1, variables physiques positives ou nulles, température moyenne entre −50 et +50 °C ;
+- chaque ville a une ligne pour **chaque jour** de la période, et toutes les villes couvrent la même période ;
+- la table ne **rétrécit** pas : si le nombre de lignes à charger est inférieur à celui déjà en base
+  (fichiers manquants dans S3), le chargement est refusé.
 
 Si un contrôle échoue, le script s'arrête avec un message qui indique lequel, **sans rien écrire** dans la base.
 

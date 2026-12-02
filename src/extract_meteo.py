@@ -10,8 +10,11 @@ Les calculs sont faits sur les serveurs de Google, par tranches de 7 jours
 (au-delà, Earth Engine renvoie "Too many concurrent aggregations").
 
 Idempotent : un mois complet déjà présent dans S3 est sauté, s'il contient bien
-son dernier jour (sinon, il a été extrait en cours de mois et il est réextrait).
+tous ses jours pour toutes les villes (sinon, il est réextrait).
 Le mois en cours (incomplet) est toujours ré-extrait et remplacé.
+
+En cas d'échec (après toutes les tentatives), le script se termine avec le code 1 :
+le workflow GitHub Actions s'arrête alors avant le chargement dans la base.
 
 Prérequis :
     - un projet Google Cloud enregistré pour Earth Engine (usage non commercial) ;
@@ -28,6 +31,7 @@ Lancement, depuis la racine du repo :
 import io
 import json
 import os
+import sys
 import time
 from datetime import date, datetime, timedelta
 
@@ -288,14 +292,16 @@ def liste_des_mois(annee_debut, fin_exclue):
 
 
 def fichier_complet(s3, bucket, cle, dernier_jour):
-    """True si le CSV mensuel déjà présent dans S3 contient le dernier jour du mois.
-
+    """True si le CSV mensuel déjà présent dans S3 est complet :
+    tous les jours du mois, pour toutes les villes.
+    
     Un mois extrait alors qu'il était en cours reste incomplet dans S3 :
     sans ce contrôle, il serait sauté pour toujours une fois le mois terminé.
     """
     objet = s3.get_object(Bucket=bucket, Key=cle)
     dates = pd.read_csv(io.BytesIO(objet["Body"].read()), usecols=["date_utc"])["date_utc"]
-    return dates.max() == dernier_jour.isoformat()
+    # Dernier jour présent, et une ligne par ville et par jour (ex. 75 × 30 pour novembre)
+    return dates.max() == dernier_jour.isoformat() and len(dates) == len(VILLES) * dernier_jour.day
 
 
 def extraire_mois(horaire, points, debut, fin):
@@ -342,7 +348,7 @@ def main():
     for debut, fin, complet in mois:
         cle = f"{PREFIXE_S3}era5_{debut.year}_{debut.month:02d}.csv"
 
-        # Mois complet déjà dans S3, avec son dernier jour → on saute
+        # Mois complet déjà dans S3, avec tous ses jours et toutes ses villes → on saute
         # (le script peut être relancé sans tout refaire)
         if complet and cle in deja_la and fichier_complet(s3, bucket, cle, fin - timedelta(days=1)):
             continue
@@ -365,6 +371,8 @@ def main():
         print("  Échec :", cle)
     if echecs:
         print("Relancer le script pour retenter les mois en échec.")
+        # Code de sortie 1 : signale l'échec (GitHub Actions n'exécute alors pas le chargement)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

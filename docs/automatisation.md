@@ -19,6 +19,9 @@ flowchart LR
 - **Quand** : chaque jour à 5 h UTC (6 h à Genève en hiver, 7 h en été).
   GitHub peut retarder le lancement de quelques minutes aux heures chargées.
 - **Deux tâches indépendantes**, lancées en parallèle : si l'une échoue, l'autre continue.
+- **En cas d'échec d'une extraction** (fichier ou mois impossible à récupérer après 3 tentatives),
+  le script se termine en erreur : GitHub arrête la tâche **avant** le chargement, et la base
+  garde les données de la veille. Le lancement suivant retente automatiquement.
 - **Durée** (premier lancement, 02.12.2026) : environ 20 minutes pour la pollution,
   5 minutes pour la météo.
 
@@ -73,6 +76,9 @@ l'authentification `ee.Authenticate` faite une fois sur la machine
   par défaut (`main`).
 - **Python 3.10** : la bibliothèque Google affiche un avertissement (fin des mises à jour
   pour Python 3.10). Sans effet aujourd'hui ; passer à Python 3.11 le ferait disparaître.
+- **Adresses de téléchargement EEA** : le script télécharge les adresses renvoyées par l'API de l'EEA
+  sans vérifier le serveur. Risque faible (API officielle, en https) ; une liste de serveurs
+  autorisés serait une amélioration possible.
 
 ## Après le projet
 
