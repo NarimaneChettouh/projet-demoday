@@ -13,6 +13,8 @@ Les données météorologiques peuvent elles avoir un rôle prédictif ?
 - Métadonnées des stations de mesure :
     [Zenodo – EEA Air Quality In-Situ Measurement Station Data](https://zenodo.org/records/17085064)
 
+NB: Toutes les sources de données utilisées pour ce projet sont sous licence CC-BY-4.0
+
 # Documentation
 - [Extraction des données](docs/extraction.md) : sources, mode d'emploi des scripts, limites connues
 - [Dictionnaire de données ERA5](docs/dictionnaire_donnees_era5.md)
