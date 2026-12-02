@@ -1,0 +1,24 @@
+relationship f6b17246-8295-464f-b50b-bd7808680380
+	fromColumn: 'public meteo_journaliere'.ville_id
+	toColumn: 'public villes'.ville_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship d28b17bc-3e62-47df-87d7-59f8daa03823
+	fromColumn: 'public stations'.ville_id
+	toColumn: 'public villes'.ville_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship ace6c9a2-08f7-896f-b6b8-64b6c050d89f
+	fromColumn: 'public mesures_journalieres'.station_code
+	toColumn: 'public stations'.station_code
+
+relationship 1141af5e-63e9-11f4-4883-868511685685
+	fromColumn: 'public mesures_journalieres'.date
+	toColumn: Calendrier.Date
+
+relationship 58e3ccc7-690a-4bf5-50da-7abfeb18d9ea
+	fromColumn: 'public meteo_journaliere'.date_utc
+	toColumn: Calendrier.Date
+

@@ -1,0 +1,126 @@
+table Calendrier
+	lineageTag: 229dc3fb-9665-4a08-a9e7-bc4f28dad0bf
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: d mmm yyyy
+		lineageTag: a1b24d47-b517-4bef-9f4f-46bbe08cce1a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Année
+		formatString: 0
+		lineageTag: 9e8f70ce-47d2-4b1b-ba60-f91f76bc524e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Année]
+
+		annotation SummarizationSetBy = User
+
+	column 'N° trimestre'
+		formatString: 0
+		lineageTag: ac1e7d52-db82-42b7-8028-2e959d494c5b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [N° trimestre]
+
+		annotation SummarizationSetBy = User
+
+	column Trimestre
+		lineageTag: 88cfcd78-65c1-49b1-877d-2fcbf22777a6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'N° mois'
+		formatString: 0
+		lineageTag: 905ab9ea-e9b3-4c9f-a629-22b6d9e44395
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [N° mois]
+
+		annotation SummarizationSetBy = User
+
+	column Mois
+		lineageTag: 74a95e1c-1d57-4052-ae8d-87d52957ee46
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mois]
+		sortByColumn: 'N° mois'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'N° saison'
+		formatString: 0
+		lineageTag: fb81034a-2838-44bf-87ce-0f4cd3746fed
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [N° saison]
+
+		annotation SummarizationSetBy = User
+
+	column Saison
+		lineageTag: f29b0153-631d-4f84-ad59-4600ac41ad33
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Saison]
+		sortByColumn: 'N° saison'
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Hiérarchie Date'
+		lineageTag: c2ca90be-a182-4676-b74e-d6197258acae
+
+		level Année
+			lineageTag: 8989f7ea-f0bb-489a-9434-49d0ae5048eb
+			column: Année
+
+		level Trimestre
+			lineageTag: 4bf1518e-0f1c-44c7-ac85-be17b59ccbf8
+			column: Trimestre
+
+		level Mois
+			lineageTag: 9180ac08-8faf-4b15-9dd1-918827e52548
+			column: Mois
+
+		level Date
+			lineageTag: 490ff8e3-2f77-463d-b612-9cc856f1a306
+			column: Date
+
+	partition Calendrier = calculated
+		mode: import
+		source =
+				
+				VAR debut = DATE(YEAR(MIN(MIN('public mesures_journalieres'[date]),
+				                          MIN('public meteo_journaliere'[date_utc]))), 1, 1)
+				VAR fin   = DATE(YEAR(TODAY()) + 1, 12, 31)
+				RETURN
+				ADDCOLUMNS(
+				    CALENDAR(debut, fin),
+				    "Année",       YEAR([Date]),
+				    "N° trimestre", QUARTER([Date]),
+				    "Trimestre",   "T" & QUARTER([Date]),
+				    "N° mois",     MONTH([Date]),
+				    "Mois",        FORMAT([Date], "mmmm", "fr-FR"),
+				    "N° saison",   SWITCH(TRUE(),
+				                       MONTH([Date]) IN {12, 1, 2}, 1,
+				                       MONTH([Date]) IN {3, 4, 5},  2,
+				                       MONTH([Date]) IN {6, 7, 8},  3,
+				                       4),
+				    "Saison",      SWITCH(TRUE(),
+				                       MONTH([Date]) IN {12, 1, 2}, "Hiver",
+				                       MONTH([Date]) IN {3, 4, 5},  "Printemps",
+				                       MONTH([Date]) IN {6, 7, 8},  "Été",
+				                       "Automne")
+				)
+
+	annotation PBI_Id = d2cbe72f4ade4553b336d046084a1302
+

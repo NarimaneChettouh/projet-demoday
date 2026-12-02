@@ -1,0 +1,91 @@
+table 'public stations'
+	lineageTag: 6ded8cd2-e998-43a7-80b7-7f7690323645
+
+	column station_code
+		dataType: string
+		lineageTag: 3db7bdc5-951c-4575-9920-9d9da94b3522
+		summarizeBy: none
+		sourceColumn: station_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column code_pays
+		dataType: string
+		lineageTag: bd26a9db-7133-4726-b9f8-ca709cdc66b6
+		summarizeBy: none
+		sourceColumn: code_pays
+
+		annotation SummarizationSetBy = Automatic
+
+	column type_station
+		dataType: string
+		lineageTag: 0b110204-c8e8-4a97-955c-65b73ec5ed5c
+		summarizeBy: none
+		sourceColumn: type_station
+
+		annotation SummarizationSetBy = Automatic
+
+	column zone
+		dataType: string
+		lineageTag: 421bea16-409c-4d6c-98a3-403bf0a4d538
+		summarizeBy: none
+		sourceColumn: zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: double
+		lineageTag: 76352399-08ee-485a-a515-68382b1ef8dc
+		summarizeBy: sum
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column longitude
+		dataType: double
+		lineageTag: 5effa12e-fa39-4795-b2c3-9b6fb8aca279
+		summarizeBy: sum
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ville_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d4d688fa-ea08-4328-9faf-bee07cf61dd1
+		summarizeBy: none
+		sourceColumn: ville_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column distance_ville_km
+		dataType: double
+		lineageTag: 3fe27271-7969-4c01-9e17-e4eb214bb9c1
+		summarizeBy: sum
+		sourceColumn: distance_ville_km
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nom_ville = RELATED('public villes'[nom_ville])
+		lineageTag: 4ba23f2b-d1e3-4aaf-a105-b83c39bac35f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public stations' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("ep-holy-meadow-bhl3vrmg.c-10.eu-central-1.aws.neon.tech", "neondb"),
+				  #"Navigation 1" = Source{[Schema = "public", Item = "stations"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

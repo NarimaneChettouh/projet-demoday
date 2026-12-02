@@ -1,0 +1,17 @@
+.git
+.env
+.env.*
+.aws
+.codex
+.agents
+**/__pycache__
+**/*.pyc
+**/.ipynb_checkpoints
+data
+work
+notebooks
+dashboard
+docs
+sql
+src
+**/*.ipynb

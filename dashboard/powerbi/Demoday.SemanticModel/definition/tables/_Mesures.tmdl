@@ -1,0 +1,177 @@
+table _Mesures
+	lineageTag: fda6b54f-8515-4b7b-9be0-f42d8866ad17
+
+	measure 'Nb stations' = DISTINCTCOUNT('public mesures_journalieres'[station_code])
+		formatString: 0
+		lineageTag: 4edbc6b6-419a-4b0a-acfd-3c72522cff9f
+
+	measure 'Concentration indicateur' =
+			
+			VAR polluant = SELECTEDVALUE('public mesures_journalieres'[polluant])
+			RETURN
+			SWITCH(
+			    polluant,
+			    "O3",  AVERAGE('public mesures_journalieres'[max_moyenne_glissante_8h]),
+			    "NO2", AVERAGE('public mesures_journalieres'[moyenne])
+			)
+		formatString: 0.0
+		lineageTag: aab20b82-a9a6-4b2d-b8a4-4963980fbf4a
+
+	measure 'Titre carte' =
+			
+			IF(
+			    SELECTEDVALUE('public mesures_journalieres'[polluant]) = "O3",
+			    "O₃ : moyenne du maximum journalier sur 8 h glissantes, par station (µg/m³)",
+			    "NO₂ : concentration moyenne journalière, par station (µg/m³)"
+			)
+		lineageTag: 793fcc9d-6bff-4484-a9d5-adf614691d39
+
+	measure 'Nb stations réseau' =
+			
+			CALCULATE(
+			    [Nb stations],
+			    REMOVEFILTERS('public stations'[distance_ville_km]),
+			    'public stations'[latitude] >= 41 && 'public stations'[latitude] <= 52,
+			    'public stations'[longitude] >= -6 && 'public stations'[longitude] <= 11
+			)
+		formatString: 0
+		lineageTag: 9f502fe9-d731-43d0-b6b5-992e3e5db240
+
+	measure 'Part stations retenues' = DIVIDE([Nb stations], [Nb stations réseau])
+		formatString: 0%;-0%;0%
+		lineageTag: cf42d05b-7722-458c-a655-32753291d73c
+
+	measure 'Texte périmètre' =
+			
+			FORMAT([Nb stations], "0") & " stations retenues sur "
+			    & FORMAT([Nb stations réseau], "0")
+			    & " (" & FORMAT([Part stations retenues], "0%") & "), à moins de 20 km d'une ville météo"
+		lineageTag: 43c48a42-2ae6-4c0d-bf41-4bc720c0a18f
+
+	measure 'Nb villes' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('public stations'[ville_id]),
+			    'public mesures_journalieres'
+			)
+		formatString: 0
+		lineageTag: 4e4835cc-9da0-4e5d-8986-2434f6f2b187
+
+	measure Période =
+			
+			YEAR(MIN('public mesures_journalieres'[date])) & " – "
+			    & YEAR(MAX('public mesures_journalieres'[date]))
+		lineageTag: 6ec48434-6f1b-4fec-9f00-42b88445b84c
+
+	measure 'Nb mesures journalières' = COUNTROWS('public mesures_journalieres')
+		formatString: 0
+		lineageTag: 27901f14-4ec8-45b6-8ec7-e9bf41cf0db6
+
+	measure 'Température moyenne' =
+			
+			AVERAGE('public meteo_journaliere'[temp_c])
+		displayFolder: Météo
+		lineageTag: f0ef7a5c-0b00-4504-8706-fa820006e945
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Vent moyen' =
+			
+			AVERAGE('public meteo_journaliere'[wind_ms])
+		displayFolder: Météo
+		lineageTag: b3501d7c-dc34-402a-b496-55e836825d0a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Humidité moyenne' =
+			
+			AVERAGE('public meteo_journaliere'[rh_pct])
+		displayFolder: Météo
+		lineageTag: 932c7bfb-70f6-4a04-aa1d-4520fbdadcb3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Précipitations moyennes' =
+			
+			AVERAGE('public meteo_journaliere'[precip_mm])
+		displayFolder: Météo
+		lineageTag: b45d6b85-760c-4bbb-bbca-b92884e60fd4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Rayonnement moyen' =
+			
+			AVERAGE('public meteo_journaliere'[solar_mj_m2])
+		displayFolder: Météo
+		lineageTag: 355ca24a-3968-4b95-8aeb-c3a6c8e02623
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Couverture nuageuse moyenne' =
+			
+			AVERAGE('public meteo_journaliere'[cloud_fraction])
+		displayFolder: Météo
+		lineageTag: 2153a123-8da6-477e-90ef-2e8846b1b226
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Rafales moyennes' =
+			
+			AVERAGE('public meteo_journaliere'[gust_ms])
+		displayFolder: Météo
+		lineageTag: b050c4c8-051c-4f0e-82a3-388bde7f4ee7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Pression atmosphérique moyenne' =
+			
+			AVERAGE('public meteo_journaliere'[mslp_hpa])
+		displayFolder: Météo
+		lineageTag: 2c47c591-2445-4969-8477-3a207ecf7bf5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Hauteur moyenne de couche limite' =
+			
+			AVERAGE('public meteo_journaliere'[pblh_m])
+		displayFolder: Météo
+		lineageTag: b24289ce-fa69-4f7e-96a0-f987c45abf8b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Température maximale moyenne' =
+			
+			AVERAGE('public meteo_journaliere'[temp_max_c])
+		displayFolder: Météo
+		lineageTag: 5d9724bb-1ea4-4af5-ab13-0d0478930157
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Nb mesures journalières (texte)' = FORMAT([Nb mesures journalières], "#,0")
+		lineageTag: 16f56a77-d97c-4e71-b31e-0feddadb9bbf
+
+	measure 'NO2 pour tri' = CALCULATE([Concentration indicateur], 'public mesures_journalieres'[polluant] = "NO2")
+		formatString: 0.0
+		lineageTag: 9930f88a-7eae-410f-bdf5-06084e33a660
+
+	measure 'Baisse avril 2020 %' =
+			
+			VAR reference = CALCULATE([Concentration indicateur], REMOVEFILTERS('Calendrier'),
+			    'Calendrier'[Année] IN {2017, 2018, 2019}, 'Calendrier'[N° mois] = 4)
+			VAR annee2020 = CALCULATE([Concentration indicateur], REMOVEFILTERS('Calendrier'),
+			    'Calendrier'[Année] = 2020, 'Calendrier'[N° mois] = 4)
+			RETURN DIVIDE(annee2020 - reference, reference)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 96fd4683-3e86-4250-8009-d2448a87a721
+
+	partition _Mesures = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Colonne 1" = _t]),
+				    #"Colonnes supprimées" = Table.RemoveColumns(Source,{"Colonne 1"})
+				in
+				  #"Colonnes supprimées"
+
+	annotation PBI_ResultType = Table
+

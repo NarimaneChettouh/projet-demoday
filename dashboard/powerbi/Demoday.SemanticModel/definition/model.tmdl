@@ -1,0 +1,25 @@
+model Model
+	culture: fr-CH
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-CH
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["public mesures_journalieres","public meteo_journaliere","public stations","public villes","_Mesures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'public mesures_journalieres'
+ref table 'public meteo_journaliere'
+ref table 'public stations'
+ref table 'public villes'
+ref table Calendrier
+ref table _Mesures
+ref table 'Variable météo'
+
+ref cultureInfo fr-CH
+

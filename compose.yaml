@@ -1,0 +1,8 @@
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      # Compose lit le .env local ; seule cette variable est transmise a l'API.
+      DATABASE_URL: ${DATABASE_URL:-}
