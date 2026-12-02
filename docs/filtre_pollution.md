@@ -702,7 +702,7 @@ JEUX_PAR_MODE = {
 
 ## 11. Lien avec la suite du pipeline
 
-Les jointures avec les stations et la météo, le chargement de la météo dans Neon et la préparation des données du modèle ne font pas partie de ce script. Voir `docs/stations.md` (table des stations), `docs/chargement_meteo.md` (météo) et `docs/schema_bdd.md` (tables, liens et vue `donnees_modele`). Cette section ne garde que ce qui touche `filtre_pollution.py`.
+Les jointures avec les stations et la météo, le chargement de la météo dans Neon et la préparation des données du modèle ne font pas partie de ce script. Voir `docs/stations.md` (table des stations), `docs/chargement_meteo.md` (météo) et `docs/schema_bdd.md` (tables et liens). Cette section ne garde que ce qui touche `filtre_pollution.py`.
 
 ### 11.1 Définition du jour : UTC, comme la météo (fait le 27/11)
 
