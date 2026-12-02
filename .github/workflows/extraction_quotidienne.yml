@@ -9,8 +9,6 @@ on:
   schedule:
     - cron: "0 5 * * *"
   workflow_dispatch:
-  push:                                  # TEMPORAIRE : pour tester sur la branche, à retirer avant la PR
-    branches: [github-actions-quotidien]
 
 # Un seul lancement à la fois : si le précédent tourne encore, le nouveau attend
 concurrency:
@@ -24,6 +22,7 @@ env:
   AWS_DEFAULT_REGION: ${{ secrets.AWS_DEFAULT_REGION }}
   S3_BUCKET: ${{ secrets.S3_BUCKET }}
   DATABASE_URL: ${{ secrets.DATABASE_URL }}
+  PYTHONUNBUFFERED: "1"   # affiche les messages des scripts en direct dans le journal GitHub
 
 jobs:
   pollution:
