@@ -76,6 +76,9 @@ l'authentification `ee.Authenticate` faite une fois sur la machine
   par défaut (`main`).
 - **Python 3.10** : la bibliothèque Google affiche un avertissement (fin des mises à jour
   pour Python 3.10). Sans effet aujourd'hui ; passer à Python 3.11 le ferait disparaître.
+- **Adresses de téléchargement EEA** : le script télécharge les adresses renvoyées par l'API de l'EEA
+  sans vérifier le serveur. Risque faible (API officielle, en https) ; une liste de serveurs
+  autorisés serait une amélioration possible.
 
 ## Après le projet
 
