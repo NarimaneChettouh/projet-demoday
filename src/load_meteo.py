@@ -9,7 +9,8 @@ Sortie  : deux tables PostgreSQL
 Étapes :
   1. lecture de tous les CSV météo depuis S3 ;
   2. nettoyage (règles ci-dessous), avec un rapport de ce qui a été écarté ou corrigé ;
-  3. contrôles de qualité avant chargement ;
+  3. contrôles de qualité avant chargement, dont la couverture : chaque ville a une ligne
+     pour chaque jour de la période, et la table ne doit pas rétrécir (sinon, chargement refusé) ;
   4. chargement dans la base, dans une seule transaction :
        - villes            : insérées ou mises à jour (UPSERT) ;
        - meteo_journaliere : la table est vidée puis entièrement rechargée.
@@ -171,20 +172,37 @@ def separer_tables(df):
 # 3. Contrôles de qualité
 # ---------------------------------------------------------------------------
 
+def verifier(condition, message):
+    """Lève une erreur si la condition est fausse.
+
+    Remplace assert, qui est ignoré quand Python est lancé avec l'option -O.
+    """
+    if not condition:
+        raise ValueError(f"Contrôle échoué : {message}")
+
+
 def controler(villes, meteo):
     """Vérifie les données avant chargement. Lève une erreur si un contrôle échoue."""
-    assert villes["ville_id"].is_unique, "identifiant de ville en double"
-    assert set(villes["code_pays"]) <= {"FR", "CH"}, "code pays inattendu"
-    assert not meteo.duplicated(subset=["ville_id", "date_utc"]).any(), "doublon ville/jour"
-    assert set(meteo["ville_id"]) <= set(villes["ville_id"]), "ville inconnue dans la météo"
-    assert meteo[COLONNES_METEO].notna().all().all(), "valeur manquante"
-    assert meteo["rh_pct"].between(0, 100).all(), "humidité hors [0, 100]"
-    assert meteo["cloud_fraction"].between(0, 1).all(), "couverture nuageuse hors [0, 1]"
-    assert (meteo[COLONNES_POSITIVES] >= 0).all().all(), "valeur négative"
-    assert meteo["temp_c"].between(-50, 50).all(), "température moyenne hors [-50, 50] °C"
+    verifier(villes["ville_id"].is_unique, "identifiant de ville en double")
+    verifier(set(villes["code_pays"]) <= {"FR", "CH"}, "code pays inattendu")
+    verifier(not meteo.duplicated(subset=["ville_id", "date_utc"]).any(), "doublon ville/jour")
+    verifier(set(meteo["ville_id"]) <= set(villes["ville_id"]), "ville inconnue dans la météo")
+    verifier(meteo[COLONNES_METEO].notna().all().all(), "valeur manquante")
+    verifier(meteo["rh_pct"].between(0, 100).all(), "humidité hors [0, 100]")
+    verifier(meteo["cloud_fraction"].between(0, 1).all(), "couverture nuageuse hors [0, 1]")
+    verifier((meteo[COLONNES_POSITIVES] >= 0).all().all(), "valeur négative")
+    verifier(meteo["temp_c"].between(-50, 50).all(), "température moyenne hors [-50, 50] °C")
+
+    # Couverture : aucune ville ni aucun jour ne doit manquer avant de remplacer la table
+    par_ville = meteo.groupby("ville_id")["date_utc"].agg(["min", "max", "count"])
+    verifier(par_ville["min"].nunique() == 1 and par_ville["max"].nunique() == 1,
+             "les villes ne couvrent pas toutes la même période")
+    jours_attendus = par_ville.apply(lambda v: (v["max"] - v["min"]).days + 1, axis=1)
+    verifier((par_ville["count"] == jours_attendus).all(),
+             "jour(s) manquant(s) pour au moins une ville")
 
     print(f"Contrôles OK : {len(villes)} villes, {len(meteo)} lignes météo, "
-          f"du {meteo['date_utc'].min()} au {meteo['date_utc'].max()}")
+          f"du {meteo['date_utc'].min()} au {meteo['date_utc'].max()}, sans jour manquant")
 
 
 # ---------------------------------------------------------------------------
@@ -201,6 +219,12 @@ def charger(villes, meteo):
         for instruction in SQL_CREATION.split(";"):
             if instruction.strip():
                 conn.execute(text(instruction))
+
+        # Garde-fou : la table ne doit jamais rétrécir (sinon, des fichiers manquent dans S3)
+        avant = conn.execute(text("SELECT COUNT(*) FROM meteo_journaliere")).scalar()
+        if len(meteo) < avant:
+            raise RuntimeError(f"{len(meteo)} lignes à charger, mais {avant} déjà en base : "
+                               "fichiers manquants dans S3 ? Chargement annulé.")
 
         conn.execute(text(SQL_UPSERT_VILLE), villes.to_dict(orient="records"))
         print(f"villes : {len(villes)} villes insérées ou mises à jour")
