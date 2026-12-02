@@ -1,12 +1,12 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "e4f50c27759859847071",
+  "name": "3e85bb5ea14829fa5edb",
   "position": {
-    "x": 1602.0880913539968,
-    "y": 570.04893964110931,
-    "z": 10000,
-    "height": 54.532019704433495,
-    "width": 126.35467980295566,
+    "x": 11.861639942081835,
+    "y": 47.44655976832734,
+    "z": 9000,
+    "height": 31.631039845551562,
+    "width": 421.7471979406875,
     "tabOrder": 9000
   },
   "visual": {
@@ -19,9 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Suisse",
+                    "value": "Par ville et par polluant de 2013 à 2026",
                     "textStyle": {
-                      "fontSize": "14pt"
+                      "fontWeight": "bold",
+                      "fontSize": "16pt",
+                      "color": "#6a645b"
                     }
                   }
                 ]

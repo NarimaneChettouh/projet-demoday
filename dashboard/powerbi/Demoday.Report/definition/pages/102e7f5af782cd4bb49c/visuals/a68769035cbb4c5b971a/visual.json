@@ -4,10 +4,10 @@
   "position": {
     "x": 1429.9865930176436,
     "y": 730.14983643481526,
-    "z": 16,
+    "z": 8000,
     "height": 349.25939829463181,
     "width": 488.96315761248457,
-    "tabOrder": 16
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "lineChart",
@@ -104,7 +104,7 @@
             "displayName": {
               "expr": {
                 "Literal": {
-                  "Value": "'Seuil OMS (10 µg/m³)'"
+                  "Value": "'Seuil OMS : 10 µg/m³'"
                 }
               }
             },
@@ -119,9 +119,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 4,
-                      "Percent": 0
+                    "Literal": {
+                      "Value": "'#9B2C2C'"
                     }
                   }
                 }
@@ -137,7 +136,7 @@
             "style": {
               "expr": {
                 "Literal": {
-                  "Value": "'solid'"
+                  "Value": "'dashed'"
                 }
               }
             },
@@ -159,11 +158,17 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 4,
-                      "Percent": 0
+                    "Literal": {
+                      "Value": "'#9B2C2C'"
                     }
                   }
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
                 }
               }
             }
@@ -206,34 +211,6 @@
   },
   "filterConfig": {
     "filters": [
-      {
-        "name": "71a5cae70336a39cfb35",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Calendrier"
-              }
-            },
-            "Property": "Année"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "ca0646e43b1b85ee8024",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Mesures"
-              }
-            },
-            "Property": "Concentration indicateur"
-          }
-        },
-        "type": "Advanced"
-      },
       {
         "name": "bde27a413187f82c805f",
         "field": {

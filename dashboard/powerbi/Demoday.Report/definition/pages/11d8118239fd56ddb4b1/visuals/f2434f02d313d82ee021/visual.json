@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "bbfc02befb66678e7563",
+  "name": "f2434f02d313d82ee021",
   "position": {
-    "x": 0,
-    "y": 57.45456241117968,
-    "z": 4500,
-    "height": 455.64179104477614,
-    "width": 1920,
-    "tabOrder": 15000
+    "x": 15.761423761423762,
+    "y": 39.403559403559406,
+    "z": 7001,
+    "height": 25.006908518363808,
+    "width": 64.49150091578035,
+    "tabOrder": 7001
   },
   "visual": {
     "visualType": "shape",
@@ -18,14 +18,7 @@
             "tileShape": {
               "expr": {
                 "Literal": {
-                  "Value": "'rectangle'"
-                }
-              }
-            },
-            "roundEdge": {
-              "expr": {
-                "Literal": {
-                  "Value": "2L"
+                  "Value": "'line'"
                 }
               }
             }
@@ -45,48 +38,22 @@
           }
         }
       ],
-      "fill": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        },
-        {
-          "properties": {
-            "fillColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 0,
-                      "Percent": 0
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "default"
-          }
-        }
-      ],
       "outline": [
         {
           "properties": {
+            "weight": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
             "lineColor": {
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 0,
-                      "Percent": -0.1
+                    "Literal": {
+                      "Value": "'#1F5F7A'"
                     }
                   }
                 }
@@ -101,6 +68,5 @@
     },
     "drillFilterOtherVisuals": true
   },
-  "parentGroupName": "6261bf97192586318d62",
   "howCreated": "InsertVisualButton"
 }

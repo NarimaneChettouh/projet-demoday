@@ -4,10 +4,10 @@
   "position": {
     "x": 1280,
     "y": 230,
-    "z": 3001,
+    "z": 4000,
     "height": 190,
     "width": 620,
-    "tabOrder": 3001
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -143,23 +143,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "761665f56219baf41ce0",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Mesures"
-              }
-            },
-            "Property": "Nb stations"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

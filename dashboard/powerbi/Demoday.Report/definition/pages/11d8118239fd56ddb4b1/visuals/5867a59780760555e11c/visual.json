@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "5867a59780760555e11c",
   "position": {
-    "x": 0,
-    "y": 320,
-    "z": 9,
-    "height": 80,
-    "width": 128,
-    "tabOrder": 8
+    "x": 15.946878345788228,
+    "y": 320.26647344458024,
+    "z": 6000,
+    "height": 79.734391728941148,
+    "width": 79.734391728941148,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "textbox",
@@ -21,7 +21,9 @@
                   {
                     "value": "O3",
                     "textStyle": {
-                      "fontSize": "32pt"
+                      "fontWeight": "bold",
+                      "fontSize": "32pt",
+                      "color": "#6a645b"
                     }
                   }
                 ]

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "32d6860f363a9ef84658",
   "position": {
-    "x": 368.23880597014926,
-    "y": 143.42471166491094,
+    "x": 368.28997484917886,
+    "y": 0,
     "z": 5000,
-    "height": 369.67164179104481,
-    "width": 378.26865671641792,
-    "tabOrder": 4000
+    "height": 369.08000641333967,
+    "width": 378.32121930032378,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -367,20 +367,6 @@
           ]
         },
         "howCreated": "User"
-      },
-      {
-        "name": "81b2d44a79f79e70b7d9",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Mesures"
-              }
-            },
-            "Property": "Vent moyen"
-          }
-        },
-        "type": "Advanced"
       }
     ],
     "filterSortOrder": "Custom"
