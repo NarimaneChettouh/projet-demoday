@@ -17,6 +17,8 @@ Prérequis :
     - un projet Google Cloud enregistré pour Earth Engine (usage non commercial) ;
     - une authentification Earth Engine faite une fois sur la machine
       (dans un notebook : ee.Authenticate(auth_mode="notebook")) ;
+    - ou, pour un lancement automatique (GitHub Actions) : GEE_SERVICE_ACCOUNT_KEY
+      dans le .env ou les secrets, avec le contenu JSON de la clé d'un compte de service ;
     - dans le .env : GEE_PROJECT=<id du projet>, plus les variables AWS (voir s3_utils.py).
 
 Lancement, depuis la racine du repo :
@@ -24,6 +26,7 @@ Lancement, depuis la racine du repo :
 """
 
 import io
+import json
 import os
 import time
 from datetime import date, datetime, timedelta
@@ -140,17 +143,33 @@ COLONNES = [
 # ---------------------------------------------------------------------------
 
 def connecter_earth_engine():
-    """Initialise Earth Engine avec le projet Google Cloud indiqué dans le .env."""
+    """Initialise Earth Engine avec le projet Google Cloud indiqué dans le .env.
+
+    Deux modes d'authentification :
+      - GEE_SERVICE_ACCOUNT_KEY renseignée (GitHub Actions) : compte de service,
+        à partir du contenu JSON de sa clé ;
+      - sinon (PC d'un membre de l'équipe) : jeton créé une fois par ee.Authenticate.
+    """
     projet = os.getenv("GEE_PROJECT")
     if not projet:
         raise RuntimeError("GEE_PROJECT manquant dans le fichier .env")
+
+    cle = os.getenv("GEE_SERVICE_ACCOUNT_KEY")
     try:
-        ee.Initialize(project=projet)
+        if cle:
+            email = json.loads(cle)["client_email"]   # l'adresse du compte est dans la clé
+            identifiants = ee.ServiceAccountCredentials(email, key_data=cle)
+            ee.Initialize(identifiants, project=projet)
+        else:
+            ee.Initialize(project=projet)
     except Exception as erreur:
-        raise RuntimeError(
-            "Connexion à Earth Engine impossible. Authentification à refaire ? "
-            "(dans un notebook : ee.Authenticate(auth_mode=\"notebook\"))"
-        ) from erreur
+        if cle:
+            message = ("Connexion à Earth Engine impossible avec le compte de service : "
+                       "clé invalide, ou rôles manquants dans le projet Google Cloud ?")
+        else:
+            message = ("Connexion à Earth Engine impossible. Authentification à refaire ? "
+                       "(dans un notebook : ee.Authenticate(auth_mode=\"notebook\"))")
+        raise RuntimeError(message) from erreur
 
 
 # ---------------------------------------------------------------------------
