@@ -4,10 +4,10 @@
   "position": {
     "x": 1429.9865930176436,
     "y": 539.04563736794125,
-    "z": 14,
+    "z": 6000,
     "height": 191.10419906687403,
     "width": 243.82259880945995,
-    "tabOrder": 14
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -159,20 +159,6 @@
   },
   "filterConfig": {
     "filters": [
-      {
-        "name": "883fde8e4431c9940dc8",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Mesures"
-              }
-            },
-            "Property": "Concentration indicateur"
-          }
-        },
-        "type": "Advanced"
-      },
       {
         "name": "a26c029f23821bf893b2",
         "field": {

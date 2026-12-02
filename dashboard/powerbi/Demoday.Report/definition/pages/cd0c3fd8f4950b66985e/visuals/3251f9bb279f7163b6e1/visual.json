@@ -4,10 +4,10 @@
   "position": {
     "x": 1280,
     "y": 650,
-    "z": 3003,
+    "z": 6000,
     "height": 190,
     "width": 620,
-    "tabOrder": 3003
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -103,23 +103,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "a5af8af10957dede272f",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Mesures"
-              }
-            },
-            "Property": "Période"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

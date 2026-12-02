@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "d321244190f41cf2a2df",
   "position": {
-    "x": 21.492537313432837,
-    "y": 24.358208955223883,
-    "z": 1000,
-    "height": 61.182266009852214,
-    "width": 246.05911330049261,
+    "x": 0,
+    "y": 120.83758217091551,
+    "z": 0,
+    "height": 61.7322430655764,
+    "width": 371.70691037357705,
     "tabOrder": 0
   },
   "visual": {
-    "visualType": "slicer",
+    "visualType": "advancedSlicerVisual",
     "query": {
       "queryState": {
         "Values": {
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "public mesures_journalieres.polluant",
-              "nativeQueryRef": "polluant",
-              "active": true
+              "nativeQueryRef": "polluant"
             }
           ]
         }
@@ -73,7 +72,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'O3'"
+                                "Value": "'NO2'"
                               }
                             }
                           ]
@@ -89,27 +88,136 @@
       ],
       "data": [
         {
+          "properties": {}
+        }
+      ],
+      "selection": [
+        {
           "properties": {
-            "mode": {
+            "strictSingleSelect": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dropdown'"
+                  "Value": "true"
                 }
               }
             }
           }
         }
       ],
-      "header": [
+      "actionState": [
         {
           "properties": {
-            "text": {
+            "IsButtonsAdvanced": {
               "expr": {
                 "Literal": {
-                  "Value": "'Polluant'"
+                  "Value": "false"
                 }
               }
             }
+          }
+        }
+      ],
+      "fillCustom": [
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "selection:selected"
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E3E0DA'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "interaction:rest"
+          }
+        }
+      ],
+      "value": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2A2520'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "selection:selected"
+          }
+        },
+        {
+          "properties": {
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6A645B'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "interaction:rest"
           }
         }
       ]
@@ -127,8 +235,56 @@
             }
           }
         }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "foreground": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2A2520'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "328249ea49c5c3501ca6",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public mesures_journalieres"
+              }
+            },
+            "Property": "polluant"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

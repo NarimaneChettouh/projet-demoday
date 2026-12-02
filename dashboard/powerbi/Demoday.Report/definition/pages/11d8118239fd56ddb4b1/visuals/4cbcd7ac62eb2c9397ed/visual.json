@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "4cbcd7ac62eb2c9397ed",
   "position": {
-    "x": 208,
-    "y": 80,
-    "z": 4,
-    "height": 64,
-    "width": 304,
-    "tabOrder": 3
+    "x": 237.87426865800774,
+    "y": 79.734391728941148,
+    "z": 2000,
+    "height": 87.707830901835251,
+    "width": 304.31959509879204,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "slicer",
@@ -178,7 +178,7 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "16D"
                 }
               }
             },
@@ -186,6 +186,24 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6A645B'"
+                    }
+                  }
                 }
               }
             }
@@ -442,7 +460,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "0cc75a309eb124873f28",
+        "name": "a6ae5a571dcb12903c12",
         "field": {
           "Column": {
             "Expression": {

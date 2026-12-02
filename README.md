@@ -23,7 +23,7 @@ Les données météorologiques peuvent elles avoir un rôle prédictif ?
 - [Schéma de la base de données](docs/schema_bdd.md) : tables, liens et reconstruction de la base
 - [Structure SQL de la base](sql/schema.sql) : création des 4 tables (clés et contrôles)
 - [API de prédiction de la pollution](docs/readme_api.md) : Utilisation des modèles entrainés via FastAPI
-
+- [Extraction quotidienne automatique](docs/automatisation.md) : workflow GitHub Actions, accès utilisés et limites
     
 # Collaborateurs :
 Narimane Chettouh<br>
