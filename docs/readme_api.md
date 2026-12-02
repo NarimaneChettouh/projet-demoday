@@ -15,7 +15,7 @@ models/
 └── modele_O3.joblib
 ```
 
-Chaque fichier contient le dictionnaire produit par `notebooks/Train.ipynb` :
+Chaque fichier contient le dictionnaire produit par `models/Train.ipynb` :
 
 ```python
 joblib.dump({"modele": modele_entraine, "variables": liste_colonnes}, chemin)
@@ -33,7 +33,7 @@ versions ; elles ne figent pas l’environnement d’entraînement.
 
 ## Appel depuis Python
 
-Utiliser le notebook `src/request_api_predict.ipynb`
+Utiliser le notebook `api/request_api_predict.ipynb`
 
 ## Lancement local avec Docker
 
