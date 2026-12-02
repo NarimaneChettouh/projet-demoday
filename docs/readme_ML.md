@@ -2,7 +2,7 @@
 
 Ce document explique le modèle de machine learning du projet : les données utilisées, les choix faits et leurs raisons, la méthode, les résultats et les limites.
 
-État au 27.11.2026. Modèle réalisé par Narimane.
+État au 02.12.2026. Modèle réalisé par Narimane.
 
 ---
 
@@ -135,7 +135,7 @@ On ajoute **un seul ingrédient à la fois** : si l'erreur baisse entre deux ver
 
 - **Entraînement** : 2013 à 2024 ; **test** : 2025, une année que le modèle n'a jamais vue.
 - On ne mélange **pas** les jours au hasard : sinon, le modèle verrait la veille et le lendemain d'un jour testé, et son score serait trop optimiste. Séparer dans le temps reproduit l'usage réel (apprendre sur le passé, prédire le futur).
-- C'est aussi ce qui permet de vérifier l'absence de **surapprentissage** : un modèle qui aurait appris par cœur s'effondrerait sur 2025.
+- C'est aussi ce qui permet de vérifier l'absence de **surapprentissage** : un modèle qui aurait appris par cœur s'effondrerait sur 2025. Vérifié : l'erreur sur 2025 est presque la même que sur les années d'entraînement (voir 8.1, « Pas de surapprentissage »).
 
 ### 5.4 Les deux mesures de qualité
 
@@ -175,15 +175,27 @@ Des **valeurs de départ classiques**, choisies pour un apprentissage lent et st
 
 ### 8.1 Résultats officiels (Neon, test 2025)
 
-*À compléter avec le fichier `models/resultats.csv` après le lancement de `Train.ipynb`.*
+Source : `models/resultats.csv` (lancement du 02.12.2026 sur Neon : apprentissage 2013-2024, test 2025).
 
 | MAE en µg/m³ (R²) | O₃ | NO₂ |
 |---|---|---|
-| Référence naïve | | |
-| v1 météo, XGBoost | | |
-| v2 + calendrier + station, XGBoost | | |
-| v3 + pollution de la veille, XGBoost | | |
-| v4 + météo de la veille, XGBoost | | |
+| Référence naïve | 21,05 (0,00) | 10,75 (−0,30) |
+| v1 météo, XGBoost | 10,68 (0,74) | 9,38 (−0,05) |
+| v2 + calendrier + station, XGBoost | 9,96 (0,77) | 8,22 (0,11) |
+| v3 + pollution de la veille, XGBoost | 7,97 (0,85) | 4,19 (0,73) |
+| v4 + météo de la veille, XGBoost | **7,69 (0,86)** | **3,47 (0,81)** |
+
+- La régression linéaire fait moins bien que XGBoost à chaque version (v4 : 8,84 pour l'O₃, 4,18 pour le NO₂).
+- R² négatif de la référence naïve pour le NO₂ : elle prédit la moyenne 2013-2024, plus haute que les valeurs de 2025 (le NO₂ baisse d'année en année). Elle fait donc moins bien qu'une simple moyenne de 2025.
+
+**Pas de surapprentissage** : on compare l'erreur du modèle final (XGBoost v4) sur les années d'entraînement et sur 2025, une année qu'il n'a jamais vue (graphique `surapprentissage.png`).
+
+| XGBoost v4 | Entraînement (2013-2024) | Test 2025 |
+|---|---|---|
+| O₃ | MAE 7,51 (R² 0,88) | MAE 7,69 (R² 0,86) |
+| NO₂ | MAE 4,16 (R² 0,86) | MAE 3,47 (R² 0,81) |
+
+Les erreurs sont presque identiques : le modèle n'a pas appris les données par cœur, il a appris des règles qui restent valables sur une nouvelle année. Pour le NO₂, l'erreur est même plus basse en 2025, car les valeurs y sont plus basses (baisse du NO₂ d'année en année).
 
 Attention : le premier résultat O₃ obtenu avant (MAE 6,82 µg/m³, R² 0,85) portait sur la **moyenne du jour**, pas sur le max sur 8 h. Il n'est plus comparable.
 
@@ -202,8 +214,9 @@ Pour vérifier le code, sur une seule année d'apprentissage. Les résultats off
 ### 8.3 Ce qu'on en retient
 
 - **L'erreur baisse à chaque version**, pour les deux polluants. XGBoost fait toujours un peu mieux que la régression linéaire.
-- **O₃ : la météo seule explique déjà beaucoup** (de 18,5 à 10,9 µg/m³ dès v1), car l'ozone est fabriqué par le soleil et la chaleur.
-- **NO₂ : la météo seule aide peu** (de 13,9 à 11,7), car il dépend surtout des activités humaines. Le type de station et le calendrier (v2), puis la veille (v3), font la plus grosse différence.
+- **Modèle final (v4)** : il se trompe en moyenne de 7,7 µg/m³ sur l'O₃ (max sur 8 h) et de 3,5 µg/m³ sur le NO₂, et explique 86 % et 81 % des variations de pollution en 2025.
+- **O₃ : la météo seule explique déjà beaucoup** (de 21,1 à 10,7 µg/m³ dès v1, R² 0,74), car l'ozone est fabriqué par le soleil et la chaleur.
+- **NO₂ : la météo seule aide peu** (de 10,7 à 9,4, R² proche de 0), car il dépend surtout des activités humaines. Le type de station et le calendrier (v2), puis la veille (v3), font la plus grosse différence.
 - **La pollution de la veille est la variable la plus importante** pour les deux polluants (graphique d'importance). Pour le NO₂ suivent le type « trafic », le week-end et le jour de la semaine. Pour l'O₃ suivent le soleil et la couche limite.
 - **Message pour le Demoday** : sans la veille, la météo explique déjà une bonne partie de la pollution (réponse à la question du projet). Avec la veille, on obtient un vrai outil de prévision, plus précis.
 
@@ -217,6 +230,7 @@ Pour vérifier le code, sur une seule année d'apprentissage. Les résultats off
 | `evolution_precision.png` | l'erreur de v1 à v4, régression linéaire vs XGBoost vs référence naïve (slide « résultats ») |
 | `importance.png` | les 10 variables les plus utilisées par XGBoost v4 |
 | `reel_vs_predit.png` | pollution mesurée et prédite, jour par jour, sur une station en 2025 |
+| `surapprentissage.png` | erreur de XGBoost v4 sur les années d'entraînement et sur 2025 (vérification du surapprentissage) |
 | `reglage_xgboost.png` | comparaison des 7 réglages (notebook `reglage_xgboost.ipynb`) |
 
 **Limite des corrélations** : elles ne voient que les liens « en ligne droite », une variable à la fois. Par exemple, `mois` paraît peu lié à l'ozone (qui monte jusqu'en juillet puis redescend), alors que XGBoost s'en sert. La vraie preuve qu'une variable aide, c'est la baisse de l'erreur entre deux versions.
