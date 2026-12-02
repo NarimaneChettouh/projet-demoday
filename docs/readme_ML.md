@@ -94,7 +94,7 @@ Une partie de la pollution suit le rythme de nos vies, pas la météo :
 ### 4.4 La pollution de la veille (`veille`)
 
 La valeur mesurée la veille, pour la même station et le même polluant. Elle donne au modèle un **point de départ** : le niveau habituel de la station, un épisode de pollution en cours, et l'effet de tout ce qu'on ne mesure pas (bouchons, travaux, pollution venue d'ailleurs). La météo sert ensuite à dire si ça monte ou si ça baisse.
-- On décale la **date** d'un jour (et non « la ligne du dessus »), pour être sûr que c'est vraiment la veille même s'il manque des jours. Si la veille manque, la case reste vide et la ligne n'est pas utilisée en v3 et v4.
+- On décale la **date** d'un jour (et non « la ligne du dessus »), pour être sûr que c'est vraiment la veille même s'il manque des jours. Si la veille manque, la case reste vide et la ligne n'est utilisée par aucune version (toutes les versions sont comparées sur les mêmes lignes, voir 5.1).
 - Ce n'est pas de la triche : pour prévoir demain, on connaît toujours la pollution mesurée aujourd'hui. Les organismes de prévision (Atmo en France) font pareil.
 - Le modèle repart chaque jour de la **vraie** valeur mesurée la veille, pas de sa propre prédiction : ses erreurs ne s'accumulent pas.
 
@@ -103,6 +103,7 @@ La valeur mesurée la veille, pour la même station et le même polluant. Elle d
 `temp_max_c_veille`, `wind_ms_veille`, `pblh_m_veille`, `precip_mm_veille`, `solar_mj_m2_veille`. Comparées à la météo du jour, elles indiquent si le temps **change** : le vent se lève, la pluie arrive, la couche limite remonte. Ce sont ces changements qui font monter ou baisser la pollution par rapport à la veille.
 - **O₃** : polluant « secondaire », fabriqué par le soleil et la chaleur. Il s'accumule sur plusieurs jours chauds et ensoleillés successifs.
 - **NO₂** : polluant « primaire », émis directement (trafic, chauffage). Il s'accumule quand l'air stagne et se disperse vite avec le vent, la pluie ou une couche limite qui remonte.
+- Comme pour la pollution, on décale la **date** d'un jour (et non « la ligne du dessus ») : si le jour d'avant manque pour une ville, la case reste vide au lieu de prendre la météo d'un autre jour. C'est aussi ce que fait l'API (« jour − 1 »). Vérifié le 02.12.2026 : aucun jour ne manque dans la météo de Neon.
 
 ---
 
@@ -117,7 +118,7 @@ La valeur mesurée la veille, pour la même station et le même polluant. Elle d
 | v3 | + pollution de la veille | Partir du niveau d'hier aide-t-il ? |
 | v4 | + météo de la veille | Savoir si le temps change aide-t-il ? |
 
-On ajoute **un seul ingrédient à la fois** : si l'erreur baisse entre deux versions, on sait exactement ce qui a fait la différence. Les réglages des modèles restent **identiques** d'une version à l'autre, pour que le gain mesuré vienne des données ajoutées et non du réglage.
+On ajoute **un seul ingrédient à la fois** : si l'erreur baisse entre deux versions, on sait exactement ce qui a fait la différence. Les réglages des modèles restent **identiques** d'une version à l'autre, pour que le gain mesuré vienne des données ajoutées et non du réglage. Toutes les versions (et la référence naïve) sont aussi entraînées et testées **sur les mêmes lignes** : celles où la v4 a toutes ses colonnes. Sans cela, les versions avec la veille perdraient les jours sans mesure la veille, et une partie du gain viendrait du changement de lignes.
 
 ### 5.2 Trois « modèles » comparés
 
@@ -171,13 +172,13 @@ Des **valeurs de départ classiques**, choisies pour un apprentissage lent et st
 
 ### 8.1 Résultats officiels (Neon, test 2025)
 
-Source : `models/resultats.csv` (lancement du 02.12.2026 sur Neon : apprentissage 2013-2024, test 2025).
+Source : `models/resultats.csv` (lancement du 02.12.2026 sur Neon : apprentissage 2013-2024, test 2025). Toutes les versions et la référence naïve sont testées sur **les mêmes lignes** (une ligne = une station un jour) : 56 624 pour l'O₃ et 80 880 pour le NO₂ (colonne `lignes_test`).
 
 | MAE en µg/m³ (R²) | O₃ | NO₂ |
 |---|---|---|
-| Référence naïve | 21,05 (0,00) | 10,75 (−0,30) |
+| Référence naïve | 21,06 (0,00) | 10,75 (−0,30) |
 | v1 météo, XGBoost | 10,68 (0,74) | 9,38 (−0,05) |
-| v2 + calendrier + station, XGBoost | 9,96 (0,77) | 8,22 (0,11) |
+| v2 + calendrier + station, XGBoost | 9,97 (0,77) | 8,22 (0,11) |
 | v3 + pollution de la veille, XGBoost | 7,97 (0,85) | 4,19 (0,73) |
 | v4 + météo de la veille, XGBoost | **7,69 (0,86)** | **3,47 (0,81)** |
 
