@@ -1,19 +1,19 @@
-polluant,version,modele,MAE,R2
-O3,référence naïve,moyenne,21.054,-0.002
-NO2,référence naïve,moyenne,10.749,-0.299
-O3,v1 météo,Régression linéaire,12.617,0.653
-NO2,v1 météo,Régression linéaire,9.929,-0.15
-O3,v1 météo,XGBoost,10.682,0.737
-NO2,v1 météo,XGBoost,9.376,-0.05
-O3,v2 + calendrier + station,Régression linéaire,11.944,0.686
-NO2,v2 + calendrier + station,Régression linéaire,8.896,0.01
-O3,v2 + calendrier + station,XGBoost,9.96,0.772
-NO2,v2 + calendrier + station,XGBoost,8.22,0.111
-O3,v3 + pollution de la veille,Régression linéaire,9.255,0.805
-NO2,v3 + pollution de la veille,Régression linéaire,4.666,0.69
-O3,v3 + pollution de la veille,XGBoost,7.968,0.853
-NO2,v3 + pollution de la veille,XGBoost,4.19,0.73
-O3,v4 + météo de la veille,Régression linéaire,8.835,0.82
-NO2,v4 + météo de la veille,Régression linéaire,4.177,0.753
-O3,v4 + météo de la veille,XGBoost,7.694,0.863
-NO2,v4 + météo de la veille,XGBoost,3.474,0.807
+polluant,version,modele,MAE,R2,lignes_test
+O3,référence naïve,moyenne,21.056,-0.002,56624
+NO2,référence naïve,moyenne,10.747,-0.298,80880
+O3,v1 météo,Régression linéaire,12.61,0.653,56624
+NO2,v1 météo,Régression linéaire,9.926,-0.149,80880
+O3,v1 météo,XGBoost,10.675,0.737,56624
+NO2,v1 météo,XGBoost,9.38,-0.051,80880
+O3,v2 + calendrier + station,Régression linéaire,11.936,0.687,56624
+NO2,v2 + calendrier + station,Régression linéaire,8.895,0.011,80880
+O3,v2 + calendrier + station,XGBoost,9.97,0.771,56624
+NO2,v2 + calendrier + station,XGBoost,8.223,0.11,80880
+O3,v3 + pollution de la veille,Régression linéaire,9.255,0.805,56624
+NO2,v3 + pollution de la veille,Régression linéaire,4.666,0.69,80880
+O3,v3 + pollution de la veille,XGBoost,7.968,0.853,56624
+NO2,v3 + pollution de la veille,XGBoost,4.19,0.73,80880
+O3,v4 + météo de la veille,Régression linéaire,8.835,0.82,56624
+NO2,v4 + météo de la veille,Régression linéaire,4.177,0.753,80880
+O3,v4 + météo de la veille,XGBoost,7.694,0.863,56624
+NO2,v4 + météo de la veille,XGBoost,3.474,0.807,80880
