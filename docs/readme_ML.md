@@ -2,10 +2,6 @@
 
 Ce document explique le modèle de machine learning du projet : les données utilisées, les choix faits et leurs raisons, la méthode, les résultats et les limites.
 
-État au 02.12.2026. Modèle réalisé par Narimane.
-
----
-
 ## 1. Objectif
 
 Répondre à la question du projet, « les données météorologiques peuvent-elles avoir un rôle prédictif ? », en **prédisant la pollution d'un jour** pour chaque station de mesure, à partir de la météo.
