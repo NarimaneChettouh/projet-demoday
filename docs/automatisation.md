@@ -9,10 +9,10 @@ et leur chargement dans la base Neon. Le workflow est décrit dans
 ```mermaid
 flowchart LR
     subgraph pollution["Tâche Pollution (EEA)"]
-        A1["extract_eea.py<br/>EEA → S3"] --> A2["filtre_pollution.py<br/>(mode quotidien)<br/>S3 → Neon"]
+        A1["extract_eea.py&nbsp;&nbsp;<br/>EEA → S3"] --> A2["filtre_pollution.py&nbsp;&nbsp;<br/>(mode quotidien)&nbsp;&nbsp;<br/>S3 → Neon"]
     end
     subgraph meteo["Tâche Météo (ERA5)"]
-        B1["extract_meteo.py<br/>Earth Engine → S3"] --> B2["load_meteo.py<br/>S3 → Neon"]
+        B1["extract_meteo.py&nbsp;&nbsp;<br/>Earth Engine → S3&nbsp;&nbsp;"] --> B2["load_meteo.py&nbsp;&nbsp;<br/>S3 → Neon"]
     end
 ```
 
