@@ -1,5 +1,5 @@
 # API, modeles et connexion Neon (inclut pandas et python-dotenv)
--r dashboard/requirements_api.txt
+-r api/requirements_api.txt
 
 # Donnees et fichiers Parquet
 numpy

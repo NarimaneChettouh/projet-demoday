@@ -35,7 +35,7 @@ Répondre à la question du projet, « les données météorologiques peuvent-el
 - Notebooks : ouvrir dans VS Code ou Jupyter, puis lancer les cellules dans l'ordre (Maj + Entrée).
 - Durée indicative : quelques minutes pour lire Neon, environ 1 à 3 minutes par modèle XGBoost, 10 à 30 minutes pour le notebook de réglage.
 
-**Sorties**, dans `models/` : `resultats.csv`, `modele_O3.joblib`, `modele_NO2.joblib` et les graphiques `.png`. Le dossier `models/` n'est **pas** exclu de git : les modèles `.joblib` y sont partagés avec l'équipe (l'API `dashboard/api.py` les lit dans ce dossier). Relancer `Train.ipynb` remplace ces fichiers : bien vérifier avant de les committer.
+**Sorties**, dans `models/` : `resultats.csv`, `modele_O3.joblib`, `modele_NO2.joblib` et les graphiques `.png`. Le dossier `models/` n'est **pas** exclu de git : les modèles `.joblib` y sont partagés avec l'équipe (l'API `api/api.py` les lit dans ce dossier). Relancer `Train.ipynb` remplace ces fichiers : bien vérifier avant de les committer.
 
 **À savoir avant de committer un notebook** : les sorties (tableaux, graphiques) sont enregistrées *dans* le fichier `.ipynb`. Pour envoyer un notebook propre : Clear All Outputs, puis Ctrl + S.
 
