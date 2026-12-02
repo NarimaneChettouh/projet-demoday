@@ -365,25 +365,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "51ae5aca32e9aad1057e",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "public mesures_journalieres"
-                  }
-                },
-                "Property": "moyenne"
-              }
-            },
-            "Function": 1
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

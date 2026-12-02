@@ -707,34 +707,6 @@
           ]
         },
         "howCreated": "User"
-      },
-      {
-        "name": "4fa164349a080257b637",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Calendrier"
-              }
-            },
-            "Property": "Saison"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "70494762a031d728f241",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Mesures"
-              }
-            },
-            "Property": "Humidité moyenne"
-          }
-        },
-        "type": "Advanced"
       }
     ],
     "filterSortOrder": "Custom"
