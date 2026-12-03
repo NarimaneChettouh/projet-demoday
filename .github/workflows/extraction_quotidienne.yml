@@ -1,5 +1,5 @@
 # Extraction quotidienne des données (pollution EEA et météo ERA5) → S3 → Neon.
-# Lancement automatique chaque jour à 5 h UTC (6 h à Genève en hiver, 7 h en été),
+# Lancement automatique chaque jour à 5 h 17 UTC (6 h 17 à Genève en hiver, 7 h 17 en été),
 # ou à la main depuis l'onglet Actions de GitHub (bouton « Run workflow »).
 # Les accès sont lus dans les secrets du dépôt (Settings → Secrets and variables → Actions).
 
@@ -7,7 +7,8 @@ name: Extraction quotidienne
 
 on:
   schedule:
-    - cron: "0 5 * * *"
+    - cron: "17 5 * * *"    # 5 h 17 UTC : lancement quotidien
+    - cron: "47 10 * * *"   # TEMPORAIRE : test à 11 h 47 (Genève), à retirer après le test
   workflow_dispatch:
 
 # Un seul lancement à la fois : si le précédent tourne encore, le nouveau attend
@@ -30,8 +31,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.10"
           cache: pip
@@ -50,8 +51,8 @@ jobs:
       GEE_PROJECT: ${{ secrets.GEE_PROJECT }}
       GEE_SERVICE_ACCOUNT_KEY: ${{ secrets.GEE_SERVICE_ACCOUNT_KEY }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.10"
           cache: pip
