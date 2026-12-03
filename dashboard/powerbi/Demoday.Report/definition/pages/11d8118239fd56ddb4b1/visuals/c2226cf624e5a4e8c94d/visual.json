@@ -150,23 +150,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "c8cb0e6190ae9cfc4ce7",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "public villes"
-              }
-            },
-            "Property": "nom_ville"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

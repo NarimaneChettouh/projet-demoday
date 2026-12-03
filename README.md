@@ -1,9 +1,21 @@
-# projet-demoday
-Projet de fin d'étude de la formation Jedha Fullstack : Construire un pipeline de données alimentant un dashboard
+# Pollution & Météo : quand le temps qu'il fait décide de l'air qu'on respire
+
+Projet de fin d'étude de la formation Jedha Fullstack : Construire un pipeline de données alimentant un dashboard<br>
 
 # Problématique
 Observation de la qualité de l'air sur l'espace Franco-Suisse : 
-Les données météorologiques peuvent elles avoir un rôle prédictif ?
+Quels sont les effets de la méteo sur la pollution de l’air dans les grandes villes ?<br>
+
+<p align="center">
+  <img src="docs/images/image.png" alt="Schéma pollution" width="200">
+</p><br>
+
+# Collaborateurs :
+Narimane Chettouh<br>
+Nicolas Donnier<br>
+Pacôme Blanco<br>
+Sébastien Vatinel<br>
+
 
 # Source de données
 - Données sur la qualité de l'air (NO₂, O₃) :
@@ -15,6 +27,13 @@ Les données météorologiques peuvent elles avoir un rôle prédictif ?
 
 NB: Toutes les sources de données utilisées pour ce projet sont sous licence CC-BY-4.0
 
+
+# Pollution et santé publique 
+Recommandations pour les seuils de vigilance par l'OMS (WHO 2021 global air quality guidelines ): 
+- [Ozone O3](https://www.eea.europa.eu/en/analysis/publications/air-quality-status-report-2026/ozone-o3) : 100 µg/m³ (moyenne glissante sur 8h)
+- [Dioxyde d'azote NO2](https://www.eea.europa.eu/en/analysis/publications/air-quality-status-report-2026/nitrogen-dioxide-no2) : 25 µg/m³ (moyenne journalière)
+
+
 # Documentation
 - [Extraction des données](docs/extraction.md) : sources, mode d'emploi des scripts, limites connues
 - [Dictionnaire de données ERA5](docs/dictionnaire_donnees_era5.md)
@@ -25,15 +44,8 @@ NB: Toutes les sources de données utilisées pour ce projet sont sous licence C
 - [Schéma de la base de données](docs/schema_bdd.md) : tables, liens et reconstruction de la base
 - [Structure SQL de la base](sql/schema.sql) : création des 4 tables (clés et contrôles)
 - [API de prédiction de la pollution](docs/readme_api.md) : Utilisation des modèles entrainés via FastAPI
-- [Extraction quotidienne automatique](docs/automatisation.md) : workflow GitHub Actions, accès utilisés et limites
+- [Extraction quotidienne automatique](docs/automatisation.md) : workflow GitHub Actions, accès utilisés et limites<br>
     
-# Collaborateurs :
-Narimane Chettouh<br>
-Nicolas Donnier<br>
-Pacôme Blanco<br>
-Sébastien Vatinel<br>
-
-# Pollution et santé publique 
-Recommandations pour les seuils de vigilance par l'OMS (WHO 2021 global air quality guidelines ): 
-- [Ozone O3](https://www.eea.europa.eu/en/analysis/publications/air-quality-status-report-2026/ozone-o3) : 100 µg/m³ (moyenne glissante sur 8h)
-- [Dioxyde d'azote NO2](https://www.eea.europa.eu/en/analysis/publications/air-quality-status-report-2026/nitrogen-dioxide-no2) : 25 µg/m³ (moyenne journalière)
+<p align="center">
+<img src="docs/images/image-1.png" alt="Schéma pollution" width="400">
+</p><br>

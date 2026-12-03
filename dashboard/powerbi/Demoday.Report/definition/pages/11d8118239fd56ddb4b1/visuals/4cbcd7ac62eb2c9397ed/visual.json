@@ -456,23 +456,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "a6ae5a571dcb12903c12",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Variable météo"
-              }
-            },
-            "Property": "Variable météo"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }
