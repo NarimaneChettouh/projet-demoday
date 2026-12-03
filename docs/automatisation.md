@@ -16,8 +16,8 @@ flowchart LR
     end
 ```
 
-- **Quand** : chaque jour à 5 h UTC (6 h à Genève en hiver, 7 h en été).
-  GitHub peut retarder le lancement de quelques minutes aux heures chargées.
+- **Quand** : chaque jour à 5 h 17 UTC (6 h 17 à Genève en hiver, 7 h 17 en été).
+  La minute pile est évitée : GitHub y retarde, voire saute, les lancements programmés.
 - **Deux tâches indépendantes**, lancées en parallèle : si l'une échoue, l'autre continue.
 - **En cas d'échec d'une extraction** (fichier ou mois impossible à récupérer après 3 tentatives),
   le script se termine en erreur : GitHub arrête la tâche **avant** le chargement, et la base
