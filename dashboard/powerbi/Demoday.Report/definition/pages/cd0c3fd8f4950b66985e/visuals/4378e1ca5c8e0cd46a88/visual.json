@@ -72,6 +72,13 @@
                           [
                             {
                               "Literal": {
+                                "Value": "'background'"
+                              }
+                            }
+                          ],
+                          [
+                            {
+                              "Literal": {
                                 "Value": "'industrial'"
                               }
                             }
@@ -80,13 +87,6 @@
                             {
                               "Literal": {
                                 "Value": "'traffic'"
-                              }
-                            }
-                          ],
-                          [
-                            {
-                              "Literal": {
-                                "Value": "'background'"
                               }
                             }
                           ]

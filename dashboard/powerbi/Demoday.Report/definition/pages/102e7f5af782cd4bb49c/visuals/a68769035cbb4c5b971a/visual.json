@@ -84,7 +84,7 @@
             "end": {
               "expr": {
                 "Literal": {
-                  "Value": "45D"
+                  "Value": "50D"
                 }
               }
             }
@@ -264,6 +264,34 @@
           ]
         },
         "howCreated": "User"
+      },
+      {
+        "name": "75ced8e6e4c21f8e6ca5",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Calendrier"
+              }
+            },
+            "Property": "Année"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "26e910f3cbd7c25978e6",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Mesures"
+              }
+            },
+            "Property": "Concentration indicateur"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }
