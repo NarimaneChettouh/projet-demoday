@@ -667,34 +667,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "98f6591b9306be786f2e",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Calendrier"
-              }
-            },
-            "Property": "Mois"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "e6a8999f1b8e7f6239bb",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Mesures"
-              }
-            },
-            "Property": "Concentration indicateur"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }
